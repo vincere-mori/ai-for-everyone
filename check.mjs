@@ -31,7 +31,19 @@ for (const lang of ['ru','en']) {
     assert.equal(html.match(/<h1>/g)?.length,1,file)
     const brand=lang==='ru'?'ИИ с нуля':'AI for Beginners'
     assert.ok(html.includes('<meta property="og:site_name" content="'+brand+'">'),file)
-    if(key==='home') assert.ok(html.replace(/<\/?em>/g,'').includes('<h1>'+brand+'</h1>'),file)
+    if(key==='home') {
+      assert.ok(html.replace(/<\/?em>/g,'').includes('<h1>'+brand+'</h1>'),file)
+      const cover = read('docs/media/cover-'+lang+'.svg')
+      const card = readFileSync('docs/media/'+lang+'.png')
+      assert.deepEqual([card.readUInt32BE(16),card.readUInt32BE(20)],[1200,630])
+      for(const image of [cover,html]) {
+        assert.ok(image.includes('prefers-reduced-motion:no-preference'))
+        const letters = [...image.matchAll(/<tspan class="imprint"[^>]*>(.)<\/tspan>/g)].map(m=>m[1]).join('')
+        assert.ok(letters.includes(lang==='ru'?'18:40':'6:40'),file)
+      }
+      const target = html.match(/class="typewriter" href="([^"]+)"/)[1]
+      assert.equal(new URL(target,url).href,base+route(lang,'first-chat'))
+    }
     assert.ok(!/undefined|First Prompt|Первый запрос|[—·]/.test(html),file)
     for(const l of ['ru','en']) assert.ok(html.includes(`hreflang="${l}" href="${base+route(l,key)}"`))
     titles.add(html.match(/<title>(.+?)<\/title>/)[1])

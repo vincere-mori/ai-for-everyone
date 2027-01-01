@@ -1,4 +1,4 @@
-<h1><a href="https://vincere-mori.github.io/ai-for-everyone/en/"><img src="docs/media/cover-en.svg" width="100%" alt="AI for Beginners"></a></h1>
+<h1><a href="https://vincere-mori.github.io/ai-for-everyone/en/"><img src="docs/media/cover-en.svg" width="100%" alt="AI for Beginners. How to ask AI a question and check the answer"></a></h1>
 
 [Read online](https://vincere-mori.github.io/ai-for-everyone/en/) / [Practice](https://vincere-mori.github.io/ai-for-everyone/en/practice/) / [Free chatbots](guide/en/free-ai.md) / [Русский](README.md)
 

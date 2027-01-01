@@ -1,3 +1,5 @@
+import {typewriter} from './typewriter.mjs'
+
 const [ink,accent,paper]=['#262923','#a1361e','#f7f5ef']
 function sheet(index){
 return `<g transform="translate(${[0,3,6][index]} ${[0,3,6][index]})"><path d="M0 11L23 0L23 21L0 32Z" fill="${paper}" stroke="${accent}" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="${accent}" stroke-width="1.5"/></g>`}
@@ -62,18 +64,15 @@ export const tasks = [
   ['fact-check','Проверить ответ','Успеем ли в музей?','Check an answer','Check the last admission time']
 ]
 export function cover(ru,count) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" class="cover">
-  <style>${motion}</style>
-  <rect width="1200" height="630" fill="${paper}"/>
-  <g font-family="Arial, sans-serif" fill="${ink}">
-  <g transform="translate(61 37)">${sheets}</g>
-  <text x="115" y="64" font-size="23">${ru?'Бесплатный справочник':'Free beginner’s guide'}</text>
-  <text x="1136" y="64" text-anchor="end" font-size="22">${count} ${ru?'глав и тренажёр':'chapters and practice exercises'}</text>
-  <path d="M60 98H1140M60 286H1140" stroke="${ink}" stroke-width="1.5"/>
-  <text x="53" y="229" font-family="Times New Roman, serif" font-size="${ru?128:116}" letter-spacing="-3">${ru?'ИИ':'AI'} <tspan fill="${accent}" font-style="italic">${ru?'с нуля':'for Beginners'}</tspan></text>
-  ${tasks.map((task,i)=>`<g transform="translate(${60+(i%2)*560} ${314+Math.floor(i/2)*139})">
-  <g transform="translate(7 27) scale(1.22)" stroke="${ink}" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9">${glyph[i]}</g>
-  <text x="122" y="74" font-size="35" font-family="Times New Roman, serif" letter-spacing="-.65">${task[ru?1:3]}</text>
-  <path d="M0 123H520" stroke="#bcbab2"/></g>`).join('')}
-  </g></svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470">
+<rect width="1200" height="470" fill="${paper}"/>
+<g font-family="Arial,sans-serif" fill="${ink}">
+  <g transform="translate(51 32)">${sheets}</g>
+  <text x="103" y="59" font-size="25">${ru?'Бесплатный справочник':'Free guide'}</text>
+  <text x="1148" y="59" text-anchor="end" font-size="24">${count} ${ru?'глав и тренажёр':'chapters and exercises'}</text>
+  <path d="M50 91H1150" stroke="${ink}" stroke-width="1.6"/>
+  <text x="42" y="260" font-family="Times New Roman,serif" font-size="${ru?136:91}" letter-spacing="-3">${ru?'ИИ':'AI'} <tspan fill="${accent}" font-style="italic">${ru?'с нуля':'for Beginners'}</tspan></text>
+  <text x="51" y="336" font-size="35">${ru?'Как задать вопрос нейросети':'How to ask AI a question'}<tspan x="51" dy="46">${ru?'и проверить ответ':'and check the answer'}</tspan></text>
+  ${typewriter(ru,'x="628" y="106" width="552" height="332"')}
+</g></svg>`
 }

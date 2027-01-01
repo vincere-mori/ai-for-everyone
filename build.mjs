@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto'
 import {dirname} from 'node:path'
 import {base, repo, groups, chapters, keys, route, num, homeTitle, trainingTitle} from './src/catalog.mjs'
 import {activity, labs, studio, directory, explanation} from './src/activities.mjs'
+import {typewriter} from './src/typewriter.mjs'
 import {tasks, picture, mark, cover, motion} from './src/art.mjs'
 
 const read = path => readFileSync(path,'utf8').trim()
@@ -73,8 +74,9 @@ function page(lang,key,offline=false) {
   let main
   if (home) {
     main=`<main class="wrap">
-<section class="intro"><h1>${t('ИИ <em>с нуля</em>','AI <em>for Beginners</em>')}</h1>
-<p>${t(`<a href="${href('free-ai','exercise')}">Выбери чат</a> под свою задачу или начни с <a href="${href('practice','activities')}">задания</a> без регистрации.`,`<a href="${href('free-ai','exercise')}">Find a tool</a> for your task or try an <a href="${href('practice','activities')}">exercise</a> without signing up.`)}</p></section>
+<section class="intro"><div><h1>${t('ИИ <em>с нуля</em>','AI <em>for Beginners</em>')}</h1>
+<p>${t(`<a href="${href('free-ai','exercise')}">Выбери чат</a> под свою задачу или начни с <a href="${href('practice','activities')}">задания</a> без регистрации.`,`<a href="${href('free-ai','exercise')}">Find a tool</a> for your task or try an <a href="${href('practice','activities')}">exercise</a> without signing up.`)}</p></div>
+<a class="typewriter" href="${href('first-chat')}" aria-label="${t('Кино в 19:00, встреча в 18:40. Открыть первую главу','Movie at 7 pm, meet at 6:40 pm. Open chapter one')}">${typewriter(ru)}</a></section>
 <section class="start"><div class="section-head"><h2>${t('С чего начать','Start here')}</h2><a href="${href('home','chapters')}">${t('Все главы','All chapters')}</a></div>
 ${tasks.map(([id,action,detail,label,description],i)=>`<a class="task" href="${href(id)}"><span class="num">${num(i)}</span>${picture(i)}<span class="task-name">${t(action,label)}</span><span class="desc">${t(detail,description)}</span>${arrow}</a>`).join('\n')}</section>
 ${studio(t,href,true)}
@@ -138,7 +140,7 @@ ${practice}
 
 [${t('Собери запрос по частям','Build your own prompt')}](${link('practice')}#builder)`)
   const toc=groups.map(([a,b,group])=>`### ${t(a,b)}\n\n`+group.map(c=>`- [${num(chapters.indexOf(c))}. ${t(c[1],c[2])}](guide/${lang}/${c[0]}.md)`).join('\n')).join('\n\n')
-  write(readme,`<h1><a href="${link('home')}"><img src="docs/media/cover-${lang}.svg" width="100%" alt="${t('ИИ с нуля','AI for Beginners')}"></a></h1>
+  write(readme,`<h1><a href="${link('home')}"><img src="docs/media/cover-${lang}.svg" width="100%" alt="${t('ИИ с нуля. Как задать вопрос нейросети и проверить ответ','AI for Beginners. How to ask AI a question and check the answer')}"></a></h1>
 
 [${t('Читать на сайте','Read online')}](${link('home')}) / [${t('Тренажёр','Practice')}](${link('practice')}) / [${t('Бесплатные чаты','Free chatbots')}](guide/${lang}/free-ai.md) / [${t('English','Русский')}](${other})
 

@@ -25,10 +25,13 @@ nav{gap:clamp(25px,3vw,42px)}
 .lang{border-left:1px solid;padding:0 20px 0 28px;font-weight:bold;line-height:1.35}
 .share{gap:8px;font-size:16px}
 header a:hover,.share:hover,aside a:hover,.row:hover,.task:hover,.section-head a:hover,footer a:hover{color:var(--accent)}
-.intro{padding:28px 0 41px}
+.intro{display:grid;grid-template-columns:1fr 39%;align-items:center;padding:20px 0 26px}
+.intro .typewriter{display:block;grid-column:2;grid-row:1}
+.typewriter svg{display:block;width:100%;height:auto}
+html[lang=en] .intro h1{font-size:clamp(38px,7.4vw,96px)}
 .intro h1{font-size:clamp(60px,8.1vw,100px);letter-spacing:-.028em;line-height:1.17;margin-left:-.04em}
 .intro em{color:var(--accent);white-space:nowrap}
-.intro p{font-size:clamp(18px,1.82vw,22px);margin-top:9px;line-height:1.45;text-wrap:pretty}
+.intro p{max-width:27em;font-size:clamp(18px,1.82vw,22px);margin-top:9px;line-height:1.45;text-wrap:pretty}
 .start{border-top:1.5px solid}
 .section-head,.end,footer{justify-content:space-between;gap:16px}
 .start .section-head,.start .section-head h2{font:17px/1.35 Arial,Helvetica,sans-serif;letter-spacing:normal}
@@ -118,7 +121,6 @@ output{display:block;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
   .desc{font-size:16px;padding-right:8px}
   .actions{gap:17px}
   .lang{padding:0 0 0 19px}
-  .intro p{max-width:730px}
   .groups{gap:32px 5%}
   .row{font-size:17px;gap:12px}
 }
@@ -137,7 +139,8 @@ output{display:block;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
   .actions{gap:14px}
   .lang{padding-left:14px}
   nav{order:3;width:100%;padding:15px 0 13px;justify-content:space-between}
-  .intro{padding:24px 0 28px}
+  .intro{grid-template-columns:1fr 42%}
+  html[lang=en] .intro h1{font-size:7vw}
   .intro h1{font-size:clamp(44px,8.35vw,62px);line-height:1.02}
   .intro p{font-size:17px;margin-top:14px}
   .start .section-head,.start .section-head h2{font-size:16px}
@@ -172,7 +175,8 @@ output{display:block;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:570px){
   .intro h1{font-size:clamp(46px,16.5vw,72px)}
   html[lang=en] .intro h1{font-size:clamp(32px,11.7vw,63px)}
-  .intro{padding-top:29px}
+  .intro{display:flex;flex-direction:column;align-items:stretch;gap:17px;padding:24px 0 16px}
+  .intro .typewriter{width:min(74vw,293px);align-self:center}
   .task{grid-template-columns:56px 1fr 21px;min-height:81px}
   .task svg:first-of-type{width:46px}
   .task .num{display:none}
