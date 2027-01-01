@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Как сформулировать запрос к нейросети | Нейросети на практике</title>
+<meta name="description" content="&quot;Напиши объявление о ремонте&quot; уже вполне годится для начала. Такое сообщение называют запросом, или промптом.">
+<link rel="canonical" href="https://vincere-mori.github.io/ai-for-everyone/ru/prompt/">
+<link rel="alternate" hreflang="ru" href="https://vincere-mori.github.io/ai-for-everyone/ru/prompt/">
+<link rel="alternate" hreflang="en" href="https://vincere-mori.github.io/ai-for-everyone/en/prompt/">
+<link rel="alternate" hreflang="x-default" href="https://vincere-mori.github.io/ai-for-everyone/ru/prompt/">
+<meta property="og:site_name" content="Нейросети на практике">
+<meta property="og:title" content="Как сформулировать запрос к нейросети">
+<meta property="og:description" content="&quot;Напиши объявление о ремонте&quot; уже вполне годится для начала. Такое сообщение называют запросом, или промптом.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://vincere-mori.github.io/ai-for-everyone/ru/prompt/">
+<meta property="og:image" content="https://vincere-mori.github.io/ai-for-everyone/media/ru.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Как пользоваться нейросетями с нуля">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../media/icon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script defer src="../../main.js"></script>
+</head>
+<body><div data-lang="ru" data-key="prompt" data-url="https://vincere-mori.github.io/ai-for-everyone/ru/prompt/" data-title="Как сформулировать запрос к нейросети"><header class="wrap"><a class="brand" href="../../"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="44" viewBox="-1 -2 34 44" aria-hidden="true"><g transform="translate(0 0)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g><g transform="translate(3 3)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g><g transform="translate(6 6)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g></svg>Справочник</a>
+<nav><a href="../../ru/practice/">Тренажёр</a><a href="../../ru/free-ai/">Сервисы</a><a href="../../ru/resources/">Книги</a></nav>
+<div class="actions"><a href="../../ai-for-everyone.html" download>Скачать гайд</a><a class="lang" hreflang="en" aria-label="English" lang="en" href="../../en/prompt/">EN</a></div></header><main class="wrap reading"><aside><a class="plain" href="../../#chapters">Все главы</a>
+    <a href="../../ru/first-chat/" ><span>01</span>Первое сообщение</a>
+<a href="../../ru/documents/" ><span>02</span>PDF, фотографии и таблицы</a>
+<a href="../../ru/daily/" ><span>03</span>Дома и на работе</a>
+<a href="../../ru/fact-check/" ><span>04</span>Как проверить факты</a>
+<a href="../../ru/free-ai/" ><span>05</span>Бесплатные нейросети в России и мире</a>
+<a href="../../ru/deepseek-qwen/" ><span>06</span>DeepSeek, Qwen или Kimi</a>
+<a href="../../ru/prompt/" aria-current="page"><span>07</span>Как составить запрос</a>
+<a href="../../ru/fix/" ><span>08</span>Как исправить ответ</a>
+<a href="../../ru/study/" ><span>09</span>Как учиться с нейросетью</a>
+<a href="../../ru/media/" ><span>10</span>Картинки, голос и видео</a>
+<a href="../../ru/privacy/" ><span>11</span>Как защитить свои данные</a>
+<a href="../../ru/how-it-works/" ><span>12</span>Как устроены нейросети</a>
+<a href="../../ru/local/" ><span>13</span>Запуск на компьютере</a>
+<a href="../../ru/resources/" ><span>14</span>Бесплатные книги и курсы</a></aside>
+    <article><div class="count"><a href="../../#chapters">Глава 7</a></div><h1>Как сформулировать запрос к нейросети</h1>
+    <p>&quot;Напиши объявление о ремонте&quot; уже вполне годится для начала. Такое сообщение называют запросом, или промптом. Посмотрим, почему первый вариант объявления редко удаётся сразу повесить на дверь.</p>
+<h2>Чего чат пока не знает</h2>
+<p>Что именно ремонтируют? В каком подъезде? Когда начнут? У тебя ответы уже есть, а у чата пока только слово &quot;ремонт&quot;. Продолжи переписку.</p>
+<div class="prompt"><p>В среду с 10:00 до 13:00 в первом подъезде будут красить перила. Попроси соседей не трогать их. Сколько будет сохнуть краска, пока неизвестно.</p><button data-copy><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-.5A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></svg>Скопировать</button></div>
+<p>Допустим, ответ получился на полстраницы. Вместо того чтобы сокращать его вручную, расскажи, где люди увидят текст.</p>
+<div class="prompt"><p>Объявление повесим на дверь. Оставь две короткие строки. Сначала напиши просьбу.</p><button data-copy><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-.5A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></svg>Скопировать</button></div>
+<p><strong>Пожалуйста, не трогайте перила.</strong></p>
+<p><strong>В среду с 10:00 до 13:00 их красят в первом подъезде.</strong></p>
+<p>Обрати внимание на предлог &quot;до&quot;. Фраза &quot;Не трогайте перила до 13:00&quot; означала бы, что к часу краска точно высохнет. Этого нам никто не обещал.</p>
+<h2>Если сам ещё не знаешь, чего хочешь</h2>
+<div class="prompt"><p>Хочу заниматься английским в дороге, но пока не знаю как. Спроси, сколько времени занимает поездка и могу ли я говорить вслух. Задавай по одному вопросу. По моим ответам подбери упражнение на завтра.</p><button data-copy><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-.5A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></svg>Скопировать</button></div>
+<h2>Как передать свой стиль</h2>
+<p>Иногда проще показать пару строк из старого сообщения, чем объяснять, что значит &quot;дружелюбно&quot;. Сначала <a href="../../ru/privacy/">убери личные данные</a>.</p>
+<div class="prompt"><p>Обычно я пишу так. &quot;В четверг собираемся в семь. Захватите кружки&quot;. Напиши в таком же тоне про обмен книгами в субботу в полдень. Четверг и кружки к этой встрече не относятся.</p><button data-copy><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-.5A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></svg>Скопировать</button></div>
+<h2>Заготовка для похожих задач</h2>
+<div class="prompt"><p>Помоги [что сделать] для [кого]. Вот [факты или текст]. Нужен [вид ответа]. Сохрани [важные детали]. Если чего-то не хватает, спроси.</p><button data-copy><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-.5A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></svg>Скопировать</button></div>
+<p>Заменяй только нужные части. Для перевода вывески хватит &quot;Переведи эту надпись на русский&quot;.</p>
+<p><a href="../../ru/practice/#builder">Собрать свой запрос</a> или <a href="../../ru/fix/">поправить ответ</a></p>
+<p>Ещё примеры есть в <a href="https://alice.yandex.ru/support/ru/assistant/chat/prompthub">подборке Яндекса</a> и <a href="https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt">руководстве OpenAI</a>.</p>
+    <div class="end"><a href="../../ru/practice/#builder">Собрать свой запрос</a><button class="share" data-share aria-label="Поделиться ссылкой"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12H3v8q0 1 1 1h16q1 0 1-1v-8h-2"/></svg><span>Поделиться</span></button></div>
+    <a class="next" href="../../ru/fix/"><small>Дальше</small>Как исправить ответ<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><footer class="wrap"><div><a href="https://github.com/vincere-mori/ai-for-everyone">GitHub</a><a href="https://github.com/vincere-mori/ai-for-everyone/blob/main/LICENSE">CC BY-SA 4.0</a><a href="https://github.com/vincere-mori/ai-for-everyone/issues/new">Сообщить об ошибке</a></div><button class="share" data-share aria-label="Поделиться ссылкой"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12H3v8q0 1 1 1h16q1 0 1-1v-8h-2"/></svg><span>Поделиться</span></button></footer>
+<div id="notice" role="status"></div></div></body>
+</html>

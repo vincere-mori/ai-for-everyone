@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to write an AI prompt that fits your task | AI in Practice</title>
+<meta name="description" content="A prompt is the message you give an AI tool. Imagine you need a sign for the front door of your building.">
+<link rel="canonical" href="https://vincere-mori.github.io/ai-for-everyone/en/prompt/">
+<link rel="alternate" hreflang="ru" href="https://vincere-mori.github.io/ai-for-everyone/ru/prompt/">
+<link rel="alternate" hreflang="en" href="https://vincere-mori.github.io/ai-for-everyone/en/prompt/">
+<link rel="alternate" hreflang="x-default" href="https://vincere-mori.github.io/ai-for-everyone/ru/prompt/">
+<meta property="og:site_name" content="AI in Practice">
+<meta property="og:title" content="How to write an AI prompt that fits your task">
+<meta property="og:description" content="A prompt is the message you give an AI tool. Imagine you need a sign for the front door of your building.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://vincere-mori.github.io/ai-for-everyone/en/prompt/">
+<meta property="og:image" content="https://vincere-mori.github.io/ai-for-everyone/media/en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to use AI for beginners">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../media/icon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script defer src="../../main.js"></script>
+</head>
+<body><div data-lang="en" data-key="prompt" data-url="https://vincere-mori.github.io/ai-for-everyone/en/prompt/" data-title="How to write an AI prompt that fits your task"><header class="wrap"><a class="brand" href="../../en/"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="44" viewBox="-1 -2 34 44" aria-hidden="true"><g transform="translate(0 0)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g><g transform="translate(3 3)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g><g transform="translate(6 6)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g></svg>Guide</a>
+<nav><a href="../../en/practice/">Practice</a><a href="../../en/free-ai/">Tools</a><a href="../../en/resources/">Books</a></nav>
+<div class="actions"><a href="../../ai-for-everyone.html" download>Download guide</a><a class="lang" hreflang="ru" aria-label="Русский" lang="ru" href="../../ru/prompt/">RU</a></div></header><main class="wrap reading"><aside><a class="plain" href="../../en/#chapters">All chapters</a>
+    <a href="../../en/first-chat/" ><span>01</span>Your first message</a>
+<a href="../../en/documents/" ><span>02</span>PDFs, photos and spreadsheets</a>
+<a href="../../en/daily/" ><span>03</span>At home and at work</a>
+<a href="../../en/fact-check/" ><span>04</span>Checking facts</a>
+<a href="../../en/free-ai/" ><span>05</span>Free AI tools around the world</a>
+<a href="../../en/deepseek-qwen/" ><span>06</span>DeepSeek, Qwen or Kimi</a>
+<a href="../../en/prompt/" aria-current="page"><span>07</span>Writing a prompt</a>
+<a href="../../en/fix/" ><span>08</span>Fixing a reply</a>
+<a href="../../en/study/" ><span>09</span>Studying with hints</a>
+<a href="../../en/media/" ><span>10</span>Images, voice and video</a>
+<a href="../../en/privacy/" ><span>11</span>Protecting your data</a>
+<a href="../../en/how-it-works/" ><span>12</span>How neural networks work</a>
+<a href="../../en/local/" ><span>13</span>Running a local model</a>
+<a href="../../en/resources/" ><span>14</span>Free books and courses</a></aside>
+    <article><div class="count"><a href="../../en/#chapters">Chapter 7</a></div><h1>How to write an AI prompt that fits your task</h1>
+    <p>A prompt is the message you give an AI tool. Imagine you need a sign for the front door of your building. What does the chat need to know before it can write one?</p>
+<h2>What the chat doesn't know yet</h2>
+<div class="prompt"><p>Write a notice about maintenance.</p><button data-copy><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-.5A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></svg>Copy</button></div>
+<p>What work is being done? Which building? When? You know all this, but so far the chat has only heard the word &quot;maintenance.&quot; Fill it in.</p>
+<div class="prompt"><p>Write a notice for neighbors. The handrails in the east stairwell will be painted on Wednesday from 10 am to 1 pm. Ask people to avoid touching them. We don't know how long the paint will take to dry.</p><button data-copy><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-.5A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></svg>Copy</button></div>
+<p>Suppose the reply runs to half a page. Tell the chat where people are going to read it.</p>
+<div class="prompt"><p>This will go on a door. Make it two short lines and lead with the request.</p><button data-copy><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-.5A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></svg>Copy</button></div>
+<p><strong>Please keep your hands off the rails.</strong></p>
+<p><strong>Painting in the east stairwell on Wednesday, 10 am to 1 pm.</strong></p>
+<p>The wording matters here. &quot;Keep your hands off the rails until 1 pm&quot; would suggest that the paint will be dry by then. Nobody promised that.</p>
+<h2>When you're unsure what to ask</h2>
+<p>Describe the situation as you would to a friend. Ask the chat to help narrow it down.</p>
+<div class="prompt"><p>I'd like to practice Spanish on my commute. Ask me one question at a time until you know how much time I have and whether I can speak aloud. Then suggest one activity for tomorrow.</p><button data-copy><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-.5A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></svg>Copy</button></div>
+<h2>When tone matters</h2>
+<p>Give an example and say which parts to reuse. First <a href="../../en/privacy/">remove personal details</a>.</p>
+<div class="prompt"><p>I usually write something like &quot;Meet us Thursday at seven. Bring a mug.&quot; Use that tone for a book swap at noon on Saturday. Leave out Thursday and the mug.</p><button data-copy><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-.5A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></svg>Copy</button></div>
+<h2>For something you do often</h2>
+<p>Save this in your notes. Replace the brackets and drop any conditions you don't need.</p>
+<div class="prompt"><p>Help me [task] for [audience]. Here are the details. [Paste facts or text.] I'd like [type of result]. Keep [important details]. If a necessary detail is missing, ask me about it.</p><button data-copy><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-.5A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></svg>Copy</button></div>
+<p>A translation might take a single sentence. Add detail where it changes the answer. <a href="../../en/practice/#builder">Build your own prompt</a> or learn <a href="../../en/fix/">how to fix an unhelpful reply</a>.</p>
+<p><a href="https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt">OpenAI's prompting guide</a> and <a href="https://alice.yandex.ru/support/ru/assistant/chat/prompthub">Yandex prompt examples in Russian</a></p>
+    <div class="end"><a href="../../en/practice/#builder">Build a prompt</a><button class="share" data-share aria-label="Share link"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12H3v8q0 1 1 1h16q1 0 1-1v-8h-2"/></svg><span>Share</span></button></div>
+    <a class="next" href="../../en/fix/"><small>Next</small>Fixing a reply<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><footer class="wrap"><div><a href="https://github.com/vincere-mori/ai-for-everyone">GitHub</a><a href="https://github.com/vincere-mori/ai-for-everyone/blob/main/LICENSE">CC BY-SA 4.0</a><a href="https://github.com/vincere-mori/ai-for-everyone/issues/new">Report a mistake</a></div><button class="share" data-share aria-label="Share link"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12H3v8q0 1 1 1h16q1 0 1-1v-8h-2"/></svg><span>Share</span></button></footer>
+<div id="notice" role="status"></div></div></body>
+</html>

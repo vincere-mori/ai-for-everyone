@@ -1,0 +1,199 @@
+import {mkdirSync, readFileSync, writeFileSync} from 'node:fs'
+import {dirname} from 'node:path'
+import {base, repo, groups, chapters, keys, route, num, homeTitle, trainingTitle} from './src/catalog.mjs'
+import {tasks, picture, mark, cover, motion} from './src/art.mjs'
+
+const read = path => readFileSync(path,'utf8').trim()
+function write(path, data) {
+  mkdirSync(dirname(path), {recursive:true})
+  writeFileSync(path, data + '\n')
+}
+const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const exercises = JSON.parse(read('src/practice.json'))
+const css = read('src/style.css')+'\n'+motion
+const js = read('src/main.js')
+const copyIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-.5A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></svg>'
+const arrow = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
+const shareIcon = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12H3v8q0 1 1 1h16q1 0 1-1v-8h-2"/></svg>'
+
+function page(lang,key,offline=false) {
+  const ru = lang==='ru', other=ru?'en':'ru', t=(a,b)=>ru?a:b
+  const home=key==='home', training=key==='practice', n=chapters.findIndex(c=>c[0]===key)
+  const path=route(lang,key), url=base+path, root='../'.repeat(path.split('/').length-1)||'./'
+  const brand=t('Нейросети на практике','AI in Practice')
+  const chapterTitle = i=>chapters[i][ru?1:2]
+  function href(k,anchor='',l=lang) {
+    if (offline) return '#'+l+'-'+k+(anchor?'/'+anchor:'')
+    return root + route(l,k) + (anchor?'#'+anchor:'')
+  }
+  const md = n<0?'':read('guide/'+lang+'/'+key+'.md').replace(/\r/g,'').split('\n\n---\n\n')[0].split('\n\n')
+  const title = home?homeTitle[lang]:training?trainingTitle[lang]:md[0].slice(2)
+  const description = home?t('Бесплатный гайд и тренажёр. Где открыть чат, как написать первый запрос и проверить ответ. Примеры для учёбы, работы и дома, DeepSeek, Qwen и сервисы в России.','A free hands-on guide to choosing an AI chat, writing your first prompt and checking replies. Try five everyday exercises and build a prompt of your own.')
+    :training?t('Пять упражнений без регистрации и конструктор запросов. Попробуй уточнить время встречи, исправить ошибку и проверить источник.','Try five exercises without an account. Clarify a meeting time, catch a mistake and check a source. Build a prompt to take to any chatbot.')
+    :md[1].replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*/g,'').replace(/^(.{85,156}[.!?]) .*/,'$1')
+  const share=`<button class="share" data-share aria-label="${t('Поделиться ссылкой','Share link')}">${shareIcon}<span>${t('Поделиться','Share')}</span></button>`
+  const copy = t('Скопировать','Copy')
+  const prompt = (content,label=copy)=>`<div class="prompt"><p>${content}</p><button data-copy>${copyIcon}${label}</button></div>`
+  const download=offline?`<a href="${url}">${t('На сайте','Online')}</a>`:`<a href="${root}ai-for-everyone.html" download>${t('Скачать гайд','Download guide')}</a>`
+  const header=`<header class="wrap"><a class="brand" href="${href('home')}">${mark}${t('Справочник','Guide')}</a>
+<nav><a href="${href('practice')}">${t('Тренажёр','Practice')}</a><a href="${href('free-ai')}">${t('Сервисы','Tools')}</a><a href="${href('resources')}">${t('Книги','Books')}</a></nav>
+<div class="actions">${download}<a class="lang" hreflang="${other}" aria-label="${t('English','Русский')}" lang="${other}" href="${href(key,'',other)}">${t('EN','RU')}</a></div></header>`
+  const footer=`<footer class="wrap"><div><a href="${repo}">GitHub</a><a href="${repo}/blob/main/LICENSE">CC BY-SA 4.0</a><a href="${repo}/issues/new">${t('Сообщить об ошибке','Report a mistake')}</a></div>${share}</footer>
+<div id="notice" role="status"></div>`
+  function inline(s) {
+    return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,(_,text,to)=>{
+      if (!to.startsWith('https://')) {
+        const [file,part]=to.split('#')
+        const id=file.replace('.md','')
+        if(!keys.includes(id)) throw Error('Unknown page '+file)
+        to=href(id,part)
+      }
+      return `<a href="${to}">${text}</a>`
+    })
+  }
+  function block(s) {
+    if (s.startsWith('## ')) return `<h2>${inline(s.slice(3))}</h2>`
+    if (s.startsWith('> ')) return prompt(inline(s.slice(2)))
+    if (s.startsWith('```')) return prompt('<code>'+esc(s.split('\n')[1])+'</code>')
+    if (/^(- |\d+\. )/.test(s)) {
+      const ol=s[0]!=='-',tag=ol?'ol':'ul', start=ol?' start="'+parseInt(s)+'"':''
+      const items=s.split('\n').map(line=>'<li>'+inline(line.replace(/^(- |\d+\. )/,''))+'</li>').join('')
+      return '<'+tag+start+'>'+items+'</'+tag+'>'
+    }
+    return `<p>${inline(s)}</p>`
+  }
+  const map = groups.map(([a,b,items])=>`<section class="group"><h3>${t(a,b)}</h3>
+    ${items.map(item=>`<a class="row" href="${href(item[0])}"><span>${num(chapters.indexOf(item))}</span>${t(item[1],item[2])}${arrow}</a>`).join('\n')}</section>`).join('\n')
+  let main
+  if (home) {
+    main=`<main class="wrap">
+<section class="intro"><h1>${t('Нейросети <em>на практике</em>','AI <em>in Practice</em>')}</h1>
+<p>${t('Выбери задачу и скопируй пример в любой бесплатный чат.','Pick a task and paste the example into a free AI chat.')}</p></section>
+<section class="start"><div class="section-head"><h2>${t('С чего начать','Start here')}</h2><a href="${href('home','chapters')}">${t('Все главы','All chapters')}</a></div>
+${tasks.map(([id,action,detail,label,description],i)=>`<a class="task" href="${href(id)}"><span class="num">${num(i)}</span>${picture(i)}<span class="task-name">${t(action,label)}</span><span class="desc">${t(detail,description)}</span>${arrow}</a>`).join('\n')}</section>
+<section class="contents" id="chapters"><div class="section-head"><h2>${t('Все главы','All chapters')}</h2><a class="plain" href="${href('practice','builder')}">${t('Собрать свой запрос','Build a prompt')}</a></div>
+<div class="groups">${map}</div></section>
+</main>`
+  } else if (training) {
+    const cases = exercises[lang].map(([name,story,a,b,whyA,whyB,reply,note,correct],i)=>`<section class="exercise" ${i?'hidden':''}>
+
+<h2 tabindex="-1">${name}</h2><p>${story}</p>
+<div class="choices">${[a,b].map((answer,j)=>`<button data-choice="${j}" data-right="${correct===j}"><b>${j?t('Б','B'):t('А','A')}</b>${answer}</button>`).join('')}</div>
+<div role="status" class="feedback">${[whyA,whyB].map((reason,j)=>`<p hidden>${correct===j?t('Верно. ','Correct. '):t('Попробуй ещё раз. ','Try again. ')}${reason}</p>`).join('')}</div>
+<div class="solution" hidden>
+${i===0?`<div class="clockwork"><div><small>${t('Начало фильма','Showtime')}</small><strong>${t('19:00','7:00 pm')}</strong></div><span>- 20 ${t('мин','min')}</span><div><small>${t('Встреча','Meet at')}</small><strong>${t('18:40','6:40 pm')}</strong></div></div>`:''}
+<b>${t('Как можно написать','One way to say it')}</b><p>${reply}</p><p class="sub">${note}</p>
+<button class="primary" data-next>${i<4?t('Дальше','Next'):t('Собрать свой запрос','Build your own prompt')}${arrow}</button>
+</div></section>`).join('\n')
+    main=`<main class="wrap training"><div class="train-top"><h1>${t('Тренажёр','Practice room')}</h1>
+<p>${t('Выбери ответ и посмотри разбор. Все пять задач можно решить без входа в чат.','Choose an answer to see what happens. You can try all five examples without a chat account.')}</p>
+<a class="plain" href="${href('practice','builder')}">${t('Сразу к своему запросу','Skip to the prompt builder')}</a></div>
+<div class="quiz"><div class="steps">${exercises[lang].map((e,i)=>`<button data-step="${i}" aria-label="${i+1}. ${e[0]}" ${i?'':'aria-current="step"'}>${i+1}</button>`).join('')}</div>
+${cases}<button class="reset" data-reset hidden>${t('Начать заново','Start over')}</button></div>
+<section id="builder"><h2 tabindex="-1">${t('Свой запрос','Build your own prompt')}</h2><p>${t('Напиши, что тебе нужно, и скопируй готовый текст в чат. Пока ты здесь, он остаётся в браузере.','Describe the task, then copy the result into a chat. Your draft stays in this browser.')}</p>
+<form>${[[t('Что хочется сделать?','What do you need?'),t('Напиши сообщение друзьям','Write a text to my friends')],[t('Что уже известно?','What do you know?'),t('В пятницу фильм в 19:00. Встречаемся у касс за 20 минут','Meet at the ticket counter 20 minutes before Friday’s 7 pm film')],[t('Как должен выглядеть ответ?','How should the reply look?'),t('Одна фраза с точным временем встречи','One sentence with the exact meeting time')]].map(([label,ex])=>`<label>${label}<textarea rows="2" placeholder="${ex}"></textarea></label>`).join('')}
+<div class="tools"><button type="button" class="plain" data-example>${t('Подставить пример','Fill example')}</button><button type="reset" class="plain">${t('Очистить','Clear')}</button></div>
+<output></output><div class="tools"><button type="button" class="primary" data-result disabled>${copyIcon}${t('Скопировать запрос','Copy prompt')}</button><a href="${href('free-ai')}">${t('Выбрать чат','Where to try it')}</a></div>
+</form></section>
+<noscript><a href="${href('first-chat')}">${t('Прочитать разбор без JavaScript','Read the example without JavaScript')}</a></noscript></main>`
+  } else {
+    const next=chapters[n+1]
+    main=`<main class="wrap reading"><aside><a class="plain" href="${href('home','chapters')}">${t('Все главы','All chapters')}</a>
+    ${chapters.map(([id,a,b],i)=>`<a href="${href(id)}" ${i===n?'aria-current="page"':''}><span>${num(i)}</span>${t(a,b)}</a>`).join('\n')}</aside>
+    <article><div class="count"><a href="${href('home','chapters')}">${t('Глава','Chapter')} ${n+1}</a></div><h1>${esc(title)}</h1>
+    ${md.slice(1).map(block).join('\n')}
+    <div class="end"><a href="${href('practice','builder')}">${t('Собрать свой запрос','Build a prompt')}</a>${share}</div>
+    <a class="next" href="${href(next?next[0]:'practice')}"><small>${t('Дальше','Next')}</small>${next?chapterTitle(n+1):t('Тренажёр','Practice room')}${arrow}</a></article></main>`
+  }
+  const body=`<div data-lang="${lang}" data-key="${key}" data-url="${url}" data-title="${esc(title)}">${header}${main}${footer}</div>`
+  return {body,title,description,url,brand}
+}
+
+let templates='',urls=[]
+for(const lang of ['ru','en']) {
+  const ru=lang==='ru', t=(a,b)=>ru?a:b
+  const readme=t('README.md','README.en.md'),other=t('README.en.md','README.md')
+  const link = key=>base+route(lang,key)
+  const preview = 'media/'+lang+'.png'
+  const practice = exercises[lang].map(([name,story,a,b,whyA,whyB,reply,note,correct])=>
+    `## ${name}\n\n${story}\n\n- ${a}\n- ${b}\n\n<details><summary>${t('Проверить себя','Check your choice')}</summary>\n\n**${[a,b][correct]}**\n\n${[whyA,whyB][correct]}\n\n${reply}\n\n${note}\n\n</details>`
+  ).join('\n\n')
+  write('guide/'+lang+'/practice.md',`# ${trainingTitle[lang]}
+
+[${t('Открыть тренажёр','Start practicing')}](${link('practice')}) / [${t('Все главы','All chapters')}](../../${readme})
+
+${practice}
+
+<a id="builder"></a>
+
+## ${t('Свой запрос','Your prompt')}
+
+[${t('Собери запрос по частям','Build your own prompt')}](${link('practice')}#builder)`)
+  const toc=groups.map(([a,b,group])=>`### ${t(a,b)}\n\n`+group.map(c=>`- [${num(chapters.indexOf(c))}. ${t(c[1],c[2])}](guide/${lang}/${c[0]}.md)`).join('\n')).join('\n\n')
+  write(readme,`<h1><a href="${link('home')}"><img src="docs/media/cover-${lang}.svg" width="100%" alt="${t('Нейросети на практике','AI in Practice')}"></a></h1>
+
+[${t('Читать на сайте','Read online')}](${link('home')}) / [${t('Тренажёр','Practice')}](${link('practice')}) / [${t('Бесплатные чаты','Free chatbots')}](guide/${lang}/free-ai.md) / [${t('English','Русский')}](${other})
+
+${t('Впервые открываешь чат с ИИ? В [первой главе](guide/ru/first-chat.md) договоримся с друзьями о походе в кино. Фильм в 19:00, встреча у касс за 20 минут до начала. Посмотрим, какое время попадёт в сообщение.','New to AI chat? In [the first chapter](guide/en/first-chat.md) we’ll plan a movie night. The film starts at 7 pm and we’re meeting at the ticket counter 20 minutes early. Let’s see which time ends up in the message.')}
+
+${t('В [тренажёре](https://vincere-mori.github.io/ai-for-everyone/ru/practice/) можно проверить себя на пяти примерах без регистрации. Есть и [форма для своего запроса](','Try [five exercises](https://vincere-mori.github.io/ai-for-everyone/en/practice/) without an account, or [build a prompt of your own](')}${link('practice')}#builder).
+
+## ${t('Главы','Chapters')}
+
+${toc}
+
+[${t('Задания с ответами на GitHub','Practice with answers on GitHub')}](guide/${lang}/practice.md) / [AI Engineer Roadmap](https://github.com/vincere-mori/ai-engineer-roadmap) / [ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap)
+
+## ${t('Как поделиться','Sharing')}
+
+${t('Отправь ссылку на любую главу или [скачай весь гайд](https://vincere-mori.github.io/ai-for-everyone/ai-for-everyone.html) одним HTML-файлом. Открой файл в браузере. Оба языка и тренажёр работают без сети. Для внешних чатов и книг понадобится интернет.','Share a chapter link or [download the entire guide](https://vincere-mori.github.io/ai-for-everyone/ai-for-everyone.html) as one HTML file. Open it in a browser. Both languages and the exercises work offline. External chats and books require an internet connection.')}
+
+[${t('Нейросети на практике','AI in Practice')}](${link('home')}) / [vincere-mori](https://github.com/vincere-mori) / [CC BY-SA 4.0](LICENSE)
+
+[${t('Предложить правку','Suggest a change')}](${repo}/issues/new) / [${t('Сборка сайта','Build the site')}](CONTRIBUTING.md)`)
+  for(const key of keys) {
+    const {body,title,description,url,brand}=page(lang,key)
+    const path=route(lang,key), prefix='../'.repeat(path.split('/').length-1)||'./'
+    const card = base+preview
+    templates+=`<template id="${lang}-${key}">${page(lang,key,true).body}</template>\n`
+    urls.push(url)
+    write('docs/'+path+'index.html',`<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)} | ${brand}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="ru" href="${base+route('ru',key)}">
+<link rel="alternate" hreflang="en" href="${base+route('en',key)}">
+<link rel="alternate" hreflang="x-default" href="${base+route('ru',key)}">
+<meta property="og:site_name" content="${brand}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:type" content="${key==='home'?'website':'article'}">
+<meta property="og:locale" content="${t('ru_RU','en_US')}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${card}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${homeTitle[lang]}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${prefix}media/icon.svg">
+<link rel="stylesheet" href="${prefix}style.css">
+<script defer src="${prefix}main.js"></script>
+</head>
+<body>${body}</body>
+</html>`)
+  }
+  write('docs/media/cover-'+lang+'.svg',cover(ru))
+}
+write('docs/media/icon.svg',mark)
+write('docs/style.css',css)
+write('docs/main.js',js)
+write('docs/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>')
+write('docs/ai-for-everyone.html',`<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Нейросети на практике / AI in Practice</title><style>${css}</style></head>
+<body data-offline><div id="view"></div><noscript>Откройте файл в браузере с JavaScript. Open this file in a browser with JavaScript.</noscript>
+${templates}<script>${js}</script></body></html>`)
