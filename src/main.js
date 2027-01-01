@@ -55,21 +55,41 @@ function quiz(t) {
     reset.hidden = true
     go(0)
   }
+  const example = form.querySelector('[data-example]')
+  const undo = form.querySelector('[data-undo]')
+  const clear = form.querySelector('[type=reset]')
+  const handoff = form.querySelector('.handoff')
+  let draft
   function compose() {
     const text = fields.map(f=>f.value.trim()).filter(Boolean).join('\n')
     result.textContent = text
     result.hidden = !text
     copy.disabled = !text
+    clear.disabled = fields.every(f=>!f.value)
+    example.disabled = fields.every(f=>f.value===f.placeholder)
+    handoff.hidden = !text
+  }
+  function replaceFields(values) {
+    const current = fields.map(f=>f.value)
+    if (current.some(Boolean) && !example.disabled) {
+      draft = current
+      undo.hidden = false
+    }
+    fields.forEach((f,i)=>f.value=values[i])
+    compose()
   }
   form.oninput = compose
   form.onreset = event => {
     event.preventDefault()
-    fields.forEach(field => field.value = '')
-    compose()
+    replaceFields(fields.map(()=>''))
   }
-  form.querySelector('[data-example]').onclick = () => {
-    fields.forEach(f=>f.value=f.placeholder)
+  example.onclick = () => replaceFields(fields.map(f=>f.placeholder))
+  undo.onclick = () => {
+    fields.forEach((f,i)=>f.value=draft[i])
+    draft = null
+    undo.hidden = true
     compose()
+    fields[0].focus()
   }
   copy.onclick = () => copyText(result.textContent,t)
   compose()
@@ -119,7 +139,7 @@ function openPage() {
   document.querySelectorAll('[data-share]').forEach(button=>{
     button.onclick = async () => {
       const anchor = offline ? location.hash.split('/')[1] : location.hash.slice(1)
-      const url = page.url+(['builder','chapters','exercise','activities','claude'].includes(anchor)?'#'+anchor:'')
+      const url = page.url+(['builder','quiz','chapters','exercise','activities','claude'].includes(anchor)?'#'+anchor:'')
       if(navigator.share) {
         try {
           await navigator.share({title:page.title,url})
@@ -134,7 +154,7 @@ function openPage() {
   if (page.key === 'practice') quiz(t)
   initActivity(t)
   if (offline) position(part)
-  else if (['exercise','activities'].includes(key)) position(key)
+  else if (['exercise','activities','quiz'].includes(key)) position(key)
 }
 function position(id) {
   if(id && document.getElementById(id)) document.getElementById(id).scrollIntoView()

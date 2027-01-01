@@ -96,6 +96,55 @@ function initActivity(t){
     task.onchange=()=>jobs.forEach((job,i)=>job.hidden=i!==task.selectedIndex)
     task.onchange()
   }
+  if(key==='prompt'){
+    const details=all('.brief input')
+    const preview=()=>{
+      const [facts,request,short]=details.map(box=>box.checked)
+      find('.notice-sheet strong').textContent=short?
+        (request?t('Не трогайте перила, пожалуйста.','Please keep your hands off the rails.'):t('Ремонт','Repairs')):
+        t('Уважаемые соседи!','Dear neighbors,')
+      const when=facts?t('В среду с 10:00 до 13:00 в первом подъезде красят перила.','Handrails in the east stairwell will be painted on Wednesday, 10 am to 1 pm.'):
+        t('В доме пройдут ремонтные работы.','Repairs are planned in the building.')
+      find('.notice-sheet span').textContent=when+(!short&&request?t(' Пожалуйста, не трогайте перила.',' Please keep your hands off the rails.'):'')
+      if(!facts)show(t('В каком подъезде и когда быть осторожнее?','Which stairwell should I watch out for, and when?'))
+      else if(!request)show(t('Время есть. А о чём ты просишь соседей?','The time is clear. What should people do?'))
+      else if(!short)show(t('Главное в конце. На двери лучше начать с просьбы.','The request comes last. A neighbor in a hurry might miss it.'))
+      else show(t('Теперь просьбу видно сразу. В 13:00 закончат красить. Когда краска высохнет, мы пока не знаем.','The request comes first. Painting ends at 1 pm. We still don’t know when the paint will dry.'),true)
+    }
+    details.forEach(box=>box.onchange=preview)
+    find('[data-brief-copy]').onclick=()=>copyText([t('Напиши объявление о ремонте.','Write a repair notice.'),...details.filter(box=>box.checked).map(box=>box.parentElement.textContent)].join(' '),t)
+    find('[data-restart]').onclick=()=>{
+      details.forEach(box=>box.checked=false)
+      preview()
+    }
+    preview()
+  }
+  if(key==='fix'){
+    const choices=all('[data-route]')
+    const routes=t([
+      ['До парка 25 минут, потом 50 минут пешком по набережной. Всего 75 минут.','Машины больше нет, но прогулка теперь на 15 минут дольше. Сколько времени останется после парка?'],
+      ['Вокруг квартала за 30 минут.','Время подходит, а парк пропал. Скажи, какую часть пути оставить.'],
+      ['До парка 25 минут, потом 30 минут пешком вдоль пруда. Всего 55 минут.','До парка маршрут прежний. На прогулку хватит часа, и ещё пять минут останется.'],
+      ['До парка 25 минут, потом 15 минут на машине.','']
+    ],[
+      ['Walk 25 minutes to the park, then 50 along the river. Total time is 75 minutes.','No car, but you’re 15 minutes over. How much time is left after the park?'],
+      ['Take a 30-minute walk around the block.','That fits, but you lost the park. Say which part of the route to keep.'],
+      ['Walk 25 minutes to the park, then 30 by the pond. Total time is 55 minutes.','You kept the park and have five minutes to spare.'],
+      ['Walk 25 minutes to the park, then drive for 15 minutes.','']
+    ])
+    const change=i=>{
+      choices.forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j))
+      const first=i===1?0:25
+      find('.walk-line i').style.width=first/75*100+'%'
+      find('.walk-line b').style.width=[50,30,30,15][i]/75*100+'%'
+      find('.walk-scale span:nth-child(2)').style.visibility=i===1?'hidden':'visible'
+      find('.journey p').textContent=routes[i][0]
+      show(routes[i][1],i===2)
+    }
+    choices.forEach((btn,i)=>btn.onclick=()=>change(i))
+    find('[data-restart]').onclick=()=>change(3)
+    change(3)
+  }
   if(key==='documents')all('[data-pick]').forEach((b,i)=>{
     b.onclick=()=>{
       all('[data-pick]').forEach(btn=>btn.setAttribute('aria-pressed',btn===b))

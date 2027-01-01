@@ -19,7 +19,10 @@ Curious what it looks like when a neural network learns? Open TensorFlow Playgro
 
 ## Finding a first project
 
-The [Hugging Face course](https://huggingface.co/learn/llm-course/en/chapter1/1) assumes some Python. To build an assistant, try the [AI Engineer Roadmap](https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/README.en.md). For data and model training, try the [ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap/blob/main/README.en.md).
+The [Hugging Face course](https://huggingface.co/learn/llm-course/en/chapter1/1) assumes some Python. If you know the basics, try one of these projects.
+
+- [AI Engineer Roadmap](https://vincere-mori.github.io/ai-engineer-roadmap/en/). Build an assistant that can tell a general shipping question from a request to track a particular order.
+- [ML Engineer Roadmap](https://vincere-mori.github.io/ml-engineer-roadmap/en/). A shop can call 100 customers per shift. Test whether a model helps decide whom to call.
 
 You can read the books online for free. Some courses ask you to sign up. If a course offers a paid certificate, look for an option to take the lessons without it.
 

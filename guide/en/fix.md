@@ -2,6 +2,8 @@
 
 You ask for an hour-long walk. Halfway through the route, the chat suggests getting in a car. You don’t have one. How do you keep the part you liked?
 
+[Fix the route](https://vincere-mori.github.io/ai-for-everyone/en/fix/#exercise)
+
 ## Keep the start and replace the ending
 
 > Keep your route as far as the park. We’ll be on foot the whole way. Replace the drive with a walk and keep the total under an hour.

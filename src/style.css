@@ -31,6 +31,7 @@ header a:hover,.share:hover,aside a:hover,.row:hover,.task:hover,.section-head a
 html[lang=en] .intro h1{font-size:clamp(38px,7.4vw,96px)}
 .intro h1{font-size:clamp(60px,8.1vw,100px);letter-spacing:-.028em;line-height:1.17;margin-left:-.04em}
 .intro em{color:var(--accent);white-space:nowrap}
+.intro p a{display:inline-block;max-width:100%}
 .intro p{max-width:27em;font-size:clamp(18px,1.82vw,22px);margin-top:9px;line-height:1.45;text-wrap:pretty}
 .start{border-top:1.5px solid}
 .section-head,.end,footer{justify-content:space-between;gap:16px}
@@ -80,7 +81,12 @@ li::marker{color:var(--accent)}
 .next:hover{color:var(--accent)}
 .training{max-width:810px;margin:43px auto 74px}
 .training p{margin:12px 0}
-.train-top .plain{display:inline-flex}
+.train-top .plain{display:inline-flex;margin-right:18px;min-height:36px}
+.handoff{border-top:1px solid var(--line);margin-top:5px;padding-top:17px}
+.handoff p{max-width:63ch}
+.handoff .tools{gap:12px 22px}
+form .plain{min-height:36px}
+form .tools{row-gap:4px}
 .quiz{margin:35px 0 60px;scroll-margin-top:12px;border-bottom:1px solid;padding-bottom:32px}
 .steps{gap:10px;margin-bottom:25px;border-bottom:1px solid}
 .steps button{min-width:47px;height:46px;position:relative;font-size:18px}

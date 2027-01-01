@@ -26,7 +26,7 @@ function page(lang,key,offline=false) {
   const home=key==='home', training=key==='practice', n=chapters.findIndex(c=>c[0]===key)
   const path=route(lang,key), url=base+path, root='../'.repeat(path.split('/').length-1)||'./'
   const brand=t('ИИ с нуля','AI for Beginners')
-  const chapterTitle = i=>chapters[i][ru?1:2]
+  const chapterTitle = id=>chapters.find(c=>c[0]===id)[ru?1:2]
   function href(k,anchor='',l=lang) {
     if (offline) return '#'+l+'-'+k+(anchor?'/'+anchor:'')
     return root + route(l,k) + (anchor?'#'+anchor:'')
@@ -57,7 +57,7 @@ function page(lang,key,offline=false) {
     })
   }
   function block(s) {
-    if(labs[key] && s.endsWith(']('+url+'#exercise)')) return activity(key,t,href,prompt)
+    if(labs[key] && s.endsWith(']('+url+'#exercise)')) return activity(key,t,href,prompt,chapterTitle)
     if (s.startsWith('## ') && key==='free-ai' && s.endsWith('Claude')) return `<h2 id="claude">${inline(s.slice(3))}</h2>`
     if (s.startsWith('## ')) return `<h2>${inline(s.slice(3))}</h2>`
     if (s.startsWith('> ')) return prompt(inline(s.slice(2)))
@@ -75,7 +75,7 @@ function page(lang,key,offline=false) {
   if (home) {
     main=`<main class="wrap">
 <section class="intro"><div><h1>${t('ИИ <em>с нуля</em>','AI <em>for Beginners</em>')}</h1>
-<p>${t(`<a href="${href('free-ai','exercise')}">Выбери бесплатную нейросеть</a> или <a href="${href('practice','activities')}">попробуй первое задание</a> без регистрации.`,`<a href="${href('free-ai','exercise')}">Find a tool</a> for your task or try an <a href="${href('practice','activities')}">exercise</a> without signing up.`)}</p></div>
+<p>${t(`<a href="${href('free-ai','exercise')}">Выбери нейросеть под задачу</a> или <a href="${href('practice','quiz')}">попробуй первое задание</a> без регистрации.`,`<a href="${href('free-ai','exercise')}">Find a tool</a> for your task or try the <a href="${href('practice','quiz')}">first exercise</a> without signing up.`)}</p></div>
 <a class="typewriter" href="${href('first-chat')}" aria-label="${t('Кино в 19:00, встреча в 18:40. Открыть первую главу','Movie at 7 pm, meet at 6:40 pm. Open chapter one')}">${typewriter(ru)}</a></section>
 <section class="start"><div class="section-head"><h2>${t('С чего начать','Start here')}</h2><a href="${href('home','chapters')}">${t('Все главы','All chapters')}</a></div>
 ${tasks.map(([id,action,detail,label,description],i)=>`<a class="task" href="${href(id)}"><span class="num">${num(i)}</span>${picture(i)}<span class="task-name">${t(action,label)}</span><span class="desc">${t(detail,description)}</span>${arrow}</a>`).join('\n')}</section>
@@ -97,12 +97,18 @@ ${explanation(i,t)}
     main=`<main class="wrap training"><div class="train-top"><h1>${t('Тренажёр','Practice room')}</h1>
 <p>${t('В каждом примере два варианта. Выбери один и посмотри, что из этого выйдет.','Pick one of the two replies and see how the conversation plays out.')}</p>
 <a class="plain" href="${href('practice','builder')}">${t('Сразу к своему запросу','Skip to the prompt builder')}</a><a class="plain" href="${href('practice','activities')}">${t('Задания в главах','Chapter exercises')}</a></div>
-<div class="quiz"><div class="steps">${exercises[lang].map((e,i)=>`<button data-step="${i}" aria-label="${i+1}. ${e[0]}" ${i?'':'aria-current="step"'}>${i+1}</button>`).join('')}</div>
+<div class="quiz" id="quiz"><div class="steps">${exercises[lang].map((e,i)=>`<button data-step="${i}" aria-label="${i+1}. ${e[0]}" ${i?'':'aria-current="step"'}>${i+1}</button>`).join('')}</div>
 ${cases}<button class="reset" data-reset hidden>${t('Начать заново','Start over')}</button></div>
 <section id="builder"><h2 tabindex="-1">${t('Свой запрос','Build your own prompt')}</h2><p>${t('Заполни те поля, которые пригодятся. Текст останется в браузере, пока ты сам не отправишь его в чат.','Describe the task, then copy the result into a chat. Your draft stays in this browser.')}</p>
 <form>${[[t('Что хочется сделать?','What do you need?'),t('Напиши сообщение друзьям','Write a text to my friends')],[t('Что уже известно?','What do you know?'),t('В пятницу фильм в 19:00. Встречаемся у касс за 20 минут','Meet at the ticket counter 20 minutes before Friday’s 7 pm film')],[t('Как должен выглядеть ответ?','How should the reply look?'),t('Одна фраза с точным временем встречи','One sentence with the exact meeting time')]].map(([label,ex])=>`<label>${label}<textarea rows="2" placeholder="${ex}"></textarea></label>`).join('')}
-<div class="tools"><button type="button" class="plain" data-example>${t('Подставить пример','Fill example')}</button><button type="reset" class="plain">${t('Очистить','Clear')}</button></div>
-<output></output><div class="tools"><button type="button" class="primary" data-result disabled>${copyIcon}${t('Скопировать запрос','Copy prompt')}</button><a href="${href('free-ai')}">${t('Выбрать чат','Where to try it')}</a></div>
+<div class="tools"><button type="button" class="plain" data-example>${t('Подставить пример','Fill example')}</button><button type="reset" class="plain">${t('Очистить','Clear')}</button><button type="button" class="plain" data-undo hidden>${t('Вернуть мой текст','Restore my draft')}</button></div>
+<output></output>
+<div class="tools"><button type="button" class="primary" data-result disabled>${copyIcon}${t('Скопировать запрос','Copy prompt')}</button><a href="${href('free-ai','exercise')}"${offline?'':' target="_blank" rel="noopener"'}>${t('Подобрать сервис','Find a tool')}</a></div>
+<div class="handoff" hidden>
+<h3>${t('Где попробовать','Try it in a chat')}</h3>
+<p>${t('Скопируй запрос и открой чат. На телефоне зажми поле сообщения и выбери «Вставить». На компьютере нажми Ctrl+V, на Mac нажми Command+V.','Copy your prompt and open a chat. On a phone, press and hold the message box and tap Paste. On a computer, press Ctrl+V or Command+V on a Mac.')}</p>
+<div class="tools">${(ru?[['Алиса AI','https://alice.yandex.ru/'],['ГигаЧат','https://giga.chat/'],['DeepSeek','https://chat.deepseek.com/']]:[['ChatGPT','https://chatgpt.com/'],['DeepSeek','https://chat.deepseek.com/'],['Qwen','https://chat.qwen.ai/']]).map(([name,link])=>`<a href="${link}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('')}</div>
+</div>
 </form></section>
 ${directory(t,href,arrow)}
 <noscript><a href="${href('first-chat')}">${t('Прочитать разбор без JavaScript','Read the example without JavaScript')}</a></noscript></main>`
@@ -113,7 +119,7 @@ ${directory(t,href,arrow)}
     <article><div class="count"><a href="${href('home','chapters')}">${t('Глава','Chapter')} ${n+1}</a>${labs[key]?`<a hidden class="jump" href="${href(key,'exercise')}">${t('К заданию','Try the exercise')}</a>`:''}</div><h1>${esc(title)}</h1>
     ${md.slice(1).map(block).join('\n')}
     <div class="end"><a href="${href('practice','builder')}">${t('Собрать свой запрос','Build a prompt')}</a>${share}</div>
-    <a class="next" href="${href(next?next[0]:'practice')}"><small>${t('Дальше','Next')}</small>${next?chapterTitle(n+1):t('Тренажёр','Practice room')}${arrow}</a></article></main>`
+    <a class="next" href="${href(next?next[0]:'practice')}"><small>${t('Дальше','Next')}</small>${next?chapterTitle(next[0]):t('Тренажёр','Practice room')}${arrow}</a></article></main>`
   }
   const body=`<div data-lang="${lang}" data-key="${key}" data-url="${url}" data-title="${esc(title)}">${header}${main}${footer}</div>`
   return {body,title,description,url,brand}

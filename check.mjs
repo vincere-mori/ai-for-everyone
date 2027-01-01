@@ -33,6 +33,7 @@ for (const lang of ['ru','en']) {
     assert.ok(html.includes('<meta property="og:site_name" content="'+brand+'">'),file)
     if(key==='home') {
       assert.ok(html.replace(/<\/?em>/g,'').includes('<h1>'+brand+'</h1>'),file)
+      assert.ok(html.includes(route(lang,'practice')+'#quiz'),file)
       const cover = read('docs/media/cover-'+lang+'.svg')
       const card = readFileSync('docs/media/'+lang+'.png')
       assert.deepEqual([card.readUInt32BE(16),card.readUInt32BE(20)],[1200,630])
@@ -68,6 +69,9 @@ for (const lang of ['ru','en']) {
       assert.ok(html.includes('id="claude"'))
       const jobs=html.match(/<option value=/g).length
       assert.ok(jobs>0)
+      for(const entry of html.split('<div data-job hidden>').slice(1)){
+        assert.ok(entry.split('</p>')[0].includes('<a href="https://'),file)
+      }
       assert.equal(html.match(/<div data-job hidden>/g).length,jobs)
       assert.equal(html.match(/<button data-copy>/g).length,jobs)
     }
@@ -78,7 +82,16 @@ for (const lang of ['ru','en']) {
     }
     if(key==='practice'){
       assert.equal(html.match(/class="explainer"/g)?.length,5)
-      assert.equal(html.match(/#exercise"/g)?.length,Object.keys(labs).length)
+      const directory = html.split('id="activities">')[1].split('</section>')[0]
+      assert.equal(directory.match(/#exercise"/g).length,Object.keys(labs).length)
+      for(const id of Object.keys(labs)) {
+        const destination = route(lang,id)+'#exercise'
+        assert.ok(directory.includes(destination),destination)
+      }
+      assert.ok(html.includes('id="quiz"'))
+      assert.ok(html.includes('data-undo hidden'))
+      assert.ok(html.includes('class="handoff"'))
+      assert.ok(html.includes(route(lang,'free-ai')+'#exercise'))
     }
     if(key==='home'||labs[key]){
       const kind=key==='home'?'deepseek-qwen':key

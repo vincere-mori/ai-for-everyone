@@ -21,8 +21,8 @@
 <meta property="og:image:alt" content="ИИ с нуля. Как задать вопрос нейросети и проверить ответ">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../media/icon.svg">
-<link rel="stylesheet" href="../../style.css?v=0a8691e6ab">
-<script defer src="../../main.js?v=a20c372256"></script>
+<link rel="stylesheet" href="../../style.css?v=8d6e959489">
+<script defer src="../../main.js?v=7fb9b22c2c"></script>
 </head>
 <body><div data-lang="ru" data-key="prompt" data-url="https://vincere-mori.github.io/ai-for-everyone/ru/prompt/" data-title="Как сформулировать запрос к нейросети"><header class="wrap"><a class="brand" href="../../"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="44" viewBox="-1 -2 34 44" aria-hidden="true"><g transform="translate(0 0)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g><g transform="translate(3 3)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g><g transform="translate(6 6)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g></svg>Справочник</a>
 <nav><a href="../../ru/practice/">Тренажёр</a><a href="../../ru/agents/">Агенты</a><a href="../../ru/free-ai/">Сервисы</a><a href="../../ru/resources/">Книги</a></nav>
@@ -44,8 +44,12 @@
 <a href="../../ru/how-it-works/" ><span>15</span>Как устроены нейросети</a>
 <a href="../../ru/local/" ><span>16</span>Запуск на компьютере</a>
 <a href="../../ru/resources/" ><span>17</span>Бесплатные книги и курсы</a></aside>
-    <article><div class="count"><a href="../../#chapters">Глава 8</a></div><h1>Как сформулировать запрос к нейросети</h1>
+    <article><div class="count"><a href="../../#chapters">Глава 8</a><a hidden class="jump" href="../../ru/prompt/#exercise">К заданию</a></div><h1>Как сформулировать запрос к нейросети</h1>
     <p>«Напиши объявление о ремонте». Это уже запрос, или промпт. С такого сообщения легко получить в ответ «Уважаемые жильцы, приносим извинения за неудобства». А что за неудобства?</p>
+<section class="lab" data-lab="prompt" id="exercise" hidden>
+  <h2>Что написать на двери?</h2><p>Добавляй подробности к просьбе «Напиши объявление о ремонте». Посмотри, как меняется пример на листке.</p><div class="brief"><label><input type="checkbox"><span>В среду с 10:00 до 13:00 в первом подъезде красят перила.</span></label><label><input type="checkbox"><span>Попроси соседей не трогать перила.</span></label><label><input type="checkbox"><span>Две строки для двери. Начни с просьбы.</span></label></div>
+      <div class="notice-sheet"><strong></strong><span></span></div>
+      <div class="tools"><button class="plain" data-brief-copy>Скопировать запрос</button><button class="plain" data-restart>Сначала</button></div><p class="response" role="status"></p></section>
 <h2>Чего чат пока не знает</h2>
 <p>В среду будут красить перила. Соседям нужно знать, где можно испачкать рукав. С этого и начнём.</p>
 <div class="prompt"><p>В среду с 10:00 до 13:00 в первом подъезде будут красить перила. Попроси соседей не трогать их. Сколько будет сохнуть краска, пока неизвестно.</p><button data-copy><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-.5A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></svg>Скопировать</button></div>

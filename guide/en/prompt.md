@@ -2,6 +2,8 @@
 
 “Write a notice about repairs” is already a prompt. The chat can supply a polite greeting. It has no idea which part of the building people need to avoid.
 
+[Build the notice](https://vincere-mori.github.io/ai-for-everyone/en/prompt/#exercise)
+
 ## What the chat doesn't know yet
 
 What would keep your neighbor from getting paint on their sleeve? Put those details in the message.

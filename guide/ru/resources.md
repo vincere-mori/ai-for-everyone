@@ -19,7 +19,10 @@
 
 ## Где взять первую задачу для своего проекта
 
-В [курсе Hugging Face на русском](https://huggingface.co/learn/llm-course/ru/chapter1/1) пригодится Python. Если хочется написать своего помощника, открой [AI Engineer Roadmap](https://github.com/vincere-mori/ai-engineer-roadmap). Для работы с данными и обучения моделей есть [ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap).
+В [курсе Hugging Face на русском](https://huggingface.co/learn/llm-course/ru/chapter1/1) пригодится Python. Если уже знаешь основы, попробуй одну из двух задач.
+
+- [AI Engineer Roadmap](https://vincere-mori.github.io/ai-engineer-roadmap/). Собери помощника, который отличает вопрос о сроках доставки от просьбы найти конкретную посылку.
+- [ML Engineer Roadmap](https://vincere-mori.github.io/ml-engineer-roadmap/). Магазин успевает обзвонить 100 покупателей за смену. Проверь, поможет ли модель выбрать, кому позвонить.
 
 Книги открываются на сайтах авторов бесплатно. На курсах иногда нужна регистрация. Если предлагают оплатить сертификат, проверь, можно ли просто пройти уроки без него.
 
