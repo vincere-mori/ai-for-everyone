@@ -8,6 +8,8 @@ Paste this into a fresh conversation in each service. You can add [Kimi](https:/
 
 > Compare two photo studios for a two-hour shoot. Studio A charges $90 an hour plus a single $30 lighting fee per booking. Studio B charges $110 an hour including lighting. Show both calculations and the difference. Can I cancel for free? Use only these terms.
 
+[Compare rates](https://vincere-mori.github.io/ai-for-everyone/en/deepseek-qwen/#exercise)
+
 Look for three things.
 
 - A costs $90 * 2 + $30 = $210. The lighting fee applies once.

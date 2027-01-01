@@ -9,6 +9,7 @@ export const groups = [
   ]],
   ['Чаты и запросы', 'Chats and prompts', [
     ['free-ai', 'Бесплатные нейросети в России и мире', 'Free AI tools around the world'],
+    ['chatgpt', 'Как пользоваться ChatGPT', 'How to use ChatGPT'],
     ['deepseek-qwen', 'DeepSeek, Qwen или Kimi', 'DeepSeek, Qwen or Kimi'],
     ['prompt', 'Как составить запрос', 'Writing a prompt'],
     ['fix', 'Как исправить ответ', 'Fixing a reply']
@@ -16,6 +17,7 @@ export const groups = [
   ['Другие задачи', 'More ways to use AI', [
     ['study', 'Как учиться с нейросетью', 'Studying with hints'],
     ['media', 'Картинки, голос и видео', 'Images, voice and video'],
+    ['agents', 'Как работать с ИИ-агентом', 'Working with an AI agent'],
     ['privacy', 'Как защитить свои данные', 'Protecting your data']
   ]],
   ['Как это работает', 'How it works', [

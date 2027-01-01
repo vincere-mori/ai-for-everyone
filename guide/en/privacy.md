@@ -6,6 +6,8 @@ Check the edges of a screenshot before you upload it. When you're looking at a d
 
 Imagine writing to support about a delay. The screenshot includes your address, phone number, barcode and order number. A short description is enough for the draft.
 
+[Remove personal information](https://vincere-mori.github.io/ai-for-everyone/en/privacy/#exercise)
+
 > My order was due Monday. It's Wednesday now. Help me ask support for an updated delivery date. Leave [order] in place of the number.
 
 Fill in the number in the store's official support channel. Even without a name, a rare job title, address and date can identify someone. Crop screenshots and inspect the final file before sharing. At work, use only approved tools and material.

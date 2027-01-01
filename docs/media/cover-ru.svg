@@ -1,41 +1,66 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" class="cover">
   <style>
-@keyframes tap {0%{transform:translate(6px,4px)}55%{transform:translate(-8px,-8px) scale(.96)}75%{transform:translate(-8px,-8px) scale(1.02)}}
-@keyframes slip {45%{transform:translateY(-8px)}72%{transform:translateY(2px)}}
-@keyframes openLetter {46%,62%{transform:scaleY(-.76);fill:#d69e35}}
-@keyframes inspect {35%{transform:translate(-9px,2px) rotate(-14deg)}70%{transform:translate(9px,-3px) rotate(-5deg)}}
 @media(prefers-reduced-motion:no-preference){
- .flap{transform-origin:34px 12px}
- .cursor{transform-origin:47px 24px}
- .lens{transform-origin:35px 30px;transform:rotate(-9deg)}
- .task:is(:hover,:focus-visible) .cursor,.cover .cursor{animation:tap .69s ease-in-out}
- .task:is(:hover,:focus-visible) .ribbon,.cover .ribbon{animation:slip .63s ease-in-out}
- .task:is(:hover,:focus-visible) .flap,.cover .flap{animation:openLetter .9s ease-in-out}
- .task:is(:hover,:focus-visible) .lens,.cover .lens{animation:inspect .96s ease-in-out}
- .cover .cursor{animation-delay:.2s}
- .cover .ribbon{animation-delay:.75s}
- .cover .flap{animation-delay:1.22s}
- .cover .lens{animation-delay:1.91s}
-}</style>
+  @keyframes typeNote{0%,13%{stroke-dashoffset:19}40%,53%{stroke-dashoffset:11}90%,100%{stroke-dashoffset:0}}
+  @keyframes editMark{0%,60%{opacity:0}64%,84%{opacity:1}100%{opacity:0}}
+  .caret{opacity:0}
+  .words{stroke-dasharray:19 19}
+  .task:is(:hover,:focus-visible) .words{animation:typeNote .78s ease-out}
+  .task:is(:hover,:focus-visible) .caret{animation:editMark 1.22s}
+  .leaf{transform-origin:34px 20px;transition:transform .58s cubic-bezier(.45,.1,.27,.94)}
+  .task:is(:hover,:focus-visible) .leaf{transform:perspective(105px) rotateY(-164deg)}
+  .lid,.inside{transform-origin:34px 15px}
+  .inside{transform:scaleY(0);transition:transform .14s ease-in .27s}
+  .lid{transition:transform .15s ease-out .41s}
+  .note{transition:transform .27s ease-in}
+  .task:is(:hover,:focus-visible) .lid{transform:scaleY(0);transition:transform .13s ease-in}
+  .task:is(:hover,:focus-visible) .inside{transform:scaleY(1);transition:transform .17s ease-out .13s}
+  .task:is(:hover,:focus-visible) .note{transform:translateY(-15px);transition:transform .31s .26s}
+  .lens{transition:transform .44s ease-in-out}
+  .task:is(:hover,:focus-visible) .lens{transform:translate(-6px,9px)}
+}
+@media(prefers-reduced-motion:reduce){.caret,.inside{display:none}}
+</style>
   <rect width="1200" height="630" fill="#f7f5ef"/>
   <g font-family="Arial, sans-serif" fill="#262923">
   <g transform="translate(61 37)"><g transform="translate(0 0)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g><g transform="translate(3 3)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g><g transform="translate(6 6)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g></g>
   <text x="115" y="64" font-size="23">Бесплатный справочник</text>
-  <text x="1136" y="64" text-anchor="end" font-size="22">14 глав и тренажёр</text>
+  <text x="1136" y="64" text-anchor="end" font-size="22">16 глав и тренажёр</text>
   <path d="M60 98H1140M60 286H1140" stroke="#262923" stroke-width="1.5"/>
   <text x="53" y="229" font-family="Times New Roman, serif" font-size="104" letter-spacing="-3">Нейросети <tspan fill="#a1361e" font-style="italic">на практике</tspan></text>
   <g transform="translate(60 314)">
-  <g transform="translate(7 27) scale(1.22)" stroke="#262923" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><g transform="rotate(-9 35 30)"><rect x="6" y="7" width="56" height="37" rx="8" fill="#df8e79"/><path d="M19 42v13l17-13" fill="#df8e79"/><path d="M15 19h37m-37 9h23"/><path d="M15 32h18" opacity=".5"/></g>
-<path class="cursor" d="M47 24l22 14-12 2-4 11Z" fill="#faf9f4"/></g>
+  <g transform="translate(7 27) scale(1.22)" stroke="#262923" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><g transform="rotate(-7 35 30)">
+<path fill="#df8e79" d="M14 6H55q7 0 7 7v23q0 7-7 7H35L19 54l2-11h-7q-8 0-8-7V13q0-7 8-7Z"/>
+<path d="M15 17h34m-34 9h17" fill="none"/>
+<path class="words" d="M15 34h19" fill="none"/>
+<path class="caret" opacity="0" d="M38 30v8"/>
+</g></g>
   <text x="122" y="74" font-size="35" font-family="Times New Roman, serif" letter-spacing="-.65">Открыть чат впервые</text>
   <path d="M0 123H520" stroke="#bcbab2"/></g><g transform="translate(620 314)">
-  <g transform="translate(7 27) scale(1.22)" stroke="#262923" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><g transform="rotate(9 35 28)"><path fill="#94adc1" d="M12 8H60V49H12Z"/><path d="M20 8v41"/><path d="M29 17h22v13H29Z" fill="#ffffef"/><path d="M33 21h10m-10 4h15"/><path class="ribbon" fill="#b34228" d="M41 39h8v15l-4-4-4 4Z"/></g></g>
+  <g transform="translate(7 27) scale(1.22)" stroke="#262923" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><g transform="rotate(7 35 29)">
+<path d="M34 11q12-5 31-4v41q-18-2-31 4-10-6-30-4V7q19-1 30 4Z" fill="#829fbc"/>
+<path d="M34 9Q23 3 7 5v39q14-1 27 5 14-7 28-5V5Q44 3 34 9Z" fill="#fff9e9"/>
+<path d="M34 9v40m-22-36 16 3m-16 4 16 3m-16 4 10 2m18-14 16-3m-16 10 16-3m-16 10 12-2" stroke-width="1.35"/>
+<path d="M43 33l7-2v21l-3-3-4 5Z" stroke-width="1.5" fill="#b34228"/>
+<g class="leaf"><path d="M34 9Q47 0 61 4v38q-14 0-27 7Z" fill="#f6edd5"/><path d="M40 15l15-4m-15 11 15-4m-15 11 10-3" stroke-width="1.3"/></g></g></g>
   <text x="122" y="74" font-size="35" font-family="Times New Roman, serif" letter-spacing="-.65">Понять сложный текст</text>
   <path d="M0 123H520" stroke="#bcbab2"/></g><g transform="translate(60 453)">
-  <g transform="translate(7 27) scale(1.22)" stroke="#262923" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><g transform="rotate(-9 35 30)"><path d="M5 12h58v37H5Z" fill="#f1c85e"/><path d="M5 49l27-24h5l26 24" fill="#f5d481"/><path class="flap" d="M5 12l29 23 29-23" fill="#f8dc91"/><path d="M9 44l13-11m-9 12l8-7" stroke-width="1"/></g></g>
+  <g transform="translate(7 27) scale(1.22)" stroke="#262923" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><g transform="rotate(-8 35 29)">
+<rect x="6" y="15" width="57" height="35" rx="1.5" fill="#d49b43"/>
+<path class="inside" transform="scale(1 0)" d="M6 15l29-19 28 19" fill="#e2ae56"/>
+<g class="note"><path d="M13 43V16h43v27Z" fill="#fff8e0"/>
+<path d="M18 22h31m-31 5h24m-24 5h15" stroke-width="1.35"/></g>
+<path d="M6 15l29 20 28-20v35H6Z" fill="#f1c85e"/>
+<path d="M6 50l24-19 5 4 5-4 23 19" fill="#f3d37a"/>
+<path class="lid" d="M6 15l29 20 28-20Z" fill="#f9dc94"/></g></g>
   <text x="122" y="74" font-size="35" font-family="Times New Roman, serif" letter-spacing="-.65">Написать сообщение</text>
   <path d="M0 123H520" stroke="#bcbab2"/></g><g transform="translate(620 453)">
-  <g transform="translate(7 27) scale(1.22)" stroke="#262923" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><g class="lens" transform="rotate(-9 35 30)"><path d="M42 36L55 52Q62 51 62 47L47 32Z" fill="#869775"/><circle cx="32" cy="22" r="19" fill="#afc19d"/><circle cx="32" cy="22" r="14" fill="#fffdf3"/><path d="M24 20Q27 13 33 14" fill="none"/><path d="M51 39l-4 4"/></g></g>
+  <g transform="translate(7 27) scale(1.22)" stroke="#262923" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><g transform="rotate(-7 34 27)"><path d="M9 8h38v44H9Z" fill="#fff9e9"/>
+<path d="M16 17h24m-24 7h15m-15 7h24m-24 7h16m-16 7h11" stroke-width="1.25"/>
+<path d="M16 31h24" stroke="#b7442d" stroke-width="2.5"/></g>
+<g class="lens"><path d="M42 36L55 52Q62 51 62 47L47 32Z" fill="#869775"/><circle cx="32" cy="22" r="18" fill="none" stroke-width="5" stroke="#afc19d"/><circle cx="32" cy="22" r="20.5" fill="none"/>
+<circle cx="32" cy="22" r="14.5" fill="#f6fff2" fill-opacity=".28"/><path d="M25 16Q28 12 33 12" stroke="white" stroke-width="3" fill="none"/>
+<path d="M51 39l-4 4"/></g></g>
   <text x="122" y="74" font-size="35" font-family="Times New Roman, serif" letter-spacing="-.65">Проверить ответ</text>
   <path d="M0 123H520" stroke="#bcbab2"/></g>
   </g></svg>

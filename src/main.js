@@ -119,7 +119,7 @@ function openPage() {
   document.querySelectorAll('[data-share]').forEach(button=>{
     button.onclick = async () => {
       const anchor = offline ? location.hash.split('/')[1] : location.hash.slice(1)
-      const url = page.url+(['builder','chapters'].includes(anchor)?'#'+anchor:'')
+      const url = page.url+(['builder','chapters','exercise','activities'].includes(anchor)?'#'+anchor:'')
       if(navigator.share) {
         try {
           await navigator.share({title:page.title,url})
@@ -132,7 +132,9 @@ function openPage() {
     }
   })
   if (page.key === 'practice') quiz(t)
+  initActivity(t)
   if (offline) position(part)
+  else if (['exercise','activities'].includes(key)) position(key)
 }
 function position(id) {
   if(id && document.getElementById(id)) document.getElementById(id).scrollIntoView()

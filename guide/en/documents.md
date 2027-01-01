@@ -10,6 +10,8 @@ Try this excerpt first. You can paste it as it stands.
 
 > I plan to pick up my order on Friday at 6:30 pm. When would that be a problem? Do I need a receipt? Quote the words that support your answer. The policy reads "Pickup on weekdays from noon to 7 pm. No pickup on the last business day of the month. Give us your order number."
 
+[Find the exception](https://vincere-mori.github.io/ai-for-everyone/en/documents/#exercise)
+
 Most Fridays, you'll make it. If Friday is the last business day of the month, the trip is wasted. You'll need an order number. The policy says nothing about a receipt. In a real PDF, search for the quoted phrase and read the next paragraph. Printed page numbers can differ from the viewer's.
 
 ## Read a photo

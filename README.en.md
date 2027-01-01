@@ -6,6 +6,8 @@ New to AI chat? In [the first chapter](guide/en/first-chat.md) we’ll plan a mo
 
 Try [five exercises](https://vincere-mori.github.io/ai-for-everyone/en/practice/) without an account, or [build a prompt of your own](https://vincere-mori.github.io/ai-for-everyone/en/practice/#builder).
 
+[Try editing with ChatGPT](guide/en/chatgpt.md). [Have an agent compare two studios](guide/en/agents.md) and check its math. [More exercises](https://vincere-mori.github.io/ai-for-everyone/en/practice/#activities).
+
 ## Chapters
 
 ### First steps
@@ -18,21 +20,23 @@ Try [five exercises](https://vincere-mori.github.io/ai-for-everyone/en/practice/
 ### Chats and prompts
 
 - [05. Free AI tools around the world](guide/en/free-ai.md)
-- [06. DeepSeek, Qwen or Kimi](guide/en/deepseek-qwen.md)
-- [07. Writing a prompt](guide/en/prompt.md)
-- [08. Fixing a reply](guide/en/fix.md)
+- [06. How to use ChatGPT](guide/en/chatgpt.md)
+- [07. DeepSeek, Qwen or Kimi](guide/en/deepseek-qwen.md)
+- [08. Writing a prompt](guide/en/prompt.md)
+- [09. Fixing a reply](guide/en/fix.md)
 
 ### More ways to use AI
 
-- [09. Studying with hints](guide/en/study.md)
-- [10. Images, voice and video](guide/en/media.md)
-- [11. Protecting your data](guide/en/privacy.md)
+- [10. Studying with hints](guide/en/study.md)
+- [11. Images, voice and video](guide/en/media.md)
+- [12. Working with an AI agent](guide/en/agents.md)
+- [13. Protecting your data](guide/en/privacy.md)
 
 ### How it works
 
-- [12. How neural networks work](guide/en/how-it-works.md)
-- [13. Running a local model](guide/en/local.md)
-- [14. Free books and courses](guide/en/resources.md)
+- [14. How neural networks work](guide/en/how-it-works.md)
+- [15. Running a local model](guide/en/local.md)
+- [16. Free books and courses](guide/en/resources.md)
 
 [Practice with answers on GitHub](guide/en/practice.md) / [AI Engineer Roadmap](https://github.com/vincere-mori/ai-engineer-roadmap) / [ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap)
 

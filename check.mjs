@@ -3,6 +3,8 @@ import {dirname, resolve} from 'node:path'
 import {strict as assert} from 'node:assert'
 import {base, keys, route} from './src/catalog.mjs'
 
+import {labs} from './src/activities.mjs'
+
 const read = file => readFileSync(file, 'utf8')
 const offline = read('docs/ai-for-everyone.html')
 const map = read('docs/sitemap.xml')
@@ -39,9 +41,20 @@ for (const lang of ['ru','en']) {
         links.add(dest.href)
         continue
       }
-      const target = 'docs/'+dest.href.split('#')[0].slice(base.length)+(dest.pathname.endsWith('/')?'index.html':'')
+      const target = 'docs/'+dest.pathname.slice(new URL(base).pathname.length)+(dest.pathname.endsWith('/')?'index.html':'')
       assert.ok(existsSync(target),file+' '+target)
       if(dest.hash) assert.ok(read(target).includes('id="'+dest.hash.slice(1)+'"'),link)
+    }
+    if(key==='practice'){
+      assert.equal(html.match(/class="explainer"/g)?.length,5)
+      assert.equal(html.match(/#exercise"/g)?.length,Object.keys(labs).length)
+    }
+    if(key==='home'||labs[key]){
+      const kind=key==='home'?'deepseek-qwen':key
+      assert.equal(html.match(/id="exercise"/g)?.length,1,file)
+      assert.ok(html.includes('data-lab="'+kind+'"'),file)
+      assert.ok(html.includes('class="response" role="status"'),file)
+      assert.ok(!html.includes(url+'#exercise'),file)
     }
     if(key==='home') continue
     const doc = 'guide/'+lang+'/'+key+'.md'

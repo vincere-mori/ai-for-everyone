@@ -6,6 +6,8 @@
 
 В [тренажёре](https://vincere-mori.github.io/ai-for-everyone/ru/practice/) можно проверить себя на пяти примерах без регистрации. Есть и [форма для своего запроса](https://vincere-mori.github.io/ai-for-everyone/ru/practice/#builder).
 
+[Как работать с ChatGPT](guide/ru/chatgpt.md). [Поручи агенту сравнить две студии](guide/ru/agents.md) и проверь его расчёт. [Все задания в главах](https://vincere-mori.github.io/ai-for-everyone/ru/practice/#activities).
+
 ## Главы
 
 ### Первые шаги
@@ -18,21 +20,23 @@
 ### Чаты и запросы
 
 - [05. Бесплатные нейросети в России и мире](guide/ru/free-ai.md)
-- [06. DeepSeek, Qwen или Kimi](guide/ru/deepseek-qwen.md)
-- [07. Как составить запрос](guide/ru/prompt.md)
-- [08. Как исправить ответ](guide/ru/fix.md)
+- [06. Как пользоваться ChatGPT](guide/ru/chatgpt.md)
+- [07. DeepSeek, Qwen или Kimi](guide/ru/deepseek-qwen.md)
+- [08. Как составить запрос](guide/ru/prompt.md)
+- [09. Как исправить ответ](guide/ru/fix.md)
 
 ### Другие задачи
 
-- [09. Как учиться с нейросетью](guide/ru/study.md)
-- [10. Картинки, голос и видео](guide/ru/media.md)
-- [11. Как защитить свои данные](guide/ru/privacy.md)
+- [10. Как учиться с нейросетью](guide/ru/study.md)
+- [11. Картинки, голос и видео](guide/ru/media.md)
+- [12. Как работать с ИИ-агентом](guide/ru/agents.md)
+- [13. Как защитить свои данные](guide/ru/privacy.md)
 
 ### Как это работает
 
-- [12. Как устроены нейросети](guide/ru/how-it-works.md)
-- [13. Запуск на компьютере](guide/ru/local.md)
-- [14. Бесплатные книги и курсы](guide/ru/resources.md)
+- [14. Как устроены нейросети](guide/ru/how-it-works.md)
+- [15. Запуск на компьютере](guide/ru/local.md)
+- [16. Бесплатные книги и курсы](guide/ru/resources.md)
 
 [Задания с ответами на GitHub](guide/ru/practice.md) / [AI Engineer Roadmap](https://github.com/vincere-mori/ai-engineer-roadmap) / [ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap)
 

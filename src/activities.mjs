@@ -1,0 +1,192 @@
+export const labs = {
+  'first-chat':['Договориться о встрече','Set a meeting time'],
+  documents:['Найти исключение в правилах','Find the exception in a policy'],
+  daily:['Сократить письмо мастеру','Edit a message to a technician'],
+  'fact-check':['Успеть в музей','Get to the museum on time'],
+  chatgpt:['Отредактировать объявление с ChatGPT','Edit a notice with ChatGPT'],
+  'deepseek-qwen':['Сравнить цены фотостудий','Compare studio prices'],
+  study:['Проверить скидку','Check a discount'],
+  media:['Разместить заголовок афиши','Fit a poster headline'],
+  privacy:['Скрыть данные в накладной','Remove personal details'],
+  agents:['Проверить работу агента','Supervise an agent'],
+  'how-it-works':['Продолжить фразу','Continue a sentence']
+}
+
+const drawing = (w,h,content) => `<svg aria-hidden="true" viewBox="0 0 ${w} ${h}" fill="none" stroke="#292a24" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">${content}</svg>`
+const repeat = (n, render) => Array.from({length:n},(_,i)=>render(i)).join('')
+
+function camera(){
+  return drawing(480,300,`
+  <path fill="#c9d4cc" stroke="none" d="M67 270C1 257 2 153 76 82S297 22 370 43c111 32 123 202-17 223Z"/>
+  <path d="M28 269h411M107 277h91m93 0h58" stroke-width="1.5"/>
+  <path d="M352 185l-25 84h89l-30-84" fill="#9aaea5"/>
+  <g transform="rotate(9 363 153)">
+   <path d="M292 56H434V225H292Z" fill="#fffef2"/>
+   <path d="M303 67H423V191H303Z" fill="#f2c974"/>
+   <path d="M304 179l52-63 22 25 16-21 28 35v35H304" fill="#909e87"/>
+   <circle cx="388" cy="99" r="13" fill="#cb5335"/>
+   <path d="M318 78h22m-22 6h14M395 209h14M345 49h44v14h-44Z" fill="#ede0b9"/>
+  </g>
+  <path stroke-width="7" d="M101 122C10 122 20 253 68 258C135 268 311 306 309 179"/>
+  <path stroke="#f0bc77" stroke-width="2" stroke-dasharray="4 7" d="M101 122C10 122 20 253 68 258C135 268 311 306 309 179"/>
+  <g transform="rotate(-7 188 167)">
+   <rect x="112" y="73" width="44" height="29" rx="5" fill="#9baea8"/>
+   <path d="M118 80v10m7-10v10m7-10v10m7-10v10m7-10v10" stroke-width="1.5"/>
+   <path d="M168 99l16-42h66l22 42" fill="#eee9d8"/>
+   <path d="M191 69h51l5 15h-62Z" fill="#313e3c"/>
+   <rect x="277" y="79" width="34" height="22" rx="4" fill="#c64e2e"/>
+   <rect x="74" y="92" width="258" height="151" rx="17" fill="#859fbb"/>
+   <rect x="67" y="91" width="255" height="145" rx="15" fill="#f9efd8"/>
+   <path d="M67 127h255v88H67Z" fill="#cc5637"/>
+   <rect x="80" y="100" width="40" height="18" rx="4" fill="#424a42"/>
+   <path d="M87 114l12-10m1 11 12-10" stroke="#f8eedb"/>
+   <rect x="83" y="135" width="44" height="72" rx="8" fill="#e58a64"/>
+   ${repeat(7,i=>`<path d="M91 ${145+i*8}h26" stroke-width="1.5"/>`)}
+   <circle cx="282" cy="111" r="8" fill="#edc66e"/>
+   <path d="M285 145h22m-22 7h13"/>
+   <circle cx="213" cy="172" r="65" fill="#303c3b"/>
+   <circle cx="206" cy="169" r="63" fill="#e8dfc7"/>
+   <g class="focus-ring">
+    ${repeat(48,i=>`<path transform="rotate(${i*7.5} 206 169)" d="M206 111v${i%4?4:9}" stroke-width="1.7"/>`)}
+    <path d="M199 110h14l-7 9Z" fill="#c5422b"/>
+   </g>
+   <circle cx="206" cy="169" r="47" fill="#465c66"/>
+   <circle cx="206" cy="169" r="37" fill="#93adbe"/>
+   <circle class="iris" cx="206" cy="169" r="25" fill="#233c43"/>
+   <path d="M182 160q7-16 20-16" stroke="#fff9df" stroke-width="6"/>
+   <circle cx="214" cy="180" r="5" stroke="none" fill="#fff8db"/>
+  </g>
+  <path d="M25 269h57m356 0h16" stroke-width="1.3"/>`)
+}
+
+function slider(label,min,max,value,step){
+  return `<label class="scale"><span>${label}</span><strong data-value></strong><input type="range" min="${min}" max="${max}" value="${value}" step="${step}"></label>`
+}
+const actions=(items,kind='pick')=>`<div class="options">${items.map((s,i)=>`<button type="button" data-${kind}="${i}">${s}</button>`).join('')}</div>`
+const bars=labels=>labels.map(s=>`<div class="bar"><span>${s}</span><div><i></i></div><b></b></div>`).join('')
+const result='<p class="response" role="status"></p>'
+export function studio(t,href,home){
+  const label=t('Где дешевле снимать?','Which studio costs less?')
+  return `<section class="lab studio ${home?'feature':''}" id="exercise" data-lab="deepseek-qwen" hidden>
+${home?camera():''}
+  <div><h2>${label}</h2>
+  <p>${t('Чат советует студию А. Там берут 900 рублей в час и ещё 300 за свет на всю съёмку. В студии Б час со светом стоит 1100 рублей. Когда цены сравняются?','The chatbot suggests Studio A at $90 an hour plus $30 for lights per booking. Studio B charges $110 an hour with lighting. Find the break-even time.')}</p>
+  ${slider(t('Длительность съёмки','Shoot length'),60,240,120,30)}
+  ${bars([t('А','A'),t('Б','B')])}${result}
+  <a href="${href('agents','exercise')}">${t('Проверить, как агент выберет студию на два часа','Check an agent’s choice for a two-hour shoot')}</a></div></section>`
+}
+
+const slip = drawing(104,96,`<g transform="rotate(-8 52 48)"><path d="M16 9h72v78l-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5-6-5-6 5Z" fill="#fffbee"/><path d="M27 23h51M27 34h25m14 0h11M27 45h25m14 0h11M27 56h25m14 0h11M27 68h50" stroke-width="1.7"/><path d="M30 39h45" stroke="#dfb65a" opacity=".75" stroke-width="8"/></g>`)
+
+function dial(){
+  return drawing(150,150,`<circle cx="75" cy="75" r="68" fill="#d58269"/><circle cx="75" cy="75" r="60" fill="#fffbec"/>
+  ${repeat(60,i=>`<path transform="rotate(${6*i} 75 75)" stroke-width="${i%5?1:2.5}" d="M75 20v${i%5?3:8}"/>`)}
+  <path class="hour" d="M75 75V44" stroke-width="6"/><path class="minute" d="M75 82V31" stroke="#a1361e" stroke-width="3.5"/><circle cx="75" cy="75" r="4" fill="#27291f"/>`)
+}
+
+function agentDrawing(t){
+  const folder=`<path d="M4 17V7h22l6 7h24v33H4Z" fill="#deb04c"/><path d="M10 31V6h35v28" fill="#fefbeb"/><path d="M17 12h19m-19 5h12"/><path class="folder-edge" d="M4 47L0 21h51l5 26Z" fill="#f4d177"/>`
+  const plan=`<path d="M11 4h37v46H11Z" fill="#a3bbd1"/><path d="M20 1h18v9H20Z" fill="#f6edda"/><path class="write-plan" d="M19 18h4m5 0h12m-21 9h4m5 0h12m-21 9h4m5 0h9"/>`
+  const bill=`<g transform="rotate(-8 30 28)"><path d="M9 4h41v43l-5-4-5 4-5-4-5 4-5-4-5 4-5-4-6 4Z" fill="#faf7e9"/><path d="M17 13h25M17 21h12m6 0h7M17 30h25"/><ellipse class="audit" cx="39" cy="21" rx="11" ry="7" stroke="#b33723"/></g>`
+  const letter=`<path d="M3 13l26-12 26 12v34H3Z" fill="#acbc9d"/><g class="draft-paper"><path d="M11 37V9h36v26" fill="#fff9e7"/><path d="M18 15h20m-20 6h13"/></g><path d="M3 47V13l26 18 26-18v34Z" fill="#a1b9a5"/><path d="M3 47l26-19 26 19" fill="#bdcba3"/>`
+  const names=t(['Доступ','План','Расчёт','Письмо'],['Access','Plan','Cost','Draft'])
+  return `<ol class="stages">${[folder,plan,bill,letter].map((s,i)=>`<li>${drawing(60,54,s)}${names[i]}</li>`).join('')}</ol>`
+}
+
+export function activity(key,t,href){
+  if(key==='deepseek-qwen')return studio(t,href,false)
+  const lab=(title,lead,inside)=>`<section class="lab" data-lab="${key}" id="exercise" hidden>
+  <h2>${title}</h2><p>${lead}</p>${inside}${result}</section>`
+  const reset=`<button class="plain" data-restart>${t('Сначала','Start over')}</button>`
+  const check=`<div class="tools"><button class="primary" data-check>${t('Проверить','Check')}</button>${reset}</div>`
+  switch(key){
+    case 'first-chat':return lab(t('Во сколько у касс?','When should we meet?'),
+      t('Сеанс перенесли на 19:30. Перед началом хочешь оставить четверть часа. Передвинь ползунок и сверь время с ответом чата.','The film now starts at 7:30 pm. Set aside a quarter of an hour before the show and compare the message with your chatbot’s reply.'),
+      `<div class="ticket">${dial()}<div><span>${t('Встреча у касс','Meet at the counter')}</span><strong></strong></div></div>${slider(t('До начала фильма','Before showtime'),0,60,20,5)}`)
+    case 'documents':return lab(t('В какую пятницу заказ не выдадут?','When can’t you pick up an order?'),
+      t('Чат обещает, что в пятницу в 18:30 заказ выдадут всегда. Нажми на строчку, которую он пропустил.','The chatbot promises pickup every Friday at 6:30 pm. Select the line it missed.'),
+      `<div class="excerpt">${slip}${actions(t(['Выдача по будням с 12:00 до 19:00.','В последний рабочий день месяца выдачи нет.','Назовите номер заказа.'],['Pickup on weekdays from noon to 7 pm.','No pickup on the last business day of the month.','Give us your order number.']))}</div>`)
+    case 'daily':return lab(t('Что вычеркнуть?','What would you cut?'),
+      t('Перенеси встречу без объяснения причин. Сохрани оба варианта времени. Нажимай на фразы, чтобы вычеркнуть или вернуть их.','Reschedule without explaining why. Keep both time slots. Select phrases to strike them out or bring them back.'),
+      actions(t(['Здравствуйте!','Сегодня в 16:00 не получится.','У меня сломалась машина.','Вам удобно завтра после 18:00','или в субботу утром?'],['Hi!','I can’t make it today at 4 pm.','My car broke down.','Would tomorrow after 6 pm','or Saturday morning work?']),'phrase')+check)
+    case 'fact-check':return lab(t('Успеешь на выставку?','Can you still see the show?'),
+      t('Чат советует приехать к 19:30. Касса закрывается в 18:45, вход в 19:00, а сам музей в 20:00. Попробуй приехать в 18:50 с билетом и без него.','The chat suggests arriving at 7:30 pm. Try 6:50 pm with and without a ticket. Ticket sales end at 6:45 pm, admission ends at 7 and the museum closes at 8.'),
+      `<div class="timeline"><div></div><i></i><span>${t('18:00','6 pm')}</span><span>${t('19:00','7 pm')}</span><span>${t('20:00','8 pm')}</span></div>
+      ${slider(t('Приеду в','Arrival'),1080,1200,1170,5)}
+      <label class="with-ticket"><input type="checkbox">${t('Билет уже куплен','I have a ticket')}</label>`)
+    case 'study':return lab(t('Верни прежнюю цену','Restore the original price'),
+      t('После скидки 20% куртка за 2000 рублей стоит 1600. На сколько процентов нужно поднять цену, чтобы вернуть её к 2000?','After 20% off, a $200 jacket costs $160. How much do you need to raise the price to get back to $200?'),
+      slider(t('Наценка','Markup'),0,50,20,1)+bars(t(['Было','Со скидкой','Теперь'],['Original','On sale','Now'])))
+    case 'media':return lab(t('Поместится ли заголовок?','Will the headline fit?'),
+      t('Подвинь рисунок так, чтобы верхняя треть афиши осталась свободной под текст. Пунктир показывает её границу.','Move the illustration so the top third is free for type. The dashed line marks the boundary.'),
+      `<div class="poster">${poster(t)}<div>${slider(t('Сдвиг вниз','Move down'),0,110,0,5)}
+      <p>${t('Как попросить об этом в чате','A follow-up for the chat')}</p>
+      <div class="prompt"><p>${t('Сдвинь книгу и обе руки ниже. Сохрани размер книги и цвет обложки. Верхнюю треть оставь пустой.','Move the book and both hands down. Keep the book the same size and color. Leave the top third blank.')}</p><button data-copy>${t('Скопировать','Copy')}</button></div></div></div>`)
+    case 'privacy':return lab(t('Что оставить на накладной?','What should stay on the label?'),
+      t('Для жалобы на задержку нужна только дата. Нажми на лишние поля вымышленной накладной, затем проверь, что увидит чат.','You only need the delivery day to report a delay. Select details to hide on this fictional label, then check what the chat would see.'),
+      `<div class="label-paper">${actions(t(['Аня С.','ул. Примерная, 8','Заказ 04187','Доставка в понедельник','Штрихкод'],['Alex S.','8 Example Street','Order 04187','Due Monday','Barcode']),'mask')}</div>${check}`)
+    case 'how-it-works':return lab(t('Как продолжить фразу?','Which way will the sentence go?'),
+      t('Выбери продолжение дважды. Рядом с каждым вариантом указано, сколько раз он встретился в десяти придуманных примерах. Здесь целые слова, у модели могут быть и части слов.','Choose twice. The counts come from ten made-up sentences. This illustration uses whole words. A model can use parts of words too.'),
+      `<div class="sentence"></div><div class="options" data-words></div>${reset}`)
+    case 'chatgpt':return lab(t('Что ответить ChatGPT?','What should you tell ChatGPT?'),
+      t('Во вторник с 10:00 до 14:00 в третьем подъезде отключат горячую воду. Холодная останется. Причина неизвестна. В этой учебной переписке выбери, что попросить исправить.','Building 3 will lose hot water on Tuesday from 10 am to 2 pm. Cold water will be available. No reason is given. Pick a follow-up in this sample conversation.'),
+      `<div class="turn"><h3 tabindex="-1"></h3><p></p><div class="options"></div></div>
+      <div class="tools"><button data-draft class="primary" hidden>${t('Скопировать текст','Copy notice')}</button>${reset}</div>`)
+    case 'agents':return lab(t('Какую студию выберет агент?','Which studio will the agent pick?'),
+      t('Нужна студия на два часа и черновик письма. Это тренировка в браузере. За пределы страницы ничего не уйдёт.','You need a studio for two hours and an email draft. This is a simulation. Nothing leaves this page.'),
+      `${agentDrawing(t)}<div class="turn"><h3 tabindex="-1"></h3><p></p><div class="options"></div></div>
+      <div class="tools"><button data-draft class="primary" hidden>${t('Скопировать письмо','Copy draft')}</button>${reset}</div>`)
+    default:throw Error(key)
+  }
+}
+
+export function directory(t,href,arrow){
+  return `<section class="directory" id="activities"><h2>${t('Задания в главах','Exercises by chapter')}</h2>
+  ${Object.entries(labs).map(([key,names])=>`<a class="row" href="${href(key,'exercise')}">${t(...names)}${arrow}</a>`).join('')}</section>`
+}
+
+export function explanation(i,t) {
+  const times=t(['19:00','18:40'],['7:00 pm','6:40 pm'])
+  const details=[
+    `<div class="clockwork"><div><small>${t('Начало фильма','Showtime')}</small><strong>${times[0]}</strong></div><span>- 20 ${t('мин','min')}</span><div><small>${t('Встреча','Meet at')}</small><strong>${times[1]}</strong></div></div>`,
+    `<div class="window"><strong>${t('14:00','2 pm')}</strong><span>${t('Время приезда','Arrival window')}</span><strong>${t('18:00','6 pm')}</strong></div>`,
+    `<div class="notes">${t(['Фото','Лена','Когда?','Текст','Кто?','К среде'],['Photos','Lee','When?','Copy','Who?','By Wednesday']).map((s,j)=>`<span class="${j===2||j===4?'unclear':''}">${s}</span>`).join('')}</div>`,
+    `<div class="redaction"><span>${t('[заказ]','[order]')}</span><s>${t('Адрес','Address')}</s><s>${t('Телефон','Phone')}</s></div>`,
+    `<div class="window entry"><strong>${t('19:00','7 pm')}</strong><span>${t('Вход закрыт','No entry')}</span><strong>${t('20:00','8 pm')}</strong></div>`
+  ]
+  return `<div class="explainer">${details[i]}</div>`
+}
+
+function poster(t) {
+  const hands = `<g class="exchange">
+    <path d="M-36 140L80 167l17 75L-30 280Z" fill="#b0442a"/>
+    <path d="M-13 174l74 16m-55 52 59-22M16 181l27 4" stroke="#f4b296" stroke-width="1.5"/>
+    <path d="M48 174l32-14 23-18 44-11q9-2 11 4t-6 10l-26 10 34 18-10 34-45 18q-13 4-44-1Z" fill="#e9a27b"/>
+    <path d="M191 131l6-20q5-11 12-6l31 15q12 6 19 21l15 11 2 61-51-7-38-10Z" fill="#f4b38d"/>
+    <path d="M255 133l82 19v109l-93-47Z" fill="#557492"/>
+    <path d="M260 143l-11 65m20-61-11 64m19-59-10 62" stroke="#c4d8d4" stroke-width="2.8"/>
+    <g transform="rotate(-11 163 166)">
+      <path d="M108 94H219V244H108q-6 0-6-7V101q0-7 6-7Z" fill="#994431"/>
+      <path d="M110 223H216V240H110q-7 0-7-9t7-8Z" fill="#fbf0cd"/>
+      <path d="M117 232h97m-61 4h57" stroke-width="1.1"/>
+      <path d="M108 87H220V225H107q-5 0-5 6V94q0-7 6-7Z" fill="#f2c042"/>
+      <path d="M117 88v136" stroke="#a47822"/>
+      <circle cx="169" cy="146" r="30" fill="#f8e7b5"/>
+      <path d="M161 158q-9-9-5-20l-1-12 10 8q6-3 12 0l8-9v14q5 15-6 21l10 8q-17 16-42-3Z" fill="#282a22"/>
+      <path d="M161 142l5 2m9 0 5-3" stroke="#fae9b9"/>
+      <path d="M147 192h45m-40 7h35"/>
+      <path d="M183 232h11v27l-6-7-5 7Z" fill="#b0442a"/>
+    </g>
+    <path d="M79 172l30-15 24-12q11-5 14 2 3 6-7 14l-24 19q1 19-17 28" fill="#e9a27b"/>
+    <path d="M123 152l10 11q13-7 8-13t-18 2Z" fill="#f4c2a6" stroke-width="1.35"/>
+    <path d="M244 158l-18-8-17-20q-8-8-15-2-5 6 1 16l17 23q1 15 18 22" fill="#f4b38d"/>
+    <path d="M196 138l8 9 8-7q-7-12-13-9t-3 7Z" fill="#fbd9be" stroke-width="1.35"/>
+    <path d="M52 162l16 76-23 9-15-81Z" fill="#d86a48"/><circle cx="51" cy="216" r="4" fill="#fcdfba"/>
+  </g>`
+  return drawing(320,404,`<path d="M1 1H319V403H1Z" fill="#f6efda" stroke="#bcae91"/>
+   <g font-family="Georgia,Times New Roman,serif" stroke="none" font-size="58" letter-spacing="-2">
+    <text x="22" y="63" fill="#272c24">${t('Обмен','Book')}</text><text x="42" y="116" font-style="italic" fill="#9e371d">${t('книгами','swap')}</text>
+   </g>
+   ${hands}<path d="M0 135h320" stroke-width="1.3" stroke="#74634f" stroke-dasharray="4 6"/>
+  `)
+}

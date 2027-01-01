@@ -8,6 +8,8 @@ A chatbot says "You can arrive at the museum at 7:30 pm on Saturday. It closes a
 
 **Saturday, 10 am to 8 pm. Last admission at 7 pm. Ticket office closes at 6:45 pm.**
 
+[Check admission times](https://vincere-mori.github.io/ai-for-everyone/en/fact-check/#exercise)
+
 The chat got the closing time right. What mattered for your trip was the next line about last admission.
 
 ## When to use the web

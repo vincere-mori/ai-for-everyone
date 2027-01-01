@@ -6,6 +6,8 @@ A store takes 20% off a jacket, then raises the price by 20%. Shouldn't that put
 
 > A jacket costs $200. Why doesn't a 20% discount followed by a 20% increase restore the original price? I can work out percentages but I don't understand why this happens.
 
+[Restore the original price](https://vincere-mori.github.io/ai-for-everyone/en/study/#exercise)
+
 The first 20% is based on $200, so you save $40. The next 20% is based on $160, so you add just $32. The final price is $192.
 
 ## Ask for a hint

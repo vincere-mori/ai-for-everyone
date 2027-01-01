@@ -8,6 +8,8 @@ Choose image creation in [Qwen](https://qwen.ai/) or try [GigaChat](https://giga
 
 > Draw a portrait poster for a book swap. In the lower part, one hand passes a book with a yellow cover to another. Overhead view, large flat shapes, paper-colored background. Leave the top third empty for a headline. No lettering.
 
+[Try the headline](https://vincere-mori.github.io/ai-for-everyone/en/media/#exercise)
+
 Try placing the title on the poster. If it's tight, ask the chat to move the hands down and keep the overhead view. Add the date and address in an editor. If the event moves, you can change the text without redoing the artwork.
 
 ## A voice note

@@ -1,6 +1,8 @@
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
 import {dirname} from 'node:path'
 import {base, repo, groups, chapters, keys, route, num, homeTitle, trainingTitle} from './src/catalog.mjs'
+import {activity, labs, studio, directory, explanation} from './src/activities.mjs'
 import {tasks, picture, mark, cover, motion} from './src/art.mjs'
 
 const read = path => readFileSync(path,'utf8').trim()
@@ -10,8 +12,10 @@ function write(path, data) {
 }
 const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const exercises = JSON.parse(read('src/practice.json'))
-const css = read('src/style.css')+'\n'+motion
-const js = read('src/main.js')
+const css = read('src/style.css')+'\n'+read('src/activities.css')+'\n'+motion.trim()
+const js = read('src/activities.js')+'\n'+read('src/main.js')
+const revision = source=>createHash('sha256').update(source).digest('hex').slice(0,10)
+const cssVersion=revision(css), jsVersion=revision(js)
 const copyIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-.5A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></svg>'
 const arrow = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
 const shareIcon = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12H3v8q0 1 1 1h16q1 0 1-1v-8h-2"/></svg>'
@@ -28,7 +32,7 @@ function page(lang,key,offline=false) {
   }
   const md = n<0?'':read('guide/'+lang+'/'+key+'.md').replace(/\r/g,'').split('\n\n---\n\n')[0].split('\n\n')
   const title = home?homeTitle[lang]:training?trainingTitle[lang]:md[0].slice(2)
-  const description = home?t('Бесплатный гайд и тренажёр. Где открыть чат, как написать первый запрос и проверить ответ. Примеры для учёбы, работы и дома, DeepSeek, Qwen и сервисы в России.','A free hands-on guide to choosing an AI chat, writing your first prompt and checking replies. Try five everyday exercises and build a prompt of your own.')
+  const description = home?t('Бесплатный справочник для начинающих с заданиями. Как пользоваться нейросетями, проверять ответы и работать с ИИ-агентами. ChatGPT, DeepSeek, Qwen и сервисы в России.','Try ChatGPT, DeepSeek and Qwen examples. Practice writing prompts, checking replies and working with an AI agent in free browser exercises.')
     :training?t('Пять упражнений без регистрации и конструктор запросов. Попробуй уточнить время встречи, исправить ошибку и проверить источник.','Try five exercises without an account. Clarify a meeting time, catch a mistake and check a source. Build a prompt to take to any chatbot.')
     :md[1].replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*/g,'').replace(/^(.{85,156}[.!?]) .*/,'$1')
   const share=`<button class="share" data-share aria-label="${t('Поделиться ссылкой','Share link')}">${shareIcon}<span>${t('Поделиться','Share')}</span></button>`
@@ -36,7 +40,7 @@ function page(lang,key,offline=false) {
   const prompt = (content,label=copy)=>`<div class="prompt"><p>${content}</p><button data-copy>${copyIcon}${label}</button></div>`
   const download=offline?`<a href="${url}">${t('На сайте','Online')}</a>`:`<a href="${root}ai-for-everyone.html" download>${t('Скачать гайд','Download guide')}</a>`
   const header=`<header class="wrap"><a class="brand" href="${href('home')}">${mark}${t('Справочник','Guide')}</a>
-<nav><a href="${href('practice')}">${t('Тренажёр','Practice')}</a><a href="${href('free-ai')}">${t('Сервисы','Tools')}</a><a href="${href('resources')}">${t('Книги','Books')}</a></nav>
+<nav><a href="${href('practice')}">${t('Тренажёр','Practice')}</a><a href="${href('agents')}">${t('Агенты','Agents')}</a><a href="${href('free-ai')}">${t('Сервисы','Tools')}</a><a href="${href('resources')}">${t('Книги','Books')}</a></nav>
 <div class="actions">${download}<a class="lang" hreflang="${other}" aria-label="${t('English','Русский')}" lang="${other}" href="${href(key,'',other)}">${t('EN','RU')}</a></div></header>`
   const footer=`<footer class="wrap"><div><a href="${repo}">GitHub</a><a href="${repo}/blob/main/LICENSE">CC BY-SA 4.0</a><a href="${repo}/issues/new">${t('Сообщить об ошибке','Report a mistake')}</a></div>${share}</footer>
 <div id="notice" role="status"></div>`
@@ -52,6 +56,7 @@ function page(lang,key,offline=false) {
     })
   }
   function block(s) {
+    if(labs[key] && s.endsWith(']('+url+'#exercise)')) return activity(key,t,href)
     if (s.startsWith('## ')) return `<h2>${inline(s.slice(3))}</h2>`
     if (s.startsWith('> ')) return prompt(inline(s.slice(2)))
     if (s.startsWith('```')) return prompt('<code>'+esc(s.split('\n')[1])+'</code>')
@@ -68,9 +73,10 @@ function page(lang,key,offline=false) {
   if (home) {
     main=`<main class="wrap">
 <section class="intro"><h1>${t('Нейросети <em>на практике</em>','AI <em>in Practice</em>')}</h1>
-<p>${t('Выбери задачу и скопируй пример в любой бесплатный чат.','Pick a task and paste the example into a free AI chat.')}</p></section>
+<p>${t(`Попробуй <a href="${href('practice','activities')}">задания</a> прямо здесь или открой пример в знакомом чате.`,`Try an <a href="${href('practice','activities')}">exercise</a> here or take a prompt to your favorite chat.`)}</p></section>
 <section class="start"><div class="section-head"><h2>${t('С чего начать','Start here')}</h2><a href="${href('home','chapters')}">${t('Все главы','All chapters')}</a></div>
 ${tasks.map(([id,action,detail,label,description],i)=>`<a class="task" href="${href(id)}"><span class="num">${num(i)}</span>${picture(i)}<span class="task-name">${t(action,label)}</span><span class="desc">${t(detail,description)}</span>${arrow}</a>`).join('\n')}</section>
+${studio(t,href,true)}
 <section class="contents" id="chapters"><div class="section-head"><h2>${t('Все главы','All chapters')}</h2><a class="plain" href="${href('practice','builder')}">${t('Собрать свой запрос','Build a prompt')}</a></div>
 <div class="groups">${map}</div></section>
 </main>`
@@ -81,13 +87,13 @@ ${tasks.map(([id,action,detail,label,description],i)=>`<a class="task" href="${h
 <div class="choices">${[a,b].map((answer,j)=>`<button data-choice="${j}" data-right="${correct===j}"><b>${j?t('Б','B'):t('А','A')}</b>${answer}</button>`).join('')}</div>
 <div role="status" class="feedback">${[whyA,whyB].map((reason,j)=>`<p hidden>${correct===j?t('Верно. ','Correct. '):t('Попробуй ещё раз. ','Try again. ')}${reason}</p>`).join('')}</div>
 <div class="solution" hidden>
-${i===0?`<div class="clockwork"><div><small>${t('Начало фильма','Showtime')}</small><strong>${t('19:00','7:00 pm')}</strong></div><span>- 20 ${t('мин','min')}</span><div><small>${t('Встреча','Meet at')}</small><strong>${t('18:40','6:40 pm')}</strong></div></div>`:''}
+${explanation(i,t)}
 <b>${t('Как можно написать','One way to say it')}</b><p>${reply}</p><p class="sub">${note}</p>
 <button class="primary" data-next>${i<4?t('Дальше','Next'):t('Собрать свой запрос','Build your own prompt')}${arrow}</button>
 </div></section>`).join('\n')
     main=`<main class="wrap training"><div class="train-top"><h1>${t('Тренажёр','Practice room')}</h1>
 <p>${t('Выбери ответ и посмотри разбор. Все пять задач можно решить без входа в чат.','Choose an answer to see what happens. You can try all five examples without a chat account.')}</p>
-<a class="plain" href="${href('practice','builder')}">${t('Сразу к своему запросу','Skip to the prompt builder')}</a></div>
+<a class="plain" href="${href('practice','builder')}">${t('Сразу к своему запросу','Skip to the prompt builder')}</a><a class="plain" href="${href('practice','activities')}">${t('Задания в главах','Chapter exercises')}</a></div>
 <div class="quiz"><div class="steps">${exercises[lang].map((e,i)=>`<button data-step="${i}" aria-label="${i+1}. ${e[0]}" ${i?'':'aria-current="step"'}>${i+1}</button>`).join('')}</div>
 ${cases}<button class="reset" data-reset hidden>${t('Начать заново','Start over')}</button></div>
 <section id="builder"><h2 tabindex="-1">${t('Свой запрос','Build your own prompt')}</h2><p>${t('Напиши, что тебе нужно, и скопируй готовый текст в чат. Пока ты здесь, он остаётся в браузере.','Describe the task, then copy the result into a chat. Your draft stays in this browser.')}</p>
@@ -95,12 +101,13 @@ ${cases}<button class="reset" data-reset hidden>${t('Начать заново',
 <div class="tools"><button type="button" class="plain" data-example>${t('Подставить пример','Fill example')}</button><button type="reset" class="plain">${t('Очистить','Clear')}</button></div>
 <output></output><div class="tools"><button type="button" class="primary" data-result disabled>${copyIcon}${t('Скопировать запрос','Copy prompt')}</button><a href="${href('free-ai')}">${t('Выбрать чат','Where to try it')}</a></div>
 </form></section>
+${directory(t,href,arrow)}
 <noscript><a href="${href('first-chat')}">${t('Прочитать разбор без JavaScript','Read the example without JavaScript')}</a></noscript></main>`
   } else {
     const next=chapters[n+1]
     main=`<main class="wrap reading"><aside><a class="plain" href="${href('home','chapters')}">${t('Все главы','All chapters')}</a>
     ${chapters.map(([id,a,b],i)=>`<a href="${href(id)}" ${i===n?'aria-current="page"':''}><span>${num(i)}</span>${t(a,b)}</a>`).join('\n')}</aside>
-    <article><div class="count"><a href="${href('home','chapters')}">${t('Глава','Chapter')} ${n+1}</a></div><h1>${esc(title)}</h1>
+    <article><div class="count"><a href="${href('home','chapters')}">${t('Глава','Chapter')} ${n+1}</a>${labs[key]?`<a hidden class="jump" href="${href(key,'exercise')}">${t('К заданию','Try the exercise')}</a>`:''}</div><h1>${esc(title)}</h1>
     ${md.slice(1).map(block).join('\n')}
     <div class="end"><a href="${href('practice','builder')}">${t('Собрать свой запрос','Build a prompt')}</a>${share}</div>
     <a class="next" href="${href(next?next[0]:'practice')}"><small>${t('Дальше','Next')}</small>${next?chapterTitle(n+1):t('Тренажёр','Practice room')}${arrow}</a></article></main>`
@@ -137,6 +144,8 @@ ${practice}
 ${t('Впервые открываешь чат с ИИ? В [первой главе](guide/ru/first-chat.md) договоримся с друзьями о походе в кино. Фильм в 19:00, встреча у касс за 20 минут до начала. Посмотрим, какое время попадёт в сообщение.','New to AI chat? In [the first chapter](guide/en/first-chat.md) we’ll plan a movie night. The film starts at 7 pm and we’re meeting at the ticket counter 20 minutes early. Let’s see which time ends up in the message.')}
 
 ${t('В [тренажёре](https://vincere-mori.github.io/ai-for-everyone/ru/practice/) можно проверить себя на пяти примерах без регистрации. Есть и [форма для своего запроса](','Try [five exercises](https://vincere-mori.github.io/ai-for-everyone/en/practice/) without an account, or [build a prompt of your own](')}${link('practice')}#builder).
+
+${t('[Как работать с ChatGPT](guide/ru/chatgpt.md). [Поручи агенту сравнить две студии](guide/ru/agents.md) и проверь его расчёт. [Все задания в главах](', '[Try editing with ChatGPT](guide/en/chatgpt.md). [Have an agent compare two studios](guide/en/agents.md) and check its math. [More exercises](')}${link('practice')}#activities).
 
 ## ${t('Главы','Chapters')}
 
@@ -180,8 +189,8 @@ ${t('Отправь ссылку на любую главу или [скачай
 <meta property="og:image:alt" content="${homeTitle[lang]}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${prefix}media/icon.svg">
-<link rel="stylesheet" href="${prefix}style.css">
-<script defer src="${prefix}main.js"></script>
+<link rel="stylesheet" href="${prefix}style.css?v=${cssVersion}">
+<script defer src="${prefix}main.js?v=${jsVersion}"></script>
 </head>
 <body>${body}</body>
 </html>`)

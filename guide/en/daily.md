@@ -6,6 +6,8 @@ Sometimes the hard part is the first sentence. Say you need to reschedule a visi
 
 > Write to a repair technician. I can't be home for today's 4 pm appointment. Offer tomorrow after 6 pm or Saturday morning. Be polite and use two sentences. Leave out the reason.
 
+[Edit the note](https://vincere-mori.github.io/ai-for-everyone/en/daily/#exercise)
+
 One version you could send is "Hi, I can't make it today at 4. Would tomorrow after 6 pm or Saturday morning work for you?" If the chat left out Saturday, ask it to put both options in the same question.
 
 ## Plan dinner with what's on hand

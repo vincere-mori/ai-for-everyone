@@ -21,14 +21,14 @@
 <meta property="og:image:alt" content="How to use AI for beginners">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../media/icon.svg">
-<link rel="stylesheet" href="../../style.css">
-<script defer src="../../main.js"></script>
+<link rel="stylesheet" href="../../style.css?v=6071cd3df2">
+<script defer src="../../main.js?v=2026061a9b"></script>
 </head>
 <body><div data-lang="en" data-key="practice" data-url="https://vincere-mori.github.io/ai-for-everyone/en/practice/" data-title="AI prompt practice for beginners"><header class="wrap"><a class="brand" href="../../en/"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="44" viewBox="-1 -2 34 44" aria-hidden="true"><g transform="translate(0 0)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g><g transform="translate(3 3)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g><g transform="translate(6 6)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g></svg>Guide</a>
-<nav><a href="../../en/practice/">Practice</a><a href="../../en/free-ai/">Tools</a><a href="../../en/resources/">Books</a></nav>
+<nav><a href="../../en/practice/">Practice</a><a href="../../en/agents/">Agents</a><a href="../../en/free-ai/">Tools</a><a href="../../en/resources/">Books</a></nav>
 <div class="actions"><a href="../../ai-for-everyone.html" download>Download guide</a><a class="lang" hreflang="ru" aria-label="Русский" lang="ru" href="../../ru/practice/">RU</a></div></header><main class="wrap training"><div class="train-top"><h1>Practice room</h1>
 <p>Choose an answer to see what happens. You can try all five examples without a chat account.</p>
-<a class="plain" href="../../en/practice/#builder">Skip to the prompt builder</a></div>
+<a class="plain" href="../../en/practice/#builder">Skip to the prompt builder</a><a class="plain" href="../../en/practice/#activities">Chapter exercises</a></div>
 <div class="quiz"><div class="steps"><button data-step="0" aria-label="1. Friday at the movies" aria-current="step">1</button><button data-step="1" aria-label="2. An extra promise" >2</button><button data-step="2" aria-label="3. Meeting notes" >3</button><button data-step="3" aria-label="4. A private detail" >4</button><button data-step="4" aria-label="5. Last admission" >5</button></div>
 <section class="exercise" >
 
@@ -36,7 +36,7 @@
 <div class="choices"><button data-choice="0" data-right="false"><b>A</b>Tell my friends about the movie at 7 pm Friday.</button><button data-choice="1" data-right="true"><b>B</b>Remind my friends we're meeting at the ticket counter 20 minutes before Friday's 7 pm screening. Give the exact meeting time.</button></div>
 <div role="status" class="feedback"><p hidden>Try again. The first prompt gives the start time but leaves out the meeting place and how early you'll be there.</p><p hidden>Correct. The chat has everything it needs to calculate a time and include the place.</p></div>
 <div class="solution" hidden>
-<div class="clockwork"><div><small>Showtime</small><strong>7:00 pm</strong></div><span>- 20 min</span><div><small>Meet at</small><strong>6:40 pm</strong></div></div>
+<div class="explainer"><div class="clockwork"><div><small>Showtime</small><strong>7:00 pm</strong></div><span>- 20 min</span><div><small>Meet at</small><strong>6:40 pm</strong></div></div></div>
 <b>One way to say it</b><p>Meet at the ticket counter Friday at 6:40 pm. The film starts at 7.</p><p class="sub">Do the math yourself. If the screening moves half an hour later, you'll meet at 7:10 pm.</p>
 <button class="primary" data-next>Next<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
 </div></section>
@@ -46,7 +46,7 @@
 <div class="choices"><button data-choice="0" data-right="true"><b>A</b>Keep the time window and the call. Don't set an exact time.</button><button data-choice="1" data-right="false"><b>B</b>Make the message shorter and add a thank you.</button></div>
 <div role="status" class="feedback"><p hidden>Correct. 2 pm is just the start of the window. Keep the agreement open.</p><p hidden>Try again. A shorter reply could still promise 2 pm. Name the mistake.</p></div>
 <div class="solution" hidden>
-
+<div class="explainer"><div class="window"><strong>2 pm</strong><span>Arrival window</span><strong>6 pm</strong></div></div>
 <b>One way to say it</b><p>Thanks! I'll expect you between 2 and 6 pm. Please call half an hour ahead.</p><p class="sub">Compare both ends of the window with the original.</p>
 <button class="primary" data-next>Next<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
 </div></section>
@@ -56,7 +56,7 @@
 <div class="choices"><button data-choice="0" data-right="false"><b>A</b>Make it a neat list.</button><button data-choice="1" data-right="true"><b>B</b>List the owner and deadline for each task. Mark missing details as unknown.</button></div>
 <div role="status" class="feedback"><p hidden>Try again. A list would still give the wrong deadline. Ask which task it belongs to.</p><p hidden>Correct. Wednesday refers to copy. There's no deadline for the photos.</p></div>
 <div class="solution" hidden>
-
+<div class="explainer"><div class="notes"><span class="">Photos</span><span class="">Lee</span><span class="unclear">When?</span><span class="">Copy</span><span class="unclear">Who?</span><span class="">By Wednesday</span></div></div>
 <b>One way to say it</b><p>Photos - Lee, deadline unknown. Copy - owner unknown, due Wednesday.</p><p class="sub">The deadline and the owner can belong to different tasks.</p>
 <button class="primary" data-next>Next<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
 </div></section>
@@ -66,7 +66,7 @@
 <div class="choices"><button data-choice="0" data-right="true"><b>A</b>Describe the delay in words and use [order] for the number.</button><button data-choice="1" data-right="false"><b>B</b>Send the whole screenshot and ask the chat to omit the address.</button></div>
 <div role="status" class="feedback"><p hidden>Correct. A description is enough. Fill in the number at the store.</p><p hidden>Try again. Even if the reply omits the address, the screenshot has already been sent.</p></div>
 <div class="solution" hidden>
-
+<div class="explainer"><div class="redaction"><span>[order]</span><s>Address</s><s>Phone</s></div></div>
 <b>One way to say it</b><p>Hi, my order [order] is late. Could you tell me when to expect delivery?</p><p class="sub">Check what the draft itself needs.</p>
 <button class="primary" data-next>Next<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
 </div></section>
@@ -76,7 +76,7 @@
 <div class="choices"><button data-choice="0" data-right="true"><b>A</b>Arrive before 7 and check the hours for the right date.</button><button data-choice="1" data-right="false"><b>B</b>Arrive at 7:30. There's still half an hour left.</button></div>
 <div role="status" class="feedback"><p hidden>Correct. Entry ends at 7. Last admission is the line that matters.</p><p hidden>Try again. Visitors might still be inside at 7:30, but new arrivals can't enter.</p></div>
 <div class="solution" hidden>
-
+<div class="explainer"><div class="window entry"><strong>7 pm</strong><span>No entry</span><strong>8 pm</strong></div></div>
 <b>One way to say it</b><p>Let's go before seven. The museum closes at eight but entry ends an hour earlier.</p><p class="sub">Even a real citation can lead to a page that contradicts the answer.</p>
 <button class="primary" data-next>Build your own prompt<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
 </div></section><button class="reset" data-reset hidden>Start over</button></div>
@@ -85,6 +85,8 @@
 <div class="tools"><button type="button" class="plain" data-example>Fill example</button><button type="reset" class="plain">Clear</button></div>
 <output></output><div class="tools"><button type="button" class="primary" data-result disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-.5A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></svg>Copy prompt</button><a href="../../en/free-ai/">Where to try it</a></div>
 </form></section>
+<section class="directory" id="activities"><h2>Exercises by chapter</h2>
+  <a class="row" href="../../en/first-chat/#exercise">Set a meeting time<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="row" href="../../en/documents/#exercise">Find the exception in a policy<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="row" href="../../en/daily/#exercise">Edit a message to a technician<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="row" href="../../en/fact-check/#exercise">Get to the museum on time<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="row" href="../../en/chatgpt/#exercise">Edit a notice with ChatGPT<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="row" href="../../en/deepseek-qwen/#exercise">Compare studio prices<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="row" href="../../en/study/#exercise">Check a discount<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="row" href="../../en/media/#exercise">Fit a poster headline<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="row" href="../../en/privacy/#exercise">Remove personal details<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="row" href="../../en/agents/#exercise">Supervise an agent<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="row" href="../../en/how-it-works/#exercise">Continue a sentence<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></section>
 <noscript><a href="../../en/first-chat/">Read the example without JavaScript</a></noscript></main><footer class="wrap"><div><a href="https://github.com/vincere-mori/ai-for-everyone">GitHub</a><a href="https://github.com/vincere-mori/ai-for-everyone/blob/main/LICENSE">CC BY-SA 4.0</a><a href="https://github.com/vincere-mori/ai-for-everyone/issues/new">Report a mistake</a></div><button class="share" data-share aria-label="Share link"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12H3v8q0 1 1 1h16q1 0 1-1v-8h-2"/></svg><span>Share</span></button></footer>
 <div id="notice" role="status"></div></div></body>
 </html>

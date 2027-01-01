@@ -6,7 +6,7 @@ You're going to the movies with friends on Friday. The film starts at 7 pm. One 
 
 Try [DeepSeek](https://chat.deepseek.com/) or [choose a service available where you live](free-ai.md). In Russia, two options are [Alice AI](https://alice.yandex.ru/) and [GigaChat](https://giga.chat/). You can use a web browser for this lesson.
 
-Look for a box that says something like "Ask a question," usually near the bottom of the page. If the site asks you to sign in and you'd prefer to try the example first, open the [practice exercise](practice.md).
+You can also follow along in [ChatGPT](chatgpt.md) where available. Look for a box that says something like "Ask a question," usually near the bottom of the page. If the site asks you to sign in and you'd prefer to try the example first, open the [practice exercise](practice.md).
 
 ## Send your first message
 
@@ -34,7 +34,9 @@ If the chat says 7 pm, tell it where the mix-up happened. That's when the movie 
 
 ## Try a change
 
-You've switched tickets. The new showtime is 7:30 pm and your friends want to meet 15 minutes early. Tell the chat what's changed. Look for 7:15 pm and the same meeting spot.
+You've switched tickets. The new showtime is 7:30 pm and your friends want to meet 15 minutes early. Tell the chat what's changed. Check that the meeting spot stays the same.
+
+[Check the meeting time](https://vincere-mori.github.io/ai-for-everyone/en/first-chat/#exercise)
 
 For a different task, select New chat to leave the movie plans behind.
 

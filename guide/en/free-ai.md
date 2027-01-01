@@ -6,7 +6,7 @@ You can try the [movie exercise](first-chat.md) with a free account. In Russia, 
 
 All three services offer a limited free plan. As of January 1, 2027, none lists Russia as a supported country for web chat, even though the tools can reply in Russian.
 
-- [ChatGPT](https://chatgpt.com/) for questions about files and web searches. Check [countries](https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories) and [free features](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq).
+- [ChatGPT](chatgpt.md) for editing, questions about files and search. It isn’t [officially available in Russia](https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories). Try the sample conversation in the guide.
 - [Claude](https://claude.ai/) for revising a draft. Check [regions](https://www.anthropic.com/legal/supported-regions) and [plans](https://claude.com/pricing).
 - [Gemini](https://gemini.google.com/) for explanations and comparing materials. Check [countries](https://support.google.com/gemini/answer/13575153?hl=en) and [limits](https://support.google.com/gemini/answer/16275805?hl=en).
 

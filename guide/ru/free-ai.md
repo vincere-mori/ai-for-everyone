@@ -1,6 +1,6 @@
 # Какие нейросети можно попробовать бесплатно в России и за рубежом
 
-В России для первого сообщения друзьям подойдут [Алису AI](https://alice.yandex.ru/) или [ГигаЧат](https://giga.chat/). Для [примера про кино](first-chat.md) хватит бесплатного чата.
+В России для первого сообщения друзьям подойдут [Алиса AI](https://alice.yandex.ru/) или [ГигаЧат](https://giga.chat/). Для [примера про кино](first-chat.md) хватит бесплатного чата.
 
 ## С чего начать в России
 
@@ -22,7 +22,7 @@
 
 У следующих трёх сервисов есть бесплатный доступ с ограничениями. На 1 января 2027 года России нет в их списках поддерживаемых стран. Такое бывает, даже если сам чат умеет отвечать по-русски.
 
-- [ChatGPT](https://chatgpt.com/) для вопросов по файлам и поиска. [Страны](https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories) и [бесплатные функции](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq).
+- [ChatGPT](chatgpt.md) удобен, когда нужно несколько раз поправить текст или задать вопросы по файлу. В России [официально недоступен](https://help.openai.com/ru-ru/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories). Пример переписки в главе работает без аккаунта.
 - [Claude](https://claude.ai/) для работы с черновиком. [Регионы](https://www.anthropic.com/legal/supported-regions) и [тарифы](https://claude.com/pricing).
 - [Gemini](https://gemini.google.com/) для объяснений и сравнения материалов. [Страны](https://support.google.com/gemini/answer/13575153?hl=en) и [лимиты](https://support.google.com/gemini/answer/16275805?hl=en).
 

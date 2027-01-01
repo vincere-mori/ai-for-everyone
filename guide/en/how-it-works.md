@@ -10,6 +10,8 @@ Text is divided into tokens. A token might be a word, a piece of a word or punct
 
 The model scores possible next tokens and selects one according to its generation settings. That token becomes part of the text and the step repeats. The same prompt can produce different wording.
 
+[Complete the sentence](https://vincere-mori.github.io/ai-for-everyone/en/how-it-works/#exercise)
+
 ## Training and chatting
 
 During training, the model makes predictions on examples. The error helps determine small adjustments to internal numbers called weights. Over many steps the model picks up patterns. Further training may teach instruction following and use feedback on answers.
