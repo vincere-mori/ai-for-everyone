@@ -1,7 +1,7 @@
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {dirname} from 'node:path'
-import {base, repo, groups, chapters, keys, route, num, homeTitle, trainingTitle} from './src/catalog.mjs'
+import {base, repo, groups, chapters, keys, route, num, homeTitle, trainingTitle, descriptions} from './src/catalog.mjs'
 import {activity, labs, studio, directory, explanation} from './src/activities.mjs'
 import {typewriter} from './src/typewriter.mjs'
 import {tasks, picture, mark, cover, motion} from './src/art.mjs'
@@ -33,9 +33,9 @@ function page(lang,key,offline=false) {
   }
   const md = n<0?'':read('guide/'+lang+'/'+key+'.md').replace(/\r/g,'').split('\n\n---\n\n')[0].split('\n\n')
   const title = home?homeTitle[lang]:training?trainingTitle[lang]:md[0].slice(2)
-  const description = home?t('Бесплатный справочник для начинающих с заданиями. Как пользоваться нейросетями, проверять ответы и работать с ИИ-агентами. ChatGPT, DeepSeek, Qwen и сервисы в России.','Try ChatGPT, DeepSeek and Qwen examples. Practice writing prompts, checking replies and working with an AI agent in free browser exercises.')
+  const description = home?t('Как выбрать бесплатную нейросеть в России, задать первый вопрос и проверить ответ. Примеры для ChatGPT, DeepSeek и Qwen. Пять заданий без регистрации.','Try ChatGPT, DeepSeek and Qwen examples. Practice writing prompts, checking replies and working with an AI agent in free browser exercises.')
     :training?t('Пять упражнений без регистрации и конструктор запросов. Попробуй уточнить время встречи, исправить ошибку и проверить источник.','Try five exercises without an account. Clarify a meeting time, catch a mistake and check a source. Build a prompt to take to any chatbot.')
-    :md[1].replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\*\*/g,'').replace(/^(.{85,156}[.!?]) .*/,'$1')
+    :t(...descriptions[key])
   const share=`<button class="share" data-share aria-label="${t('Поделиться ссылкой','Share link')}">${shareIcon}<span>${t('Поделиться','Share')}</span></button>`
   const copy = t('Скопировать','Copy')
   const prompt = (content,label=copy)=>`<div class="prompt"><p>${content}</p><button data-copy>${copyIcon}${label}</button></div>`
@@ -75,7 +75,7 @@ function page(lang,key,offline=false) {
   if (home) {
     main=`<main class="wrap">
 <section class="intro"><div><h1>${t('ИИ <em>с нуля</em>','AI <em>for Beginners</em>')}</h1>
-<p>${t(`<a href="${href('free-ai','exercise')}">Выбери чат</a> под свою задачу или начни с <a href="${href('practice','activities')}">задания</a> без регистрации.`,`<a href="${href('free-ai','exercise')}">Find a tool</a> for your task or try an <a href="${href('practice','activities')}">exercise</a> without signing up.`)}</p></div>
+<p>${t(`<a href="${href('free-ai','exercise')}">Выбери бесплатную нейросеть</a> или <a href="${href('practice','activities')}">попробуй первое задание</a> без регистрации.`,`<a href="${href('free-ai','exercise')}">Find a tool</a> for your task or try an <a href="${href('practice','activities')}">exercise</a> without signing up.`)}</p></div>
 <a class="typewriter" href="${href('first-chat')}" aria-label="${t('Кино в 19:00, встреча в 18:40. Открыть первую главу','Movie at 7 pm, meet at 6:40 pm. Open chapter one')}">${typewriter(ru)}</a></section>
 <section class="start"><div class="section-head"><h2>${t('С чего начать','Start here')}</h2><a href="${href('home','chapters')}">${t('Все главы','All chapters')}</a></div>
 ${tasks.map(([id,action,detail,label,description],i)=>`<a class="task" href="${href(id)}"><span class="num">${num(i)}</span>${picture(i)}<span class="task-name">${t(action,label)}</span><span class="desc">${t(detail,description)}</span>${arrow}</a>`).join('\n')}</section>
@@ -140,9 +140,10 @@ ${practice}
 
 [${t('Собери запрос по частям','Build your own prompt')}](${link('practice')}#builder)`)
   const toc=groups.map(([a,b,group])=>`### ${t(a,b)}\n\n`+group.map(c=>`- [${num(chapters.indexOf(c))}. ${t(c[1],c[2])}](guide/${lang}/${c[0]}.md)`).join('\n')).join('\n\n')
-  write(readme,`<h1><a href="${link('home')}"><img src="docs/media/cover-${lang}.svg" width="100%" alt="${t('ИИ с нуля. Как задать вопрос нейросети и проверить ответ','AI for Beginners. How to ask AI a question and check the answer')}"></a></h1>
+  const coverAlt = t('ИИ с нуля. Как задать вопрос нейросети и проверить ответ','AI for Beginners. How to ask AI a question and check the answer')
+  write(readme,`<h1><a href="${link('home')}"><img src="docs/media/cover-${lang}.svg" width="100%" alt="${coverAlt}"></a></h1>
 
-[${t('Читать на сайте','Read online')}](${link('home')}) / [${t('Тренажёр','Practice')}](${link('practice')}) / [${t('Бесплатные&nbsp;чаты','Free&nbsp;chatbots')}](guide/${lang}/free-ai.md)&nbsp;/&nbsp;[${t('English','Русский')}](${other}) &nbsp; <a href="${repo}#top"><img src="docs/media/star-${lang}.svg" height="34" align="middle" alt="${t('Поставить звезду','Star on GitHub')}"></a> <sub>&nbsp;${t('Вверху&nbsp;нажми&nbsp;<strong>Star</strong>','Click&nbsp;<strong>Star</strong>&nbsp;at&nbsp;the&nbsp;top')}</sub>
+[${t('Читать на сайте','Read online')}](${link('home')}) / [${t('Тренажёр','Practice')}](${link('practice')}) / [${t('Бесплатные чаты','Free chatbots')}](guide/${lang}/free-ai.md) / [${t('English','Русский')}](${other})
 
 ${t('Кино в семь. Договорились собраться за двадцать минут до начала, а чат зовёт всех к семи. В [первой главе](guide/ru/first-chat.md) разберём, что написать, чтобы друзья пришли вовремя.','The film starts at seven. You want to meet twenty minutes early, but the draft tells everyone to arrive at seven. In [the first chapter](guide/en/first-chat.md), write a reminder that gets your friends there on time.')}
 
@@ -165,7 +166,11 @@ ${t('Отправь ссылку на любую главу или [скачай
 
 [${t('ИИ с нуля','AI for Beginners')}](${link('home')}) / [vincere-mori](https://github.com/vincere-mori) / [CC BY-SA 4.0](LICENSE)
 
-[${t('Предложить правку','Suggest a change')}](${repo}/issues/new) / [${t('Сборка сайта','Build the site')}](CONTRIBUTING.md)`)
+[${t('Предложить правку','Suggest a change')}](${repo}/issues/new) / [${t('Сборка сайта','Build the site')}](CONTRIBUTING.md) / [${t('На кофе','Buy me a coffee')}](https://pay.cloudtips.ru/p/6c077990)
+
+<p align="center">
+  <a href="${repo}#top"><img src="docs/media/star-location.png" width="562" alt="${t('Где найти Star в шапке ai-for-everyone','Where to find Star on ai-for-everyone')}"></a>
+</p>`)
   for(const key of keys) {
     const {body,title,description,url,brand}=page(lang,key)
     const path=route(lang,key), prefix='../'.repeat(path.split('/').length-1)||'./'
@@ -192,7 +197,7 @@ ${t('Отправь ссылку на любую главу или [скачай
 <meta property="og:image" content="${card}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${homeTitle[lang]}">
+<meta property="og:image:alt" content="${coverAlt}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${prefix}media/icon.svg">
 <link rel="stylesheet" href="${prefix}style.css?v=${cssVersion}">

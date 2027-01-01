@@ -1,6 +1,6 @@
 <h1><a href="https://vincere-mori.github.io/ai-for-everyone/"><img src="docs/media/cover-ru.svg" width="100%" alt="ИИ с нуля. Как задать вопрос нейросети и проверить ответ"></a></h1>
 
-[Читать на сайте](https://vincere-mori.github.io/ai-for-everyone/) / [Тренажёр](https://vincere-mori.github.io/ai-for-everyone/ru/practice/) / [Бесплатные&nbsp;чаты](guide/ru/free-ai.md)&nbsp;/&nbsp;[English](README.en.md) &nbsp; <a href="https://github.com/vincere-mori/ai-for-everyone#top"><img src="docs/media/star-ru.svg" height="34" align="middle" alt="Поставить звезду"></a> <sub>&nbsp;Вверху&nbsp;нажми&nbsp;<strong>Star</strong></sub>
+[Читать на сайте](https://vincere-mori.github.io/ai-for-everyone/) / [Тренажёр](https://vincere-mori.github.io/ai-for-everyone/ru/practice/) / [Бесплатные чаты](guide/ru/free-ai.md) / [English](README.en.md)
 
 Кино в семь. Договорились собраться за двадцать минут до начала, а чат зовёт всех к семи. В [первой главе](guide/ru/first-chat.md) разберём, что написать, чтобы друзья пришли вовремя.
 
@@ -50,4 +50,8 @@
 
 [ИИ с нуля](https://vincere-mori.github.io/ai-for-everyone/) / [vincere-mori](https://github.com/vincere-mori) / [CC BY-SA 4.0](LICENSE)
 
-[Предложить правку](https://github.com/vincere-mori/ai-for-everyone/issues/new) / [Сборка сайта](CONTRIBUTING.md)
+[Предложить правку](https://github.com/vincere-mori/ai-for-everyone/issues/new) / [Сборка сайта](CONTRIBUTING.md) / [На кофе](https://pay.cloudtips.ru/p/6c077990)
+
+<p align="center">
+  <a href="https://github.com/vincere-mori/ai-for-everyone#top"><img src="docs/media/star-location.png" width="562" alt="Где найти Star в шапке ai-for-everyone"></a>
+</p>

@@ -46,8 +46,12 @@ for (const lang of ['ru','en']) {
     }
     assert.ok(!/undefined|First Prompt|Первый запрос|[—·]/.test(html),file)
     for(const l of ['ru','en']) assert.ok(html.includes(`hreflang="${l}" href="${base+route(l,key)}"`))
+    assert.ok(!html.includes('name="robots" content="noindex"'),file)
+    const description = html.match(/<meta name="description" content="(.+?)"/)[1]
+    assert.ok(description.trim() && !description.includes("]("),file)
+    if(key==='home' && lang==='ru') assert.ok(html.includes('<title>ИИ для начинающих'),file)
     titles.add(html.match(/<title>(.+?)<\/title>/)[1])
-    descriptions.add(html.match(/<meta name="description" content="(.+?)"/)[1])
+    descriptions.add(description)
     assert.ok(offline.includes(`<template id="${lang}-${key}">`))
     for(const [,link] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       const dest = new URL(link,url)

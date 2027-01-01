@@ -1,6 +1,6 @@
 <h1><a href="https://vincere-mori.github.io/ai-for-everyone/en/"><img src="docs/media/cover-en.svg" width="100%" alt="AI for Beginners. How to ask AI a question and check the answer"></a></h1>
 
-[Read online](https://vincere-mori.github.io/ai-for-everyone/en/) / [Practice](https://vincere-mori.github.io/ai-for-everyone/en/practice/) / [Free&nbsp;chatbots](guide/en/free-ai.md)&nbsp;/&nbsp;[Русский](README.md) &nbsp; <a href="https://github.com/vincere-mori/ai-for-everyone#top"><img src="docs/media/star-en.svg" height="34" align="middle" alt="Star on GitHub"></a> <sub>&nbsp;Click&nbsp;<strong>Star</strong>&nbsp;at&nbsp;the&nbsp;top</sub>
+[Read online](https://vincere-mori.github.io/ai-for-everyone/en/) / [Practice](https://vincere-mori.github.io/ai-for-everyone/en/practice/) / [Free chatbots](guide/en/free-ai.md) / [Русский](README.md)
 
 The film starts at seven. You want to meet twenty minutes early, but the draft tells everyone to arrive at seven. In [the first chapter](guide/en/first-chat.md), write a reminder that gets your friends there on time.
 
@@ -50,4 +50,8 @@ Share a chapter link or [download the entire guide](https://vincere-mori.github.
 
 [AI for Beginners](https://vincere-mori.github.io/ai-for-everyone/en/) / [vincere-mori](https://github.com/vincere-mori) / [CC BY-SA 4.0](LICENSE)
 
-[Suggest a change](https://github.com/vincere-mori/ai-for-everyone/issues/new) / [Build the site](CONTRIBUTING.md)
+[Suggest a change](https://github.com/vincere-mori/ai-for-everyone/issues/new) / [Build the site](CONTRIBUTING.md) / [Buy me a coffee](https://pay.cloudtips.ru/p/6c077990)
+
+<p align="center">
+  <a href="https://github.com/vincere-mori/ai-for-everyone#top"><img src="docs/media/star-location.png" width="562" alt="Where to find Star on ai-for-everyone"></a>
+</p>
