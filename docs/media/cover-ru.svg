@@ -25,7 +25,7 @@
   <g font-family="Arial, sans-serif" fill="#262923">
   <g transform="translate(61 37)"><g transform="translate(0 0)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g><g transform="translate(3 3)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g><g transform="translate(6 6)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g></g>
   <text x="115" y="64" font-size="23">Бесплатный справочник</text>
-  <text x="1136" y="64" text-anchor="end" font-size="22">16 глав и тренажёр</text>
+  <text x="1136" y="64" text-anchor="end" font-size="22">17 глав и тренажёр</text>
   <path d="M60 98H1140M60 286H1140" stroke="#262923" stroke-width="1.5"/>
   <text x="53" y="229" font-family="Times New Roman, serif" font-size="104" letter-spacing="-3">Нейросети <tspan fill="#a1361e" font-style="italic">на практике</tspan></text>
   <g transform="translate(60 314)">

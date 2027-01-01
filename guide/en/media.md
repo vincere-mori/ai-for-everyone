@@ -1,6 +1,6 @@
-# How to make an image, transcribe a voice note and plan a video with AI
+# Making a poster and transcribing a voice note
 
-A friend is hosting a book swap. You need a poster, the meeting time is buried in a voice note, and someone has volunteered to film a short invitation.
+Your friends are hosting a book swap. You’re in charge of the poster. You need an illustration, and the start time is buried somewhere in a voice note.
 
 ## A poster for a book swap
 
@@ -10,23 +10,23 @@ Choose image creation in [Qwen](https://qwen.ai/) or try [GigaChat](https://giga
 
 [Try the headline](https://vincere-mori.github.io/ai-for-everyone/en/media/#exercise)
 
-Try placing the title on the poster. If it's tight, ask the chat to move the hands down and keep the overhead view. Add the date and address in an editor. If the event moves, you can change the text without redoing the artwork.
+Does the title cover the book? Move the illustration down. Set the date and address in a separate layer so you can change rooms without redrawing the poster.
 
-## A voice note
+## Three or three thirty?
 
 The microphone beside the text box may just type what you say. For an existing recording you'll need a chat that takes audio files, such as [GigaChat](https://giga.chat/portal). For practice, record yourself saying "Meet at three, sorry, three thirty at the courtyard entrance."
 
 > Transcribe exactly what I say, including corrections. On a separate line give just the final meeting time and place. Mark unclear words.
 
-The transcript should include both times. The final line should say 3:30. Replay the audio to check. Get permission before using someone else's recording.
+Both times belong in the transcript. Only 3:30 belongs on the poster. Replay the correction before printing. Ask permission before uploading someone else’s recording.
 
-## A short video
+## A short clip to go with the poster
 
-Ask for a shot list first. You can film it on your phone even if your chat can't generate video.
+Sketch how the book will change hands, or get a shot list from the chat.
 
 > Plan three shots for a six-second book swap video. The book travels left to right throughout. Give each shot a duration, a starting frame and an ending frame. No dialogue or music.
 
-Check each cut. If the book goes right in one shot and left in the next, it may look as though someone handed it straight back. If you use a separate video service, check the cost per attempt first.
+Trace the book’s path with your finger. If you have to change direction at a cut, the next shot may look like someone giving the book back. Film it on a phone or [animate a photo and budget for retakes](video.md).
 
 ---
 

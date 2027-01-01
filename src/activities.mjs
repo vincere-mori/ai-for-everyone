@@ -3,10 +3,12 @@ export const labs = {
   documents:['Найти исключение в правилах','Find the exception in a policy'],
   daily:['Сократить письмо мастеру','Edit a message to a technician'],
   'fact-check':['Успеть в музей','Get to the museum on time'],
+  'free-ai':['Подобрать чат под задачу','Pick a tool for a job'],
   chatgpt:['Отредактировать объявление с ChatGPT','Edit a notice with ChatGPT'],
   'deepseek-qwen':['Сравнить цены фотостудий','Compare studio prices'],
   study:['Проверить скидку','Check a discount'],
   media:['Разместить заголовок афиши','Fit a poster headline'],
+  video:['Рассчитать стоимость дублей','Budget for retakes'],
   privacy:['Скрыть данные в накладной','Remove personal details'],
   agents:['Проверить работу агента','Supervise an agent'],
   'how-it-works':['Продолжить фразу','Continue a sentence']
@@ -70,7 +72,7 @@ export function studio(t,href,home){
   return `<section class="lab studio ${home?'feature':''}" id="exercise" data-lab="deepseek-qwen" hidden>
 ${home?camera():''}
   <div><h2>${label}</h2>
-  <p>${t('Чат советует студию А. Там берут 900 рублей в час и ещё 300 за свет на всю съёмку. В студии Б час со светом стоит 1100 рублей. Когда цены сравняются?','The chatbot suggests Studio A at $90 an hour plus $30 for lights per booking. Studio B charges $110 an hour with lighting. Find the break-even time.')}</p>
+  <p>${t('Чат советует студию А. Там берут 900 рублей в час и ещё 300 за свет на всю съёмку. В студии Б час со светом стоит 1100 рублей. Когда цены сравняются?','The chatbot suggests Studio A at $90 an hour plus $30 for lights per booking. Studio B charges $110 an hour with lighting. When do the two prices match?')}</p>
   ${slider(t('Длительность съёмки','Shoot length'),60,240,120,30)}
   ${bars([t('А','A'),t('Б','B')])}${result}
   <a href="${href('agents','exercise')}">${t('Проверить, как агент выберет студию на два часа','Check an agent’s choice for a two-hour shoot')}</a></div></section>`
@@ -93,13 +95,50 @@ function agentDrawing(t){
   return `<ol class="stages">${[folder,plan,bill,letter].map((s,i)=>`<li>${drawing(60,54,s)}${names[i]}</li>`).join('')}</ol>`
 }
 
-export function activity(key,t,href){
+export function activity(key,t,href,prompt){
   if(key==='deepseek-qwen')return studio(t,href,false)
   const lab=(title,lead,inside)=>`<section class="lab" data-lab="${key}" id="exercise" hidden>
   <h2>${title}</h2><p>${lead}</p>${inside}${result}</section>`
   const reset=`<button class="plain" data-restart>${t('Сначала','Start over')}</button>`
   const check=`<div class="tools"><button class="primary" data-check>${t('Проверить','Check')}</button>${reset}</div>`
   switch(key){
+    case 'free-ai': {
+      const jobs=[
+        [t('Сократить объявление','Shorten a notice'),'chatgpt',t('Подойдут Алиса AI или ChatGPT. Попроси уместить объявление в две строчки. Сверь часы отключения воды.','Try Alice AI or ChatGPT. Ask for a two-line sign for the door. Check the time the water comes back on.'),
+          t('Сократи до двух строк для двери подъезда. Во вторник с 10:00 до 13:00 в третьем подъезде отключат горячую воду. Холодная будет.','Write a two-line sign for the door. Building 3 will have no hot water on Tuesday from 10 am to 1 pm. Cold water will still be available.')],
+        [t('Разобраться в расчёте','Understand a calculation'),'deepseek-qwen',t('В DeepSeek попроси расписать счёт по строчкам. Вынеси разовые расходы отдельно, так сразу увидишь, если свет посчитали дважды.','Ask DeepSeek to itemize the bill. Separating flat fees makes it easier to spot a second charge for lighting.'),
+          t('В студии А час стоит 900 рублей и ещё 300 за свет на всю съёмку. В Б час со светом стоит 1100. Где дешевле на два часа? Покажи разовые расходы отдельно.','Studio A costs $90 an hour plus a flat $30 lighting fee. Studio B costs $110 an hour including lighting. Which costs less for two hours? Show flat fees separately.')],
+        [t('Найти пункт в договоре','Find a clause in a contract'),'documents',t('Дай Kimi или Claude копию без личных данных. Попроси процитировать условия отмены, затем найди эту фразу в самом документе.','Give Kimi or Claude a copy with personal details removed. Ask for the cancellation clause verbatim and search the original for those words.'),
+          t('Найди в приложенном договоре срок бесплатной отмены брони. Дай точную цитату и номер пункта. Если срока нет, скажи об этом.','Find the deadline for a free cancellation in the attached contract. Quote the exact words and clause number. Tell me if there is no deadline.')],
+        [t('Проверить расписание','Check opening hours'),'fact-check',t('Начни с поиска в Perplexity. Попроси ссылку на страницу музея и найди на ней время последнего входа.','Ask Perplexity for the museum’s own hours page. Open it and look for the last admission time.'),
+          t('До какого часа можно войти в [музей, город] в этот день [дата]? Во сколько закрывается касса? Дай ссылку на расписание самого музея.','What time is last admission to [museum, city] on [date]? When does the ticket office close? Link to the museum’s own schedule.')],
+        [t('Расшифровать голосовое','Transcribe a voice note'),'media',t('В ГигаЧат можно отправить запись. Попроси сохранить оговорки и послушай ещё раз тот момент, где меняется время встречи.','GigaChat accepts audio. Ask for a verbatim transcript. Replay the part where your friend changes the meeting time.'),
+          t('Расшифруй эту запись дословно, включая оговорки. Отдельно напиши, во сколько и где мы в итоге встречаемся.','Transcribe this recording word for word, including corrections. Then give me the final meeting time and place on a separate line.')],
+        [t('Нарисовать афишу','Sketch a poster'),'media',t('В Qwen или ГигаЧате задай размер рисунка и оставь место под текст. Заголовок можно примерить в задании.','Try Qwen or GigaChat. Specify the aspect ratio and leave a gap for the title. Test the fit in the exercise.'),
+          t('Нарисуй вертикальную афишу для обмена книгами. Вид сверху на стол. Внизу одна рука передаёт другой жёлтую книгу. Оставь верхнюю треть под заголовок. Без надписей.','Draw a portrait poster for a book swap. Overhead view of a table. In the lower part, one hand passes a yellow book to another. Leave the top third empty for a headline. No lettering.')],
+        [t('Оживить фотографию','Animate a photo'),'video',t('В приложении Алиса AI можно оживить фото. В Runway и PixVerse перед запуском посмотри, сколько будет стоить второй дубль.','Try Alice AI for a photo. In Runway or PixVerse, check the cost of a second take before generating the first.'),
+          t('Камера неподвижна. Жёлтая книга на фото медленно скользит слева направо и останавливается у края стола. Обложка закрыта.','Keep the camera still. The yellow book in the photo slides slowly from left to right and stops at the edge of the table. The cover stays shut.')],
+        [t('Сравнить несколько сайтов','Compare websites for a report'),'agents',t('В глубоком исследовании ChatGPT укажи сайты и дату сравнения. Открой ссылку рядом с самой низкой ценой.','Give ChatGPT deep research a list of sites and a cutoff date. Open the link beside the lowest price.'),
+          t('Сравни цены фотостудий [ссылки] на два часа в субботу со светом. Рядом с каждой суммой поставь ссылку на прайс. Какие доплаты ещё надо уточнить?','Compare two hours of Saturday studio hire including lights at [links]. Put a source beside each price. Which fees should I ask about?')],
+        [t('Исправить ошибку на сайте','Fix a website bug'),'agents',t('В Codex опиши, как повторить ошибку. Попроси проверить исправление и показать изменения до публикации.','Tell Codex how to reproduce the bug. Ask it to test the fix and show you the changes before publishing.'),
+          t('На телефоне кнопка бронирования закрывает цену. Найди причину, исправь и проверь при ширине экрана 360 пикселей. Покажи изменения. Пока ничего не публикуй.','On my phone the booking button hides the price. Find the cause, fix it and test at 360 pixels wide. Show the changes. Leave publishing to me.')],
+        [t('Собрать слайды из файлов','Make slides from documents'),'agents',t('В Kimi укажи, для кого делаешь слайды. Сверь цифры с файлами, особенно на сводном слайде.','Tell Kimi who will see the slides. Compare the totals on the summary slide with the files.'),
+          t('Подготовь для команды три слайда по приложенным прайсам. По одному на студию, на последнем сравни цены за два часа со светом. Подпиши источники.','Make three slides for my team from the attached price lists. One per studio, then a comparison for two hours with lights. Name the sources.')],
+        [t('Сверить счета в папке','Check a folder of invoices'),'agents',t('В платном Claude Cowork можно сверить сразу несколько файлов. Для начала дай ему папку с копиями.','On a paid plan, Claude Cowork can work through several invoices. Give it a folder of copies.'),
+          t('Составь таблицу по этим счетам. Для каждого укажи файл, номер счёта, дату и сумму. Отметь совпадающие номера. Исходные файлы оставь как есть.','Make a table of these invoices with filename, invoice number, date and amount. Flag repeated numbers. Leave the source files unchanged.')],
+        [t('Собрать корзину к ужину','Fill a grocery cart'),'agents',t('Режим «Действуй!» в Алисе AI доступен в России с опцией Алиса Плюс. До заказа проверь вес упаковок.','In Russia, Alice Plus includes the “Действуй!” mode in Alice AI. Check package sizes before ordering.'),
+          t('Собери корзину для ризотто с грибами на четверых до 1500 рублей. Рис и масло есть. Покажи состав и сумму с доставкой. Заказ оставь мне.','Fill a cart for mushroom risotto for four, under 1,500 rubles. I already have rice and butter. Show the items and total including delivery. Leave checkout to me.')]
+      ]
+      return lab(t('Что хочешь сделать?','What are you working on?'),
+        t('Выбери задачу и скопируй пример в свой чат.','Choose a job, then copy the example into your chat.'),
+        `<select aria-label="${t('Задача','Task')}">${jobs.map(([label],i)=>`<option value="${i}">${label}</option>`).join('')}</select>
+        <div aria-live="polite">${jobs.map(([,page,text,example])=>`<div data-job hidden><p>${text}</p>${prompt(example)}<a class="plain" href="${href(page)}">${t('Разобрать пример','See the example')}</a></div>`).join('')}</div>`)
+    }
+    case 'video':return lab(t('На сколько дублей хватит 625 кредитов?','How many takes fit in 625 credits?'),
+      t('Каждый кадр на ленте стоит 60 кредитов. Это пять секунд видео в Runway Gen-4.5. Что изменится, если удвоить длину дубля?','Each frame here stands for five seconds of Runway Gen-4.5 video at 60 credits. What happens when you double the length of each take?'),
+      `<div class="reel" aria-hidden="true">${repeat(10,i=>drawing(54,50,`<path d="M0 38H54" stroke-width=".9"/><g transform="translate(${3+2.8*i} 11) rotate(${-9+i} 10 12)"><rect width="20" height="25" rx="1" fill="#f3c45c"/><path d="M4 1v23m4-17h8m-8 4h5" stroke-width="1.2"/></g>`))}</div>
+      ${slider(t('Число дублей','Number of takes'),1,12,3,1)}
+      <label class="double-time"><input type="checkbox">${t('По 10 секунд вместо 5','10 seconds each instead of 5')}</label>`)
     case 'first-chat':return lab(t('Во сколько у касс?','When should we meet?'),
       t('Сеанс перенесли на 19:30. Перед началом хочешь оставить четверть часа. Передвинь ползунок и сверь время с ответом чата.','The film now starts at 7:30 pm. Set aside a quarter of an hour before the show and compare the message with your chatbot’s reply.'),
       `<div class="ticket">${dial()}<div><span>${t('Встреча у касс','Meet at the counter')}</span><strong></strong></div></div>${slider(t('До начала фильма','Before showtime'),0,60,20,5)}`)

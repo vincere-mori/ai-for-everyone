@@ -1,8 +1,8 @@
 # How to run an AI model offline on your own computer
 
-If you're taking a train with patchy Wi-Fi, you can still work on your notes. Download Ollama and a small Qwen3 model while you're online, then chat with the model on your laptop.
+On a train, the connection drops every few minutes. Download a small model to your laptop before you leave and you can still go over your notes offline.
 
-## First run
+## While you still have a connection
 
 1. Download and install [Ollama](https://ollama.com/download) for your system. Open PowerShell on Windows or Terminal on macOS or Linux.
 2. Enter the command below and press Enter. This downloads [Qwen3 0.6B](https://ollama.com/library/qwen3:0.6b) on the first run. The model download is about 523 MB. You'll also need working memory to run it.
@@ -11,15 +11,17 @@ If you're taking a train with patchy Wi-Fi, you can still work on your notes. Do
 ollama run qwen3:0.6b
 ```
 
-3. When the input prompt appears, send the following example.
+When the terminal is ready for a message, paste this example.
 
 > Split this into two sentences and keep all numbers. "Saturday's class starts at 12:00 and lasts 45 minutes."
 
-Check the reply against the original. Is the class still on Saturday at noon? Is it still 45 minutes long?
+Did it keep Saturday, noon and all 45 minutes? A small model can lose details even on a short editing job.
 
-## Check offline operation
+## A dry run before the train ride
 
-Once the download finishes, disconnect from the internet if convenient and try different numbers. Enter **/bye** to leave the chat. Run the same launch command to return. Use **ollama list** to see downloaded models.
+Disconnect from Wi-Fi and any other internet connection. Change 45 minutes to 30 and send the message again. If you get a reply, you can do the same thing on the train.
+
+Type **/bye** to exit. Use **ollama list** to see the models on your machine. Run **ollama run qwen3:0.6b** again to return.
 
 If the command isn't found, open a fresh terminal after installation. If you're short on memory, close large applications.
 

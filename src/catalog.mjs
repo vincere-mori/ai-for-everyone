@@ -17,6 +17,7 @@ export const groups = [
   ['Другие задачи', 'More ways to use AI', [
     ['study', 'Как учиться с нейросетью', 'Studying with hints'],
     ['media', 'Картинки, голос и видео', 'Images, voice and video'],
+    ['video', 'Сколько стоит сделать видео', 'Making a video and budgeting for retakes'],
     ['agents', 'Как работать с ИИ-агентом', 'Working with an AI agent'],
     ['privacy', 'Как защитить свои данные', 'Protecting your data']
   ]],

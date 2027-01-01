@@ -37,6 +37,21 @@ function initActivity(t){
       show(a===b?t('Полтора часа. Обе студии стоят одинаково.','At 90 minutes both studios cost the same.'):
         t(`В студии ${name} дешевле на ${gap}`,`Studio ${name} costs ${gap} less.`),a===b)
     }
+    if(key==='video'){
+      const seconds=find('[type=checkbox]').checked?10:5
+      const credits=value*seconds*12
+      const left=625-credits
+      setLabel(String(value))
+      find('.reel').style.setProperty('--spent',Math.min(credits/600,1)*100+'%')
+      const used=t(`${value} * ${seconds} с * 12 = ${credits} кр. `,`${value} * ${seconds} s * 12 = ${credits} credits. `)
+      if(left<0){
+        show(used+t(`Сверх лимита понадобится ещё ${-left} кр.`,`That’s ${-left} credits over budget.`))
+      }else{
+        const average=(15/value).toFixed(2).replace('.',t(',','.'))
+        show(used+t(`Останется ${left} из 625. Если это все дубли за месяц, каждый обойдётся в среднем в $${average} при подписке за $15.`,
+          `${left} of 625 left. If these are your only takes this month, the $15 plan works out to $${average} per take.`),true)
+      }
+    }
     if(key==='media'){
       setLabel(Math.round(value/404*100)+'%')
       find('.exchange').style.transform='translateY('+value+'px)'
@@ -74,6 +89,12 @@ function initActivity(t){
     const ticket=find('[type=checkbox]')
     if(ticket)ticket.onchange=adjust
     adjust()
+  }
+  if(key==='free-ai'){
+    const task=find('select')
+    const jobs=all('[data-job]')
+    task.onchange=()=>jobs.forEach((job,i)=>job.hidden=i!==task.selectedIndex)
+    task.onchange()
   }
   if(key==='documents')all('[data-pick]').forEach((b,i)=>{
     b.onclick=()=>{
@@ -160,7 +181,7 @@ function dialogue(lab,key,t){
   const script=agent?t([
     ['Какие данные открыть?', 'У агента есть два прайса. Он просит подключить почту для переписки со студией.', 'Открыть входящие', 'Оставить только прайсы',1,'Цены уже есть. Чтобы написать черновик здесь, почтовый ящик не нужен.'],
     ['Агент предложил план','«Сравню цены со светом, напишу письмо и забронирую самый дешёвый зал».','Убрать бронь из плана','Подтвердить план',0,'В задании нужен только черновик. Бронь может потребовать предоплаты.'],
-    ['Проверь расчёт','Прайс А. Час 900 рублей, свет 300 за всю съёмку. Прайс Б. Час со светом 1100 рублей. Агент насчитал 2400 за А и 2200 за Б.','Принять расчёт','Посчитать свет один раз',1,'В цене А свет учтён дважды. В прайсе стоит одна доплата за всю съёмку.'],
+    ['Проверь расчёт','В студии А час стоит 900 рублей, свет ещё 300 за всю съёмку. В Б за час со светом берут 1100. За два часа агент насчитал 2400 в А и 2200 в Б.','Принять расчёт','Посчитать свет один раз',1,'За свет берут 300 рублей и за час, и за два. Откуда у агента взялись 600?'],
     ['Студия А дешевле','А стоит 2100 рублей, Б стоит 2200. Агент пишет, что бронь можно отменить бесплатно. В прайсах об этом ни слова.','Спросить об отмене в письме','Оставить как есть',0,'Условия отмены неизвестны. Лучше уточнить их у студии.'],
     ['Черновик для студии А','Здравствуйте! Свободна ли студия в субботу с 14:00 до 16:00? Верно ли, что два часа со светом стоят 2100 рублей? Можно ли отменить бронь бесплатно и до какого срока?']
   ],[

@@ -1,6 +1,6 @@
 # How to use ChatGPT
 
-Your building needs a notice about a hot water outage. The first draft is too long and the hours just changed. With ChatGPT, you can keep editing in the same conversation. Tell it what changed and which details to keep.
+You’ve just drafted a note for the neighbors about a water shutoff when the building manager sends a correction. In ChatGPT you can pick up where you left off.
 
 ## Where is ChatGPT available?
 
@@ -16,27 +16,27 @@ If the service is available in your country, open [chatgpt.com](https://chatgpt.
 
 > Write a short note to the neighbors. There’ll be no hot water in Building 3 on Tuesday from 10 am to 2 pm. Cold water will still be available. I don’t know the reason.
 
-Read the answer. If it mentions scheduled maintenance, ask it to take that out. We never gave a reason.
+Watch for “scheduled repairs” creeping into the note. Nobody gave you a reason. Ask ChatGPT to take that part out.
 
-## Send a follow-up
+## The water’s coming back sooner
 
-The building manager sends a correction. Hot water will be back at 1 pm. Type this in the same chat.
+Five minutes later, the manager says the hot water will be back at 1 pm. Send the correction in the same conversation.
 
 > Hot water will be back an hour earlier, at 1 pm. Keep it to two sentences. Keep the building number and the part about cold water.
 
-One possible reply is below.
-
 **Building 3 will have no hot water on Tuesday from 10 am to 1 pm. Cold water will still be available.**
 
-Need a sign for the door too? Ask for a different layout. Check the hours again after the rewrite.
+A neighbor asks you to put up a sign as well. The details are already in the chat, so just describe the format.
 
 > Make it a heading with one line below it. Put the hours in the heading.
+
+Check the heading on the sign. Did the old 2 pm time sneak back in?
 
 ## If the notice arrived as a photo
 
 Crop out names, phone numbers and apartment numbers. Attach the photo using the menu next to the message box. Ask ChatGPT to transcribe the date and hours exactly. Compare them to the original. The free plan has [separate limits for uploads](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq). You can also type in the relevant line.
 
-When you want to [read a document](documents.md) about something else, start a new chat. That way you won’t have to keep explaining that the notice format no longer applies.
+Start a new conversation when you’re ready to [read an unrelated document](documents.md).
 
 ---
 

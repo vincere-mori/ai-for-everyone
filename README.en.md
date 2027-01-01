@@ -2,11 +2,14 @@
 
 [Read online](https://vincere-mori.github.io/ai-for-everyone/en/) / [Practice](https://vincere-mori.github.io/ai-for-everyone/en/practice/) / [Free chatbots](guide/en/free-ai.md) / [Русский](README.md)
 
-New to AI chat? In [the first chapter](guide/en/first-chat.md) we’ll plan a movie night. The film starts at 7 pm and we’re meeting at the ticket counter 20 minutes early. Let’s see which time ends up in the message.
+The film starts at seven. You want to meet twenty minutes early, but the draft tells everyone to arrive at seven. In [the first chapter](guide/en/first-chat.md), write a reminder that gets your friends there on time.
 
-Try [five exercises](https://vincere-mori.github.io/ai-for-everyone/en/practice/) without an account, or [build a prompt of your own](https://vincere-mori.github.io/ai-for-everyone/en/practice/#builder).
+Try [five exercises](https://vincere-mori.github.io/ai-for-everyone/en/practice/) without signing up or [build your own prompt](https://vincere-mori.github.io/ai-for-everyone/en/practice/#builder).
 
-[Try editing with ChatGPT](guide/en/chatgpt.md). [Have an agent compare two studios](guide/en/agents.md) and check its math. [More exercises](https://vincere-mori.github.io/ai-for-everyone/en/practice/#activities).
+- [Which chat fits your task](https://vincere-mori.github.io/ai-for-everyone/en/free-ai/#exercise)
+- [Edit a notice in ChatGPT](https://vincere-mori.github.io/ai-for-everyone/en/chatgpt/)
+- [Choose an agent for the job](https://vincere-mori.github.io/ai-for-everyone/en/agents/)
+- [Budget for video retakes](https://vincere-mori.github.io/ai-for-everyone/en/video/#exercise)
 
 ## Chapters
 
@@ -29,14 +32,15 @@ Try [five exercises](https://vincere-mori.github.io/ai-for-everyone/en/practice/
 
 - [10. Studying with hints](guide/en/study.md)
 - [11. Images, voice and video](guide/en/media.md)
-- [12. Working with an AI agent](guide/en/agents.md)
-- [13. Protecting your data](guide/en/privacy.md)
+- [12. Making a video and budgeting for retakes](guide/en/video.md)
+- [13. Working with an AI agent](guide/en/agents.md)
+- [14. Protecting your data](guide/en/privacy.md)
 
 ### How it works
 
-- [14. How neural networks work](guide/en/how-it-works.md)
-- [15. Running a local model](guide/en/local.md)
-- [16. Free books and courses](guide/en/resources.md)
+- [15. How neural networks work](guide/en/how-it-works.md)
+- [16. Running a local model](guide/en/local.md)
+- [17. Free books and courses](guide/en/resources.md)
 
 [Practice with answers on GitHub](guide/en/practice.md) / [AI Engineer Roadmap](https://github.com/vincere-mori/ai-engineer-roadmap) / [ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap)
 

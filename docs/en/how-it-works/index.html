@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How neural networks work and why AI can be wrong | AI in Practice</title>
-<meta name="description" content="A neural network learns from examples. One major training task for a language model is predicting how text continues.">
+<meta name="description" content="“At the movie theater I bought two tickets in the fifth row.” Sounds plausible. Where did the fifth row come from if neither you nor the chat has seen the tickets?">
 <link rel="canonical" href="https://vincere-mori.github.io/ai-for-everyone/en/how-it-works/">
 <link rel="alternate" hreflang="ru" href="https://vincere-mori.github.io/ai-for-everyone/ru/how-it-works/">
 <link rel="alternate" hreflang="en" href="https://vincere-mori.github.io/ai-for-everyone/en/how-it-works/">
 <link rel="alternate" hreflang="x-default" href="https://vincere-mori.github.io/ai-for-everyone/ru/how-it-works/">
 <meta property="og:site_name" content="AI in Practice">
 <meta property="og:title" content="How neural networks work and why AI can be wrong">
-<meta property="og:description" content="A neural network learns from examples. One major training task for a language model is predicting how text continues.">
+<meta property="og:description" content="“At the movie theater I bought two tickets in the fifth row.” Sounds plausible. Where did the fifth row come from if neither you nor the chat has seen the tickets?">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://vincere-mori.github.io/ai-for-everyone/en/how-it-works/">
@@ -21,8 +21,8 @@
 <meta property="og:image:alt" content="How to use AI for beginners">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../media/icon.svg">
-<link rel="stylesheet" href="../../style.css?v=6071cd3df2">
-<script defer src="../../main.js?v=2026061a9b"></script>
+<link rel="stylesheet" href="../../style.css?v=7878a206f7">
+<script defer src="../../main.js?v=a20c372256"></script>
 </head>
 <body><div data-lang="en" data-key="how-it-works" data-url="https://vincere-mori.github.io/ai-for-everyone/en/how-it-works/" data-title="How neural networks work and why AI can be wrong"><header class="wrap"><a class="brand" href="../../en/"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="44" viewBox="-1 -2 34 44" aria-hidden="true"><g transform="translate(0 0)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g><g transform="translate(3 3)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g><g transform="translate(6 6)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g></svg>Guide</a>
 <nav><a href="../../en/practice/">Practice</a><a href="../../en/agents/">Agents</a><a href="../../en/free-ai/">Tools</a><a href="../../en/resources/">Books</a></nav>
@@ -38,28 +38,31 @@
 <a href="../../en/fix/" ><span>09</span>Fixing a reply</a>
 <a href="../../en/study/" ><span>10</span>Studying with hints</a>
 <a href="../../en/media/" ><span>11</span>Images, voice and video</a>
-<a href="../../en/agents/" ><span>12</span>Working with an AI agent</a>
-<a href="../../en/privacy/" ><span>13</span>Protecting your data</a>
-<a href="../../en/how-it-works/" aria-current="page"><span>14</span>How neural networks work</a>
-<a href="../../en/local/" ><span>15</span>Running a local model</a>
-<a href="../../en/resources/" ><span>16</span>Free books and courses</a></aside>
-    <article><div class="count"><a href="../../en/#chapters">Chapter 14</a><a hidden class="jump" href="../../en/how-it-works/#exercise">Try the exercise</a></div><h1>How neural networks work and why AI can be wrong</h1>
-    <p>A neural network learns from examples. One major training task for a language model is predicting how text continues. A sentence can sound natural even when the facts are wrong.</p>
+<a href="../../en/video/" ><span>12</span>Making a video and budgeting for retakes</a>
+<a href="../../en/agents/" ><span>13</span>Working with an AI agent</a>
+<a href="../../en/privacy/" ><span>14</span>Protecting your data</a>
+<a href="../../en/how-it-works/" aria-current="page"><span>15</span>How neural networks work</a>
+<a href="../../en/local/" ><span>16</span>Running a local model</a>
+<a href="../../en/resources/" ><span>17</span>Free books and courses</a></aside>
+    <article><div class="count"><a href="../../en/#chapters">Chapter 15</a><a hidden class="jump" href="../../en/how-it-works/#exercise">Try the exercise</a></div><h1>How neural networks work and why AI can be wrong</h1>
+    <p>“At the movie theater I bought two tickets in the fifth row.” Sounds plausible. Where did the fifth row come from if neither you nor the chat has seen the tickets?</p>
 <h2>How an answer takes shape</h2>
-<p>Finish &quot;At the movie theater I bought...&quot; You might say &quot;a ticket&quot; or &quot;two tickets in the fifth row.&quot; Both sound plausible. Where did the fifth row come from?</p>
-<p>Text is divided into tokens. A token might be a word, a piece of a word or punctuation. The model represents tokens as groups of numbers. In many modern models, a mechanism called attention helps connect parts of the sentence, such as &quot;20 minutes before&quot; and &quot;the screening.&quot;</p>
-<p>The model scores possible next tokens and selects one according to its generation settings. That token becomes part of the text and the step repeats. The same prompt can produce different wording.</p>
+<p>Stop at “I bought”. You might continue with “a”, “two” or “popcorn”. Each choice changes what might come next.</p>
 <section class="lab" data-lab="how-it-works" id="exercise" hidden>
   <h2>Which way will the sentence go?</h2><p>Choose twice. The counts come from ten made-up sentences. This illustration uses whole words. A model can use parts of words too.</p><div class="sentence"></div><div class="options" data-words></div><button class="plain" data-restart>Start over</button><p class="response" role="status"></p></section>
+<p>The exercise uses whole words. A language model works with smaller units called tokens. A token can be a word, part of one or a punctuation mark. Software turns these tokens into numbers.</p>
+<p>The model scores possible next tokens. The program picks one and adds it to the sentence. Now the phrase might end in “I bought two”. Those extra words change the odds for the next choice.</p>
+<p>In many models, a mechanism called attention helps connect different parts of a sentence. It can help relate “twenty minutes before” to the start of the film.</p>
 <h2>Training and chatting</h2>
 <p>During training, the model makes predictions on examples. The error helps determine small adjustments to internal numbers called weights. Over many steps the model picks up patterns. Further training may teach instruction following and use feedback on answers.</p>
 <p>In ordinary conversation an example in your message helps guide the current answer. It doesn't mean the model has instantly retrained. Storage and possible future training use depend on the service.</p>
-<h2>Context and memory</h2>
-<p>Context is what the model has available for the current reply. It has a limit measured in tokens. Only part of a long thread may fit. A service can separately save preferences for future conversations as memory.</p>
+<h2>Why did it forget our meeting time?</h2>
 <p>Ask &quot;When are we meeting?&quot; in a fresh chat without the ticket. Then provide the screening time and how early you want to meet. See which facts appeared only after that follow-up.</p>
-<h2>Where recent information comes from</h2>
-<p>The model generates a response. The surrounding application can provide search, a calculator or files. When working with documents, software can retrieve relevant passages and include them alongside your question. This is often called retrieval-augmented generation, or RAG. If the search misses a line about an exception, the answer can still be wrong.</p>
-<p>An agent is an assistant that can choose steps and call tools. Finding an address and sending an email require different <a href="../../en/privacy/">permissions</a>.</p>
+<p>Context is what the model has available for the current reply. It has a limit measured in tokens. Only part of a long thread may fit. A service can separately save preferences for future conversations as memory.</p>
+<h2>Where does today’s schedule come from?</h2>
+<p>Two apps using the same model can give different answers. An app with web search can add today’s showtimes from the theater website to your question. The model alone may have no current schedule.</p>
+<p>The same idea works with documents. A program retrieves relevant passages and adds them to the question. This is called retrieval-augmented generation, or RAG. If it retrieves the <a href="../../en/documents/">workshop’s hours</a> and misses the exception for the last business day, you could waste a trip.</p>
+<p>An <a href="../../en/agents/">agent</a> can decide when to search or open a file. What else it can do depends on the <a href="../../en/privacy/">permissions you grant</a>.</p>
 <h2>How pictures are made</h2>
 <p>Some image generators work differently. During training, diffusion systems add noise to images or their numerical representations and teach a network to remove it. When generating an image, the system gradually turns noise into a picture guided by your description.</p>
 <p><a href="https://learn.microsoft.com/en-us/dotnet/ai/conceptual/how-genai-and-llms-work">Language model basics</a> / <a href="https://www.3blue1brown.com/lessons/gpt/">Transformers explained</a> / <a href="https://huggingface.co/learn/diffusion-course/en/unit1/1">Diffusion</a> / <a href="../../en/resources/">Books</a></p>

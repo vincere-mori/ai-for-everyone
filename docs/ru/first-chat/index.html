@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Как пользоваться нейросетью в первый раз | Нейросети на практике</title>
-<meta name="description" content="Допустим, в пятницу вы с друзьями идёте в кино. Фильм в 19:00. Один человек в компании уже спросил, во сколько встречаемся, ещё двое наверняка спросят ближе к вечеру. Подготовим одно сообщение для всех.">
+<meta name="description" content="В пятницу идём в кино. Сеанс в 19:00, а встретиться хочется за двадцать минут до начала.">
 <link rel="canonical" href="https://vincere-mori.github.io/ai-for-everyone/ru/first-chat/">
 <link rel="alternate" hreflang="ru" href="https://vincere-mori.github.io/ai-for-everyone/ru/first-chat/">
 <link rel="alternate" hreflang="en" href="https://vincere-mori.github.io/ai-for-everyone/en/first-chat/">
 <link rel="alternate" hreflang="x-default" href="https://vincere-mori.github.io/ai-for-everyone/ru/first-chat/">
 <meta property="og:site_name" content="Нейросети на практике">
 <meta property="og:title" content="Как пользоваться нейросетью в первый раз">
-<meta property="og:description" content="Допустим, в пятницу вы с друзьями идёте в кино. Фильм в 19:00. Один человек в компании уже спросил, во сколько встречаемся, ещё двое наверняка спросят ближе к вечеру. Подготовим одно сообщение для всех.">
+<meta property="og:description" content="В пятницу идём в кино. Сеанс в 19:00, а встретиться хочется за двадцать минут до начала.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://vincere-mori.github.io/ai-for-everyone/ru/first-chat/">
@@ -21,8 +21,8 @@
 <meta property="og:image:alt" content="Как пользоваться нейросетями с нуля">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../media/icon.svg">
-<link rel="stylesheet" href="../../style.css?v=6071cd3df2">
-<script defer src="../../main.js?v=2026061a9b"></script>
+<link rel="stylesheet" href="../../style.css?v=7878a206f7">
+<script defer src="../../main.js?v=a20c372256"></script>
 </head>
 <body><div data-lang="ru" data-key="first-chat" data-url="https://vincere-mori.github.io/ai-for-everyone/ru/first-chat/" data-title="Как пользоваться нейросетью в первый раз"><header class="wrap"><a class="brand" href="../../"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="44" viewBox="-1 -2 34 44" aria-hidden="true"><g transform="translate(0 0)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g><g transform="translate(3 3)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g><g transform="translate(6 6)"><path d="M0 11L23 0L23 21L0 32Z" fill="#f7f5ef" stroke="#a1361e" stroke-width="2"/><path d="M5 13L18 7M5 17L18 11M5 21L12 17" stroke="#a1361e" stroke-width="1.5"/></g></svg>Справочник</a>
 <nav><a href="../../ru/practice/">Тренажёр</a><a href="../../ru/agents/">Агенты</a><a href="../../ru/free-ai/">Сервисы</a><a href="../../ru/resources/">Книги</a></nav>
@@ -38,35 +38,37 @@
 <a href="../../ru/fix/" ><span>09</span>Как исправить ответ</a>
 <a href="../../ru/study/" ><span>10</span>Как учиться с нейросетью</a>
 <a href="../../ru/media/" ><span>11</span>Картинки, голос и видео</a>
-<a href="../../ru/agents/" ><span>12</span>Как работать с ИИ-агентом</a>
-<a href="../../ru/privacy/" ><span>13</span>Как защитить свои данные</a>
-<a href="../../ru/how-it-works/" ><span>14</span>Как устроены нейросети</a>
-<a href="../../ru/local/" ><span>15</span>Запуск на компьютере</a>
-<a href="../../ru/resources/" ><span>16</span>Бесплатные книги и курсы</a></aside>
+<a href="../../ru/video/" ><span>12</span>Сколько стоит сделать видео</a>
+<a href="../../ru/agents/" ><span>13</span>Как работать с ИИ-агентом</a>
+<a href="../../ru/privacy/" ><span>14</span>Как защитить свои данные</a>
+<a href="../../ru/how-it-works/" ><span>15</span>Как устроены нейросети</a>
+<a href="../../ru/local/" ><span>16</span>Запуск на компьютере</a>
+<a href="../../ru/resources/" ><span>17</span>Бесплатные книги и курсы</a></aside>
     <article><div class="count"><a href="../../#chapters">Глава 1</a><a hidden class="jump" href="../../ru/first-chat/#exercise">К заданию</a></div><h1>Как пользоваться нейросетью в первый раз</h1>
-    <p>Допустим, в пятницу вы с друзьями идёте в кино. Фильм в 19:00. Один человек в компании уже спросил, во сколько встречаемся, ещё двое наверняка спросят ближе к вечеру. Подготовим одно сообщение для всех.</p>
+    <p>В пятницу идём в кино. Сеанс в 19:00, а встретиться хочется за двадцать минут до начала. Что написать друзьям, чтобы успеть купить попкорн?</p>
 <h2>Где открыть чат</h2>
 <p>В России подойдут <a href="https://alice.yandex.ru/">Алиса AI</a> или <a href="https://giga.chat/">ГигаЧат</a>. Можно воспользоваться <a href="https://chat.deepseek.com/">DeepSeek</a> или <a href="../../ru/free-ai/">выбрать другой сервис</a>. Устанавливать приложение для этого примера не придётся.</p>
-<p>Если у тебя уже есть <a href="../../ru/chatgpt/">ChatGPT</a>, можно продолжить в нём. Открой сайт в браузере. Внизу обычно есть поле с подсказкой вроде &quot;Задайте вопрос&quot;. Если сайт предложит войти, а заводить аккаунт пока не хочется, тот же пример есть в <a href="../../ru/practice/">тренажёре</a>.</p>
-<h2>Первое сообщение</h2>
-<p>Напиши в поле прямо так, как объяснил бы задачу другу. Или скопируй этот вариант.</p>
+<p>Если у тебя уже есть <a href="../../ru/chatgpt/">ChatGPT</a>, можно продолжить в нём. Открой сайт в браузере. Внизу обычно есть поле с подсказкой вроде «Задайте вопрос». Если сайт предложит войти, а заводить аккаунт пока не хочется, тот же пример есть в <a href="../../ru/practice/">тренажёре</a>.</p>
+<h2>Что написать в поле для сообщения</h2>
+<p>Чату можно объяснить всё теми же словами, что и другу. Скопируй этот текст.</p>
 <div class="prompt"><p>Напиши в наш общий чат, где и во сколько встречаемся. В пятницу идём в кино, сеанс в 19:00. Договорились собраться у касс за 20 минут до начала. Укажи точное время встречи.</p><button data-copy><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-.5A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></svg>Скопировать</button></div>
-<p>На телефоне задержи палец в поле и выбери &quot;Вставить&quot;. На компьютере нажми Ctrl+V, на Mac подойдёт Command+V. Нажми кнопку отправки рядом с полем.</p>
-<p>Через несколько секунд появится ответ. Он может выглядеть так.</p>
+<p>На телефоне задержи палец в поле и выбери «Вставить». На компьютере нажми Ctrl+V, на Mac подойдёт Command+V. Нажми кнопку отправки рядом с полем.</p>
+<p>Через пару секунд под твоим сообщением появится ответ. Например, такой.</p>
 <p><strong>В пятницу встречаемся в 18:40 у касс. Фильм начнётся в 19:00.</strong></p>
-<p>В этом ответе нас интересуют две вещи. Чат верно отнял 20 минут от 19:00 и сохранил место встречи. Теперь сообщение можно скопировать друзьям.</p>
-<h2>Если хочется короче</h2>
-<p>Напиши ещё одну фразу в том же чате. Повторять условия про кино не придётся.</p>
+<p>Представь, что друг прочитает только первую строку. Он придёт к кассам в 18:40. До сеанса как раз двадцать минут.</p>
+<h2>А если в одну строку?</h2>
+<p>Допиши в том же чате короткую просьбу. Он ещё видит, на какое время взяли билеты.</p>
 <div class="prompt"><p>Оставь только день, время и место встречи. Одной строкой.</p><button data-copy><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-.5A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></svg>Скопировать</button></div>
 <p><strong>В пятницу в 18:40 у касс.</strong></p>
-<p>Если чат вдруг написал 19:00, поправь его прямо в переписке. Укажи, что в 19:00 начинается фильм, а все должны быть у касс в 18:40.</p>
-<h2>Попробуй сам</h2>
-<p>Билеты поменяли. Теперь сеанс в 19:30, друзья решили встретиться за 15 минут до начала. Напиши об этом в том же чате. Проверь, осталось ли прежнее место встречи.</p>
+<p>Иногда после сокращения остаётся только 19:00. Так и напиши в ответ.</p>
+<div class="prompt"><p>В 19:00 уже начинается фильм. Укажи, во сколько встречаемся у касс.</p><button data-copy><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5v-.5A2 2 0 0 0 14 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></svg>Скопировать</button></div>
+<h2>Сеанс перенесли</h2>
+<p>Теперь кино начнётся в 19:30. Друзья предложили собраться за четверть часа. Измени сообщение в чате и сверь время на часах ниже.</p>
 <section class="lab" data-lab="first-chat" id="exercise" hidden>
   <h2>Во сколько у касс?</h2><p>Сеанс перенесли на 19:30. Перед началом хочешь оставить четверть часа. Передвинь ползунок и сверь время с ответом чата.</p><div class="ticket"><svg aria-hidden="true" viewBox="0 0 150 150" fill="none" stroke="#292a24" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><circle cx="75" cy="75" r="68" fill="#d58269"/><circle cx="75" cy="75" r="60" fill="#fffbec"/>
   <path transform="rotate(0 75 75)" stroke-width="2.5" d="M75 20v8"/><path transform="rotate(6 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(12 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(18 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(24 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(30 75 75)" stroke-width="2.5" d="M75 20v8"/><path transform="rotate(36 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(42 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(48 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(54 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(60 75 75)" stroke-width="2.5" d="M75 20v8"/><path transform="rotate(66 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(72 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(78 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(84 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(90 75 75)" stroke-width="2.5" d="M75 20v8"/><path transform="rotate(96 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(102 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(108 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(114 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(120 75 75)" stroke-width="2.5" d="M75 20v8"/><path transform="rotate(126 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(132 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(138 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(144 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(150 75 75)" stroke-width="2.5" d="M75 20v8"/><path transform="rotate(156 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(162 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(168 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(174 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(180 75 75)" stroke-width="2.5" d="M75 20v8"/><path transform="rotate(186 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(192 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(198 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(204 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(210 75 75)" stroke-width="2.5" d="M75 20v8"/><path transform="rotate(216 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(222 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(228 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(234 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(240 75 75)" stroke-width="2.5" d="M75 20v8"/><path transform="rotate(246 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(252 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(258 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(264 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(270 75 75)" stroke-width="2.5" d="M75 20v8"/><path transform="rotate(276 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(282 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(288 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(294 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(300 75 75)" stroke-width="2.5" d="M75 20v8"/><path transform="rotate(306 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(312 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(318 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(324 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(330 75 75)" stroke-width="2.5" d="M75 20v8"/><path transform="rotate(336 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(342 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(348 75 75)" stroke-width="1" d="M75 20v3"/><path transform="rotate(354 75 75)" stroke-width="1" d="M75 20v3"/>
   <path class="hour" d="M75 75V44" stroke-width="6"/><path class="minute" d="M75 82V31" stroke="#a1361e" stroke-width="3.5"/><circle cx="75" cy="75" r="4" fill="#27291f"/></svg><div><span>Встреча у касс</span><strong></strong></div></div><label class="scale"><span>До начала фильма</span><strong data-value></strong><input type="range" min="0" max="60" value="20" step="5"></label><p class="response" role="status"></p></section>
-<p>Когда захочешь обсудить что-то другое, нажми &quot;Новый чат&quot;. Так детали про пятницу не попадут в следующую задачу.</p>
+<p>Когда захочешь обсудить что-то другое, нажми «Новый чат». Так детали про пятницу не попадут в следующую задачу.</p>
     <div class="end"><a href="../../ru/practice/#builder">Собрать свой запрос</a><button class="share" data-share aria-label="Поделиться ссылкой"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12H3v8q0 1 1 1h16q1 0 1-1v-8h-2"/></svg><span>Поделиться</span></button></div>
     <a class="next" href="../../ru/documents/"><small>Дальше</small>PDF, фотографии и таблицы<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main><footer class="wrap"><div><a href="https://github.com/vincere-mori/ai-for-everyone">GitHub</a><a href="https://github.com/vincere-mori/ai-for-everyone/blob/main/LICENSE">CC BY-SA 4.0</a><a href="https://github.com/vincere-mori/ai-for-everyone/issues/new">Сообщить об ошибке</a></div><button class="share" data-share aria-label="Поделиться ссылкой"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12H3v8q0 1 1 1h16q1 0 1-1v-8h-2"/></svg><span>Поделиться</span></button></footer>
 <div id="notice" role="status"></div></div></body>

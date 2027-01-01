@@ -56,19 +56,19 @@ export const mark=`<svg xmlns="http://www.w3.org/2000/svg" width="36" height="44
 export const picture = i => `<svg aria-hidden="true" width="72" height="58" viewBox="0 0 72 58" fill="${ink}" stroke="${ink}" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">${glyph[i]}</svg>`
 
 export const tasks = [
-  ['first-chat','Открыть чат впервые','На телефоне или компьютере','Start a chat','On your phone or computer'],
+  ['first-chat','Открыть чат впервые','Договариваемся о кино','Start a chat','Plan a night at the movies'],
   ['documents','Понять сложный текст','Разбираем правила мастерской','Make sense of a document','Read a pickup policy'],
   ['daily','Написать сообщение','Переносим встречу с мастером','Write a message','Reschedule an appointment'],
-  ['fact-check','Проверить ответ','Ищем первоисточник','Check an answer','Trace a claim to its source']
+  ['fact-check','Проверить ответ','Успеем ли в музей?','Check an answer','Check the last admission time']
 ]
-export function cover(ru) {
+export function cover(ru,count) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" class="cover">
   <style>${motion}</style>
   <rect width="1200" height="630" fill="${paper}"/>
   <g font-family="Arial, sans-serif" fill="${ink}">
   <g transform="translate(61 37)">${sheets}</g>
   <text x="115" y="64" font-size="23">${ru?'Бесплатный справочник':'Free beginner’s guide'}</text>
-  <text x="1136" y="64" text-anchor="end" font-size="22">${ru?'16 глав и тренажёр':'16 chapters and practice exercises'}</text>
+  <text x="1136" y="64" text-anchor="end" font-size="22">${count} ${ru?'глав и тренажёр':'chapters and practice exercises'}</text>
   <path d="M60 98H1140M60 286H1140" stroke="${ink}" stroke-width="1.5"/>
   <text x="53" y="229" font-family="Times New Roman, serif" font-size="${ru?104:116}" letter-spacing="-3">${ru?'Нейросети':'AI'} <tspan fill="${accent}" font-style="italic">${ru?'на практике':'in Practice'}</tspan></text>
   ${tasks.map((task,i)=>`<g transform="translate(${60+(i%2)*560} ${314+Math.floor(i/2)*139})">

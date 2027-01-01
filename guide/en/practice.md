@@ -2,9 +2,9 @@
 
 [Start practicing](https://vincere-mori.github.io/ai-for-everyone/en/practice/) / [All chapters](../../README.en.md)
 
-## Friday at the movies
+## Meet at the movies
 
-The film starts at 7 pm. You're meeting 20 minutes before it starts at the ticket counter. What will you ask the chat?
+Friday’s film starts at 7 pm. You’re meeting at the ticket counter twenty minutes early. How would you ask for a reminder?
 
 - Tell my friends about the movie at 7 pm Friday.
 - Remind my friends we're meeting at the ticket counter 20 minutes before Friday's 7 pm screening. Give the exact meeting time.
@@ -13,15 +13,15 @@ The film starts at 7 pm. You're meeting 20 minutes before it starts at the ticke
 
 **Remind my friends we're meeting at the ticket counter 20 minutes before Friday's 7 pm screening. Give the exact meeting time.**
 
-The chat has everything it needs to calculate a time and include the place.
+The chat can subtract twenty minutes from 7 pm and tell everyone where to meet.
 
 Meet at the ticket counter Friday at 6:40 pm. The film starts at 7.
 
-Do the math yourself. If the screening moves half an hour later, you'll meet at 7:10 pm.
+Move the screening half an hour later and the meeting moves to 7:10 pm.
 
 </details>
 
-## An extra promise
+## “Between two and six”
 
 The technician wrote "I'll come between 2 and 6 pm and call half an hour before." The draft says "Great, see you at 2 sharp." What would you change?
 
@@ -32,17 +32,17 @@ The technician wrote "I'll come between 2 and 6 pm and call half an hour before.
 
 **Keep the time window and the call. Don't set an exact time.**
 
-2 pm is just the start of the window. Keep the agreement open.
+The technician could turn up at 5:30 and still be on time.
 
 Thanks! I'll expect you between 2 and 6 pm. Please call half an hour ahead.
 
-Compare both ends of the window with the original.
+A call at five would fit this arrangement.
 
 </details>
 
-## Meeting notes
+## What’s due Wednesday?
 
-Your notes say "Lee will send the photos. Copy is due Wednesday." The chat says "Lee will send the photos on Wednesday." What next?
+Your notes read “Lee will send the photos. The text is due Wednesday.” The chat says Lee will send photos on Wednesday. How can you sort that out?
 
 - Make it a neat list.
 - List the owner and deadline for each task. Mark missing details as unknown.
@@ -51,17 +51,17 @@ Your notes say "Lee will send the photos. Copy is due Wednesday." The chat says 
 
 **List the owner and deadline for each task. Mark missing details as unknown.**
 
-Wednesday refers to copy. There's no deadline for the photos.
+Wednesday goes with the text. Nobody gave a deadline for the photos.
 
-Photos - Lee, deadline unknown. Copy - owner unknown, due Wednesday.
+Photos from Lee, date unknown. Text due Wednesday, writer unknown.
 
-The deadline and the owner can belong to different tasks.
+You can ask Lee a much smaller question now. “When can we expect the photos?”
 
 </details>
 
-## A private detail
+## A late delivery
 
-You need to ask a store about a late delivery. The screenshot shows a home address and phone number. How do you get a draft?
+You need a draft for customer service. Your order screenshot shows a phone number and home address. What would you send the chat?
 
 - Describe the delay in words and use [order] for the number.
 - Send the whole screenshot and ask the chat to omit the address.
@@ -70,17 +70,17 @@ You need to ask a store about a late delivery. The screenshot shows a home addre
 
 **Describe the delay in words and use [order] for the number.**
 
-A description is enough. Fill in the number at the store.
+You can ask for an arrival date without sharing your street address.
 
 Hi, my order [order] is late. Could you tell me when to expect delivery?
 
-Check what the draft itself needs.
+Replace [order] with the real number in the store’s support window.
 
 </details>
 
-## Last admission
+## The lights are still on
 
-The chat suggests arriving at the museum at 7:30 pm. The museum site says "Open until 8 pm. Last entry at 7 pm." What will you do?
+The chat suggests 7:30 pm. The museum website it links to says “Open until 8 pm. Last entry at 7 pm.” When should you plan to get there?
 
 - Arrive before 7 and check the hours for the right date.
 - Arrive at 7:30. There's still half an hour left.
@@ -89,11 +89,11 @@ The chat suggests arriving at the museum at 7:30 pm. The museum site says "Open 
 
 **Arrive before 7 and check the hours for the right date.**
 
-Entry ends at 7. Last admission is the line that matters.
+You can get in before seven and stay until eight.
 
-Let's go before seven. The museum closes at eight but entry ends an hour earlier.
+Let’s meet at 6:30. They stop letting people in at seven.
 
-Even a real citation can lead to a page that contradicts the answer.
+There’s one more time worth looking up. When does the ticket office close?
 
 </details>
 

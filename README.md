@@ -2,11 +2,14 @@
 
 [Читать на сайте](https://vincere-mori.github.io/ai-for-everyone/) / [Тренажёр](https://vincere-mori.github.io/ai-for-everyone/ru/practice/) / [Бесплатные чаты](guide/ru/free-ai.md) / [English](README.en.md)
 
-Впервые открываешь чат с ИИ? В [первой главе](guide/ru/first-chat.md) договоримся с друзьями о походе в кино. Фильм в 19:00, встреча у касс за 20 минут до начала. Посмотрим, какое время попадёт в сообщение.
+Кино в семь. Договорились собраться за двадцать минут до начала, а чат зовёт всех к семи. В [первой главе](guide/ru/first-chat.md) разберём, что написать, чтобы друзья пришли вовремя.
 
-В [тренажёре](https://vincere-mori.github.io/ai-for-everyone/ru/practice/) можно проверить себя на пяти примерах без регистрации. Есть и [форма для своего запроса](https://vincere-mori.github.io/ai-for-everyone/ru/practice/#builder).
+В [тренажёре](https://vincere-mori.github.io/ai-for-everyone/ru/practice/) пять задач без регистрации. Можно [сразу составить свой запрос](https://vincere-mori.github.io/ai-for-everyone/ru/practice/#builder).
 
-[Как работать с ChatGPT](guide/ru/chatgpt.md). [Поручи агенту сравнить две студии](guide/ru/agents.md) и проверь его расчёт. [Все задания в главах](https://vincere-mori.github.io/ai-for-everyone/ru/practice/#activities).
+- [Какой чат выбрать для своей задачи](https://vincere-mori.github.io/ai-for-everyone/ru/free-ai/#exercise)
+- [Как править текст в ChatGPT](https://vincere-mori.github.io/ai-for-everyone/ru/chatgpt/)
+- [Что поручить агенту](https://vincere-mori.github.io/ai-for-everyone/ru/agents/)
+- [Сколько стоит сделать видео](https://vincere-mori.github.io/ai-for-everyone/ru/video/#exercise)
 
 ## Главы
 
@@ -29,14 +32,15 @@
 
 - [10. Как учиться с нейросетью](guide/ru/study.md)
 - [11. Картинки, голос и видео](guide/ru/media.md)
-- [12. Как работать с ИИ-агентом](guide/ru/agents.md)
-- [13. Как защитить свои данные](guide/ru/privacy.md)
+- [12. Сколько стоит сделать видео](guide/ru/video.md)
+- [13. Как работать с ИИ-агентом](guide/ru/agents.md)
+- [14. Как защитить свои данные](guide/ru/privacy.md)
 
 ### Как это работает
 
-- [14. Как устроены нейросети](guide/ru/how-it-works.md)
-- [15. Запуск на компьютере](guide/ru/local.md)
-- [16. Бесплатные книги и курсы](guide/ru/resources.md)
+- [15. Как устроены нейросети](guide/ru/how-it-works.md)
+- [16. Запуск на компьютере](guide/ru/local.md)
+- [17. Бесплатные книги и курсы](guide/ru/resources.md)
 
 [Задания с ответами на GitHub](guide/ru/practice.md) / [AI Engineer Roadmap](https://github.com/vincere-mori/ai-engineer-roadmap) / [ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap)
 

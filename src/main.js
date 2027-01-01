@@ -119,7 +119,7 @@ function openPage() {
   document.querySelectorAll('[data-share]').forEach(button=>{
     button.onclick = async () => {
       const anchor = offline ? location.hash.split('/')[1] : location.hash.slice(1)
-      const url = page.url+(['builder','chapters','exercise','activities'].includes(anchor)?'#'+anchor:'')
+      const url = page.url+(['builder','chapters','exercise','activities','claude'].includes(anchor)?'#'+anchor:'')
       if(navigator.share) {
         try {
           await navigator.share({title:page.title,url})

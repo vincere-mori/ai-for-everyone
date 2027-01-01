@@ -209,6 +209,15 @@ output{display:block;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .directory h2{padding-bottom:18px;border-bottom:1px solid}
 .lab{border-top:1.5px solid var(--ink);border-bottom:1px solid var(--ink);margin:32px 0;padding:23px 0;line-height:1.45;scroll-margin-top:15px}
 .lab h2{margin:0 0 12px}
+.lab select{font:inherit;width:100%;max-width:100%;color:var(--ink);padding:10px;border:1px solid;border-radius:0;background:transparent}
+.lab [data-job]{margin:16px 0 0}
+.reel{margin:18px 0 0;position:relative;display:flex;gap:2px;background:#30302a;padding:12px 3px;overflow:hidden}
+.reel svg{width:10%;min-width:0;background:#fff8df}
+.reel:before,.reel:after{content:"";position:absolute;inset:3px 0;background:repeating-linear-gradient(90deg,transparent 0 5px,#faf7ef 5px 10px,transparent 10px 14px) top/100% 5px no-repeat,repeating-linear-gradient(90deg,transparent 0 5px,#faf7ef 5px 10px,transparent 10px 14px) bottom/100% 5px no-repeat}
+.reel:after{inset:0;background:#262822b8;transform:translateX(var(--spent));transition:transform .24s ease-out}
+.double-time{display:flex;align-items:center;gap:9px;font-size:16px;cursor:pointer}
+.double-time input{width:19px;height:19px;margin:0}
+@media(prefers-reduced-motion:reduce){.reel:after{transition:none}}
 .lab h3{font-size:28px;outline:none}
 .lab p{text-wrap:pretty}
 .lab .response:not(:empty){margin:17px 0 0;color:var(--ink)}

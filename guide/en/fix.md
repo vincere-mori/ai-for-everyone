@@ -1,26 +1,26 @@
 # What to do when AI gets the answer wrong
 
-If the chat got everything right except the day, keep the conversation going. Try "We're meeting on Wednesday. Change the day and leave the rest as it is."
+You ask for an hour-long walk. Halfway through the route, the chat suggests getting in a car. You don’t have one. How do you keep the part you liked?
 
-## The reply is too long
+## Keep the start and replace the ending
+
+> Keep your route as far as the park. We’ll be on foot the whole way. Replace the drive with a walk and keep the total under an hour.
+
+If the car keeps reappearing, open a new chat and paste the starting point and the part you want to keep.
+
+## It won’t fit on the screen
 
 > Keep the decision and one reason. Use up to 40 words. Keep dates and amounts intact.
 
-## It doesn't sound like me
+## The email sounds like a legal notice
 
 > Remove "we hereby inform you" and "in the interest of improving." Open with what will change for the reader. Address them as "you."
 
-## It invented a detail
+## The chat invented a delivery date
 
 > Where did the three-day delivery time come from? Quote the exact line in my text. If there isn't one, remove the estimate and turn it into a question for the seller.
 
-Check that quote against the original. The chat can invent a quote too.
-
-## A constraint disappeared
-
-> Go back to the original constraints. We have one hour, two people and no car. Replace only the part of the route that needs a car.
-
-For a long thread, put verified facts and open questions into a short note. Review the note and paste it into a fresh chat. Include corrected numbers explicitly.
+Search the original for a few words from the quote. If you can’t find it, ask the supplier for a date before promising a customer delivery in three days.
 
 ## A file failed or you hit a limit
 

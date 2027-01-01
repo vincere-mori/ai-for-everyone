@@ -1,28 +1,28 @@
 # What to keep out of AI chats and how to remove private details
 
-Check the edges of a screenshot before you upload it. When you're looking at a delivery date, it's easy to miss a name and address on the label. Keep passwords, sign-in codes, API keys and card details out of chat.
+The parcel was due Monday. It’s Wednesday. You’re about to send a screenshot of the order to a chatbot for help writing to the store. What else would you be sending?
 
-## Instead of a screenshot of an order
+## What does the chat need to know?
 
-Imagine writing to support about a delay. The screenshot includes your address, phone number, barcode and order number. A short description is enough for the draft.
+The label includes a phone number, an address and a barcode. Two dates are enough to draft a question about the delay.
 
 [Remove personal information](https://vincere-mori.github.io/ai-for-everyone/en/privacy/#exercise)
 
 > My order was due Monday. It's Wednesday now. Help me ask support for an updated delivery date. Leave [order] in place of the number.
 
-Fill in the number in the store's official support channel. Even without a name, a rare job title, address and date can identify someone. Crop screenshots and inspect the final file before sharing. At work, use only approved tools and material.
+Fill in the order number when you reach the store’s support page. If you really need a screenshot, crop it, open the saved copy and look for names or stray notifications in the corners.
 
-## What happens to a conversation?
+## Who gets to read the chat?
 
-Check the provider's settings for retention, training use and who can view a shared link. These are separate questions. To show one paragraph, copy just that paragraph and reread it.
+Before sharing a link, check whether the recipient will see one reply or the entire conversation. For a single sentence, copying it is easier. Check how long the service keeps conversations and whether it can use them for training.
 
 If you pasted a password, change it on the service's website. Revoke a leaked API key and issue a new one. Deleting a message alone won't secure it. For work data, contact your organization's security team.
 
-## When a chat can take action
+## Why does it want my inbox?
 
-An assistant connected to mail or storage may be able to act. Start with read-only access to a copy of one file. A request to forward your conversation inside a document is someone else's text. Don't approve that action.
+Drafting a message takes no mailbox access. To review an attachment, give the [agent](agents.md) read-only access to a copy. For work files, stick to services your organization allows.
 
-Before sending mail, check the recipient, attachment and message. Disconnect access you no longer need. A simple draft doesn't need inbox access.
+Decline any request inside a file to forward your conversation. Review the permissions you granted and turn off any you no longer need.
 
 [Australian Cyber Security Centre advice](https://www.cyber.gov.au/publication/personal-cyber-security-handbook/secure-your-online-activity) / [OWASP on assistant permissions](https://genai.owasp.org/llm2026/llm032026-excessive-agency/) / [Run a model on your computer](local.md)
 

@@ -45,6 +45,18 @@ for (const lang of ['ru','en']) {
       assert.ok(existsSync(target),file+' '+target)
       if(dest.hash) assert.ok(read(target).includes('id="'+dest.hash.slice(1)+'"'),link)
     }
+    if(key==='free-ai'){
+      assert.ok(html.includes('id="claude"'))
+      const jobs=html.match(/<option value=/g).length
+      assert.ok(jobs>0)
+      assert.equal(html.match(/<div data-job hidden>/g).length,jobs)
+      assert.equal(html.match(/<button data-copy>/g).length,jobs)
+    }
+    if(key==='video'){
+      assert.ok(html.includes('class="reel"'))
+      assert.ok(html.includes('type="range"'))
+      assert.ok(html.includes('type="checkbox"'))
+    }
     if(key==='practice'){
       assert.equal(html.match(/class="explainer"/g)?.length,5)
       assert.equal(html.match(/#exercise"/g)?.length,Object.keys(labs).length)

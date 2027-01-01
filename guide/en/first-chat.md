@@ -1,6 +1,6 @@
 # How to use an AI chatbot for the first time
 
-You're going to the movies with friends on Friday. The film starts at 7 pm. One friend has already asked when to meet, and two more probably will before dinner. Let's draft one message for the group.
+Friday’s film starts at 7 pm. You want to meet your friends twenty minutes early. What time should go in the group chat?
 
 ## Open a chat
 
@@ -10,31 +10,33 @@ You can also follow along in [ChatGPT](chatgpt.md) where available. Look for a b
 
 ## Send your first message
 
-Describe the job the way you'd explain it to a friend. You can also copy this example.
+Write the way you’d explain it to a friend. You can copy this message.
 
 > Write a short message for our group chat about when and where to meet. We're going to the movies on Friday. The film starts at 7 pm and we agreed to meet at the ticket counter 20 minutes early. Give the exact meeting time.
 
 On a phone, press and hold inside the box and choose Paste. On a computer, use Ctrl+V or Command+V on a Mac. Press the send button beside the box.
 
-The reply might look like this.
+Your reply might look like this.
 
 **Meet at the ticket counter Friday at 6:40 pm. The movie starts at 7.**
 
-Count back twenty minutes from 7. The time works, and the meeting spot is still there. You can copy this into your group chat yourself.
+Read just the first sentence. Would a friend know where to go and when? At 6:40 you’ll have twenty minutes to spare.
 
-## Make it shorter
+## Can it fit on one line?
 
-Send a follow-up in the same chat. You can refer to the previous reply without repeating the details.
+Stay in the same conversation. The chat still has the details from your first message.
 
 > Keep just the day, meeting time and place. One line, please.
 
 **Friday, 6:40 pm at the ticket counter.**
 
-If the chat says 7 pm, tell it where the mix-up happened. That's when the movie starts. Everyone needs to be at the counter by 6:40.
+If 7 pm is the only time left, point out what went wrong.
 
-## Try a change
+> The film itself starts at 7 pm. Put the time we’re meeting at the ticket counter in the message.
 
-You've switched tickets. The new showtime is 7:30 pm and your friends want to meet 15 minutes early. Tell the chat what's changed. Check that the meeting spot stays the same.
+## A change of plans
+
+The film now starts at 7:30 pm. Your friends want a quarter of an hour to get settled. Send the change to the chat, then check the time on the clock below.
 
 [Check the meeting time](https://vincere-mori.github.io/ai-for-everyone/en/first-chat/#exercise)
 

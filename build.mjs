@@ -56,7 +56,8 @@ function page(lang,key,offline=false) {
     })
   }
   function block(s) {
-    if(labs[key] && s.endsWith(']('+url+'#exercise)')) return activity(key,t,href)
+    if(labs[key] && s.endsWith(']('+url+'#exercise)')) return activity(key,t,href,prompt)
+    if (s.startsWith('## ') && key==='free-ai' && s.endsWith('Claude')) return `<h2 id="claude">${inline(s.slice(3))}</h2>`
     if (s.startsWith('## ')) return `<h2>${inline(s.slice(3))}</h2>`
     if (s.startsWith('> ')) return prompt(inline(s.slice(2)))
     if (s.startsWith('```')) return prompt('<code>'+esc(s.split('\n')[1])+'</code>')
@@ -73,7 +74,7 @@ function page(lang,key,offline=false) {
   if (home) {
     main=`<main class="wrap">
 <section class="intro"><h1>${t('Нейросети <em>на практике</em>','AI <em>in Practice</em>')}</h1>
-<p>${t(`Попробуй <a href="${href('practice','activities')}">задания</a> прямо здесь или открой пример в знакомом чате.`,`Try an <a href="${href('practice','activities')}">exercise</a> here or take a prompt to your favorite chat.`)}</p></section>
+<p>${t(`<a href="${href('free-ai','exercise')}">Выбери чат</a> под свою задачу или начни с <a href="${href('practice','activities')}">задания</a> без регистрации.`,`<a href="${href('free-ai','exercise')}">Find a tool</a> for your task or try an <a href="${href('practice','activities')}">exercise</a> without signing up.`)}</p></section>
 <section class="start"><div class="section-head"><h2>${t('С чего начать','Start here')}</h2><a href="${href('home','chapters')}">${t('Все главы','All chapters')}</a></div>
 ${tasks.map(([id,action,detail,label,description],i)=>`<a class="task" href="${href(id)}"><span class="num">${num(i)}</span>${picture(i)}<span class="task-name">${t(action,label)}</span><span class="desc">${t(detail,description)}</span>${arrow}</a>`).join('\n')}</section>
 ${studio(t,href,true)}
@@ -85,18 +86,18 @@ ${studio(t,href,true)}
 
 <h2 tabindex="-1">${name}</h2><p>${story}</p>
 <div class="choices">${[a,b].map((answer,j)=>`<button data-choice="${j}" data-right="${correct===j}"><b>${j?t('Б','B'):t('А','A')}</b>${answer}</button>`).join('')}</div>
-<div role="status" class="feedback">${[whyA,whyB].map((reason,j)=>`<p hidden>${correct===j?t('Верно. ','Correct. '):t('Попробуй ещё раз. ','Try again. ')}${reason}</p>`).join('')}</div>
+<div role="status" class="feedback">${[whyA,whyB].map((reason,j)=>`<p hidden>${reason}</p>`).join('')}</div>
 <div class="solution" hidden>
 ${explanation(i,t)}
-<b>${t('Как можно написать','One way to say it')}</b><p>${reply}</p><p class="sub">${note}</p>
+<b>${t('Вариант сообщения','Sample message')}</b><p>${reply}</p><p class="sub">${note}</p>
 <button class="primary" data-next>${i<4?t('Дальше','Next'):t('Собрать свой запрос','Build your own prompt')}${arrow}</button>
 </div></section>`).join('\n')
     main=`<main class="wrap training"><div class="train-top"><h1>${t('Тренажёр','Practice room')}</h1>
-<p>${t('Выбери ответ и посмотри разбор. Все пять задач можно решить без входа в чат.','Choose an answer to see what happens. You can try all five examples without a chat account.')}</p>
+<p>${t('В каждом примере два варианта. Выбери один и посмотри, что из этого выйдет.','Pick one of the two replies and see how the conversation plays out.')}</p>
 <a class="plain" href="${href('practice','builder')}">${t('Сразу к своему запросу','Skip to the prompt builder')}</a><a class="plain" href="${href('practice','activities')}">${t('Задания в главах','Chapter exercises')}</a></div>
 <div class="quiz"><div class="steps">${exercises[lang].map((e,i)=>`<button data-step="${i}" aria-label="${i+1}. ${e[0]}" ${i?'':'aria-current="step"'}>${i+1}</button>`).join('')}</div>
 ${cases}<button class="reset" data-reset hidden>${t('Начать заново','Start over')}</button></div>
-<section id="builder"><h2 tabindex="-1">${t('Свой запрос','Build your own prompt')}</h2><p>${t('Напиши, что тебе нужно, и скопируй готовый текст в чат. Пока ты здесь, он остаётся в браузере.','Describe the task, then copy the result into a chat. Your draft stays in this browser.')}</p>
+<section id="builder"><h2 tabindex="-1">${t('Свой запрос','Build your own prompt')}</h2><p>${t('Заполни те поля, которые пригодятся. Текст останется в браузере, пока ты сам не отправишь его в чат.','Describe the task, then copy the result into a chat. Your draft stays in this browser.')}</p>
 <form>${[[t('Что хочется сделать?','What do you need?'),t('Напиши сообщение друзьям','Write a text to my friends')],[t('Что уже известно?','What do you know?'),t('В пятницу фильм в 19:00. Встречаемся у касс за 20 минут','Meet at the ticket counter 20 minutes before Friday’s 7 pm film')],[t('Как должен выглядеть ответ?','How should the reply look?'),t('Одна фраза с точным временем встречи','One sentence with the exact meeting time')]].map(([label,ex])=>`<label>${label}<textarea rows="2" placeholder="${ex}"></textarea></label>`).join('')}
 <div class="tools"><button type="button" class="plain" data-example>${t('Подставить пример','Fill example')}</button><button type="reset" class="plain">${t('Очистить','Clear')}</button></div>
 <output></output><div class="tools"><button type="button" class="primary" data-result disabled>${copyIcon}${t('Скопировать запрос','Copy prompt')}</button><a href="${href('free-ai')}">${t('Выбрать чат','Where to try it')}</a></div>
@@ -141,11 +142,14 @@ ${practice}
 
 [${t('Читать на сайте','Read online')}](${link('home')}) / [${t('Тренажёр','Practice')}](${link('practice')}) / [${t('Бесплатные чаты','Free chatbots')}](guide/${lang}/free-ai.md) / [${t('English','Русский')}](${other})
 
-${t('Впервые открываешь чат с ИИ? В [первой главе](guide/ru/first-chat.md) договоримся с друзьями о походе в кино. Фильм в 19:00, встреча у касс за 20 минут до начала. Посмотрим, какое время попадёт в сообщение.','New to AI chat? In [the first chapter](guide/en/first-chat.md) we’ll plan a movie night. The film starts at 7 pm and we’re meeting at the ticket counter 20 minutes early. Let’s see which time ends up in the message.')}
+${t('Кино в семь. Договорились собраться за двадцать минут до начала, а чат зовёт всех к семи. В [первой главе](guide/ru/first-chat.md) разберём, что написать, чтобы друзья пришли вовремя.','The film starts at seven. You want to meet twenty minutes early, but the draft tells everyone to arrive at seven. In [the first chapter](guide/en/first-chat.md), write a reminder that gets your friends there on time.')}
 
-${t('В [тренажёре](https://vincere-mori.github.io/ai-for-everyone/ru/practice/) можно проверить себя на пяти примерах без регистрации. Есть и [форма для своего запроса](','Try [five exercises](https://vincere-mori.github.io/ai-for-everyone/en/practice/) without an account, or [build a prompt of your own](')}${link('practice')}#builder).
+${t('В [тренажёре](','Try [five exercises](')}${link('practice')}${t(') пять задач без регистрации. Можно [сразу составить свой запрос](',') without signing up or [build your own prompt](')}${link('practice')}#builder).
 
-${t('[Как работать с ChatGPT](guide/ru/chatgpt.md). [Поручи агенту сравнить две студии](guide/ru/agents.md) и проверь его расчёт. [Все задания в главах](', '[Try editing with ChatGPT](guide/en/chatgpt.md). [Have an agent compare two studios](guide/en/agents.md) and check its math. [More exercises](')}${link('practice')}#activities).
+- [${t('Какой чат выбрать для своей задачи','Which chat fits your task')}](${base}${lang}/free-ai/#exercise)
+- [${t('Как править текст в ChatGPT','Edit a notice in ChatGPT')}](${base}${lang}/chatgpt/)
+- [${t('Что поручить агенту','Choose an agent for the job')}](${base}${lang}/agents/)
+- [${t('Сколько стоит сделать видео','Budget for video retakes')}](${base}${lang}/video/#exercise)
 
 ## ${t('Главы','Chapters')}
 
@@ -195,7 +199,7 @@ ${t('Отправь ссылку на любую главу или [скачай
 <body>${body}</body>
 </html>`)
   }
-  write('docs/media/cover-'+lang+'.svg',cover(ru))
+  write('docs/media/cover-'+lang+'.svg',cover(ru,chapters.length))
 }
 write('docs/media/icon.svg',mark)
 write('docs/style.css',css)
