@@ -184,7 +184,7 @@ ${t('Отправь ссылку на любую главу или [скачай
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} | ${brand}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${url}">
+<link rel="canonical" href="${url}">${ru && key==='home' ? '\n<meta name="google-site-verification" content="XCcrMwtjjdCS5wup1cZm6SJCs0pKUpIZtHXrV52AtWc" />' : ''}
 <link rel="alternate" hreflang="ru" href="${base+route('ru',key)}">
 <link rel="alternate" hreflang="en" href="${base+route('en',key)}">
 <link rel="alternate" hreflang="x-default" href="${base+route('ru',key)}">
