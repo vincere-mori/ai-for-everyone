@@ -1,4 +1,4 @@
-<h1><a href="https://vincere-mori.github.io/ai-for-everyone/"><img src="docs/media/cover-ru.svg" width="100%" alt="Нейросети на практике"></a></h1>
+<h1><a href="https://vincere-mori.github.io/ai-for-everyone/"><img src="docs/media/cover-ru.svg" width="100%" alt="ИИ с нуля"></a></h1>
 
 [Читать на сайте](https://vincere-mori.github.io/ai-for-everyone/) / [Тренажёр](https://vincere-mori.github.io/ai-for-everyone/ru/practice/) / [Бесплатные чаты](guide/ru/free-ai.md) / [English](README.en.md)
 
@@ -48,6 +48,6 @@
 
 Отправь ссылку на любую главу или [скачай весь гайд](https://vincere-mori.github.io/ai-for-everyone/ai-for-everyone.html) одним HTML-файлом. Открой файл в браузере. Оба языка и тренажёр работают без сети. Для внешних чатов и книг понадобится интернет.
 
-[Нейросети на практике](https://vincere-mori.github.io/ai-for-everyone/) / [vincere-mori](https://github.com/vincere-mori) / [CC BY-SA 4.0](LICENSE)
+[ИИ с нуля](https://vincere-mori.github.io/ai-for-everyone/) / [vincere-mori](https://github.com/vincere-mori) / [CC BY-SA 4.0](LICENSE)
 
 [Предложить правку](https://github.com/vincere-mori/ai-for-everyone/issues/new) / [Сборка сайта](CONTRIBUTING.md)

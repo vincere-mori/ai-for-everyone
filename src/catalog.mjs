@@ -32,8 +32,8 @@ export const keys = ['home', 'practice', ...chapters.map(item=>item[0])]
 export const route = (lang, key) => key === 'home' ? (lang === 'ru' ? '' : 'en/') : lang+'/'+key+'/'
 export const num = i => String(i+1).padStart(2,'0')
 export const homeTitle = {
-  ru: 'Как пользоваться нейросетями с нуля',
-  en: 'How to use AI for beginners'
+  ru: 'Как пользоваться нейросетями',
+  en: 'How to use AI chatbots'
 }
 export const trainingTitle = {
   ru: 'Тренажёр запросов к нейросетям',

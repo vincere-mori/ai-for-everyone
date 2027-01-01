@@ -29,6 +29,9 @@ for (const lang of ['ru','en']) {
     assert.ok(map.includes('<loc>'+url+'</loc>'))
     assert.ok(html.includes(`<html lang="${lang}">`))
     assert.equal(html.match(/<h1>/g)?.length,1,file)
+    const brand=lang==='ru'?'ИИ с нуля':'AI for Beginners'
+    assert.ok(html.includes('<meta property="og:site_name" content="'+brand+'">'),file)
+    if(key==='home') assert.ok(html.replace(/<\/?em>/g,'').includes('<h1>'+brand+'</h1>'),file)
     assert.ok(!/undefined|First Prompt|Первый запрос|[—·]/.test(html),file)
     for(const l of ['ru','en']) assert.ok(html.includes(`hreflang="${l}" href="${base+route(l,key)}"`))
     titles.add(html.match(/<title>(.+?)<\/title>/)[1])

@@ -27,7 +27,7 @@
   <text x="115" y="64" font-size="23">Free beginner’s guide</text>
   <text x="1136" y="64" text-anchor="end" font-size="22">17 chapters and practice exercises</text>
   <path d="M60 98H1140M60 286H1140" stroke="#262923" stroke-width="1.5"/>
-  <text x="53" y="229" font-family="Times New Roman, serif" font-size="116" letter-spacing="-3">AI <tspan fill="#a1361e" font-style="italic">in Practice</tspan></text>
+  <text x="53" y="229" font-family="Times New Roman, serif" font-size="116" letter-spacing="-3">AI <tspan fill="#a1361e" font-style="italic">for Beginners</tspan></text>
   <g transform="translate(60 314)">
   <g transform="translate(7 27) scale(1.22)" stroke="#262923" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><g transform="rotate(-7 35 30)">
 <path fill="#df8e79" d="M14 6H55q7 0 7 7v23q0 7-7 7H35L19 54l2-11h-7q-8 0-8-7V13q0-7 8-7Z"/>

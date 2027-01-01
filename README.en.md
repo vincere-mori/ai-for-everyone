@@ -1,4 +1,4 @@
-<h1><a href="https://vincere-mori.github.io/ai-for-everyone/en/"><img src="docs/media/cover-en.svg" width="100%" alt="AI in Practice"></a></h1>
+<h1><a href="https://vincere-mori.github.io/ai-for-everyone/en/"><img src="docs/media/cover-en.svg" width="100%" alt="AI for Beginners"></a></h1>
 
 [Read online](https://vincere-mori.github.io/ai-for-everyone/en/) / [Practice](https://vincere-mori.github.io/ai-for-everyone/en/practice/) / [Free chatbots](guide/en/free-ai.md) / [Русский](README.md)
 
@@ -48,6 +48,6 @@ Try [five exercises](https://vincere-mori.github.io/ai-for-everyone/en/practice/
 
 Share a chapter link or [download the entire guide](https://vincere-mori.github.io/ai-for-everyone/ai-for-everyone.html) as one HTML file. Open it in a browser. Both languages and the exercises work offline. External chats and books require an internet connection.
 
-[AI in Practice](https://vincere-mori.github.io/ai-for-everyone/en/) / [vincere-mori](https://github.com/vincere-mori) / [CC BY-SA 4.0](LICENSE)
+[AI for Beginners](https://vincere-mori.github.io/ai-for-everyone/en/) / [vincere-mori](https://github.com/vincere-mori) / [CC BY-SA 4.0](LICENSE)
 
 [Suggest a change](https://github.com/vincere-mori/ai-for-everyone/issues/new) / [Build the site](CONTRIBUTING.md)

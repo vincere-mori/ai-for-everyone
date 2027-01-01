@@ -24,7 +24,7 @@ function page(lang,key,offline=false) {
   const ru = lang==='ru', other=ru?'en':'ru', t=(a,b)=>ru?a:b
   const home=key==='home', training=key==='practice', n=chapters.findIndex(c=>c[0]===key)
   const path=route(lang,key), url=base+path, root='../'.repeat(path.split('/').length-1)||'./'
-  const brand=t('Нейросети на практике','AI in Practice')
+  const brand=t('ИИ с нуля','AI for Beginners')
   const chapterTitle = i=>chapters[i][ru?1:2]
   function href(k,anchor='',l=lang) {
     if (offline) return '#'+l+'-'+k+(anchor?'/'+anchor:'')
@@ -73,7 +73,7 @@ function page(lang,key,offline=false) {
   let main
   if (home) {
     main=`<main class="wrap">
-<section class="intro"><h1>${t('Нейросети <em>на практике</em>','AI <em>in Practice</em>')}</h1>
+<section class="intro"><h1>${t('ИИ <em>с нуля</em>','AI <em>for Beginners</em>')}</h1>
 <p>${t(`<a href="${href('free-ai','exercise')}">Выбери чат</a> под свою задачу или начни с <a href="${href('practice','activities')}">задания</a> без регистрации.`,`<a href="${href('free-ai','exercise')}">Find a tool</a> for your task or try an <a href="${href('practice','activities')}">exercise</a> without signing up.`)}</p></section>
 <section class="start"><div class="section-head"><h2>${t('С чего начать','Start here')}</h2><a href="${href('home','chapters')}">${t('Все главы','All chapters')}</a></div>
 ${tasks.map(([id,action,detail,label,description],i)=>`<a class="task" href="${href(id)}"><span class="num">${num(i)}</span>${picture(i)}<span class="task-name">${t(action,label)}</span><span class="desc">${t(detail,description)}</span>${arrow}</a>`).join('\n')}</section>
@@ -138,7 +138,7 @@ ${practice}
 
 [${t('Собери запрос по частям','Build your own prompt')}](${link('practice')}#builder)`)
   const toc=groups.map(([a,b,group])=>`### ${t(a,b)}\n\n`+group.map(c=>`- [${num(chapters.indexOf(c))}. ${t(c[1],c[2])}](guide/${lang}/${c[0]}.md)`).join('\n')).join('\n\n')
-  write(readme,`<h1><a href="${link('home')}"><img src="docs/media/cover-${lang}.svg" width="100%" alt="${t('Нейросети на практике','AI in Practice')}"></a></h1>
+  write(readme,`<h1><a href="${link('home')}"><img src="docs/media/cover-${lang}.svg" width="100%" alt="${t('ИИ с нуля','AI for Beginners')}"></a></h1>
 
 [${t('Читать на сайте','Read online')}](${link('home')}) / [${t('Тренажёр','Practice')}](${link('practice')}) / [${t('Бесплатные чаты','Free chatbots')}](guide/${lang}/free-ai.md) / [${t('English','Русский')}](${other})
 
@@ -161,7 +161,7 @@ ${toc}
 
 ${t('Отправь ссылку на любую главу или [скачай весь гайд](https://vincere-mori.github.io/ai-for-everyone/ai-for-everyone.html) одним HTML-файлом. Открой файл в браузере. Оба языка и тренажёр работают без сети. Для внешних чатов и книг понадобится интернет.','Share a chapter link or [download the entire guide](https://vincere-mori.github.io/ai-for-everyone/ai-for-everyone.html) as one HTML file. Open it in a browser. Both languages and the exercises work offline. External chats and books require an internet connection.')}
 
-[${t('Нейросети на практике','AI in Practice')}](${link('home')}) / [vincere-mori](https://github.com/vincere-mori) / [CC BY-SA 4.0](LICENSE)
+[${t('ИИ с нуля','AI for Beginners')}](${link('home')}) / [vincere-mori](https://github.com/vincere-mori) / [CC BY-SA 4.0](LICENSE)
 
 [${t('Предложить правку','Suggest a change')}](${repo}/issues/new) / [${t('Сборка сайта','Build the site')}](CONTRIBUTING.md)`)
   for(const key of keys) {
@@ -207,6 +207,6 @@ write('docs/main.js',js)
 write('docs/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>')
 write('docs/ai-for-everyone.html',`<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Нейросети на практике / AI in Practice</title><style>${css}</style></head>
+<meta name="robots" content="noindex"><title>ИИ с нуля / AI for Beginners</title><style>${css}</style></head>
 <body data-offline><div id="view"></div><noscript>Откройте файл в браузере с JavaScript. Open this file in a browser with JavaScript.</noscript>
 ${templates}<script>${js}</script></body></html>`)

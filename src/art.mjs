@@ -70,7 +70,7 @@ export function cover(ru,count) {
   <text x="115" y="64" font-size="23">${ru?'Бесплатный справочник':'Free beginner’s guide'}</text>
   <text x="1136" y="64" text-anchor="end" font-size="22">${count} ${ru?'глав и тренажёр':'chapters and practice exercises'}</text>
   <path d="M60 98H1140M60 286H1140" stroke="${ink}" stroke-width="1.5"/>
-  <text x="53" y="229" font-family="Times New Roman, serif" font-size="${ru?104:116}" letter-spacing="-3">${ru?'Нейросети':'AI'} <tspan fill="${accent}" font-style="italic">${ru?'на практике':'in Practice'}</tspan></text>
+  <text x="53" y="229" font-family="Times New Roman, serif" font-size="${ru?128:116}" letter-spacing="-3">${ru?'ИИ':'AI'} <tspan fill="${accent}" font-style="italic">${ru?'с нуля':'for Beginners'}</tspan></text>
   ${tasks.map((task,i)=>`<g transform="translate(${60+(i%2)*560} ${314+Math.floor(i/2)*139})">
   <g transform="translate(7 27) scale(1.22)" stroke="${ink}" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9">${glyph[i]}</g>
   <text x="122" y="74" font-size="35" font-family="Times New Roman, serif" letter-spacing="-.65">${task[ru?1:3]}</text>
