@@ -50,7 +50,7 @@ Share a chapter link or [download the entire guide](https://vincere-mori.github.
 
 [AI for Beginners](https://vincere-mori.github.io/ai-for-everyone/en/) / [vincere-mori](https://github.com/vincere-mori) / [CC BY-SA 4.0](LICENSE)
 
-[Suggest a change](https://github.com/vincere-mori/ai-for-everyone/issues/new) / [Build the site](CONTRIBUTING.md) / [Buy me a coffee](https://pay.cloudtips.ru/p/6c077990)
+[Suggest a change](https://github.com/vincere-mori/ai-for-everyone/issues/new) / [Build](CONTRIBUTING.md) / [Buy&nbsp;me&nbsp;a&nbsp;coffee](https://pay.cloudtips.ru/p/6c077990)
 
 <p align="center">
   <a href="https://github.com/vincere-mori/ai-for-everyone#top"><img src="docs/media/star-location.png" width="562" alt="Where to find Star on ai-for-everyone"></a>

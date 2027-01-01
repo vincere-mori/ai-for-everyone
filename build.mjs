@@ -166,7 +166,7 @@ ${t('Отправь ссылку на любую главу или [скачай
 
 [${t('ИИ с нуля','AI for Beginners')}](${link('home')}) / [vincere-mori](https://github.com/vincere-mori) / [CC BY-SA 4.0](LICENSE)
 
-[${t('Предложить правку','Suggest a change')}](${repo}/issues/new) / [${t('Сборка сайта','Build the site')}](CONTRIBUTING.md) / [${t('На кофе','Buy me a coffee')}](https://pay.cloudtips.ru/p/6c077990)
+[${t('Предложить правку','Suggest a change')}](${repo}/issues/new) / [${t('Сборка','Build')}](CONTRIBUTING.md) / [${t('На&nbsp;кофе','Buy&nbsp;me&nbsp;a&nbsp;coffee')}](https://pay.cloudtips.ru/p/6c077990)
 
 <p align="center">
   <a href="${repo}#top"><img src="docs/media/star-location.png" width="562" alt="${t('Где найти Star в шапке ai-for-everyone','Where to find Star on ai-for-everyone')}"></a>

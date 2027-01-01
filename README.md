@@ -50,7 +50,7 @@
 
 [ИИ с нуля](https://vincere-mori.github.io/ai-for-everyone/) / [vincere-mori](https://github.com/vincere-mori) / [CC BY-SA 4.0](LICENSE)
 
-[Предложить правку](https://github.com/vincere-mori/ai-for-everyone/issues/new) / [Сборка сайта](CONTRIBUTING.md) / [На кофе](https://pay.cloudtips.ru/p/6c077990)
+[Предложить правку](https://github.com/vincere-mori/ai-for-everyone/issues/new) / [Сборка](CONTRIBUTING.md) / [На&nbsp;кофе](https://pay.cloudtips.ru/p/6c077990)
 
 <p align="center">
   <a href="https://github.com/vincere-mori/ai-for-everyone#top"><img src="docs/media/star-location.png" width="562" alt="Где найти Star в шапке ai-for-everyone"></a>
