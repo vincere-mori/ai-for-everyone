@@ -1,6 +1,6 @@
 <h1><a href="https://vincere-mori.github.io/ai-for-everyone/"><img src="docs/media/cover-ru.svg" width="100%" alt="ИИ с нуля. Как задать вопрос нейросети и проверить ответ"></a></h1>
 
-[Читать на сайте](https://vincere-mori.github.io/ai-for-everyone/) / [Тренажёр](https://vincere-mori.github.io/ai-for-everyone/ru/practice/) / [Бесплатные чаты](guide/ru/free-ai.md) / [English](README.en.md)
+[Читать на сайте](https://vincere-mori.github.io/ai-for-everyone/) / [Бесплатные чаты](guide/ru/free-ai.md) / [English](README.en.md)
 
 Кино в семь. Договорились собраться за двадцать минут до начала, а чат зовёт всех к семи. В [первой главе](guide/ru/first-chat.md) разберём, что написать, чтобы друзья пришли вовремя.
 

@@ -58,6 +58,14 @@ function page(lang,key,offline=false) {
   }
   function block(s) {
     if(labs[key] && s.endsWith(']('+url+'#exercise)')) return activity(key,t,href,prompt,chapterTitle)
+    if(key==='agents' && s.startsWith('**')) {
+      const task=s.match(/^\*\*([^*]+)\.\*\* (.+)$/)
+      if(task){
+        const tool=task[2].match(/ChatGPT|Kimi|Claude Cowork|Codex|Alice AI|Алисе AI/)?.[0]
+        const product=tool==='Алисе AI'?'Алиса AI':tool
+        return `<details class="agent-task"><summary>${esc(task[1])}${product?'<small>'+product+'</small>':''}</summary><p>${inline(task[2])}</p></details>`
+      }
+    }
     if (s.startsWith('## ') && key==='free-ai' && s.endsWith('Claude')) return `<h2 id="claude">${inline(s.slice(3))}</h2>`
     if (s.startsWith('## ')) return `<h2>${inline(s.slice(3))}</h2>`
     if (s.startsWith('> ')) return prompt(inline(s.slice(2)))
@@ -79,9 +87,9 @@ function page(lang,key,offline=false) {
 <a class="typewriter" href="${href('first-chat')}" aria-label="${t('Кино в 19:00, встреча в 18:40. Открыть первую главу','Movie at 7 pm, meet at 6:40 pm. Open chapter one')}">${typewriter(ru)}</a></section>
 <section class="start"><div class="section-head"><h2>${t('С чего начать','Start here')}</h2><a href="${href('home','chapters')}">${t('Все главы','All chapters')}</a></div>
 ${tasks.map(([id,action,detail,label,description],i)=>`<a class="task" href="${href(id)}"><span class="num">${num(i)}</span>${picture(i)}<span class="task-name">${t(action,label)}</span><span class="desc">${t(detail,description)}</span>${arrow}</a>`).join('\n')}</section>
-${studio(t,href,true)}
 <section class="contents" id="chapters"><div class="section-head"><h2>${t('Все главы','All chapters')}</h2><a class="plain" href="${href('practice','builder')}">${t('Собрать свой запрос','Build a prompt')}</a></div>
 <div class="groups">${map}</div></section>
+${studio(t,href,true)}
 </main>`
   } else if (training) {
     const cases = exercises[lang].map(([name,story,a,b,whyA,whyB,reply,note,correct],i)=>`<section class="exercise" ${i?'hidden':''}>
@@ -114,11 +122,20 @@ ${directory(t,href,arrow)}
 <noscript><a href="${href('first-chat')}">${t('Прочитать разбор без JavaScript','Read the example without JavaScript')}</a></noscript></main>`
   } else {
     const next=chapters[n+1]
+    const sidebar=groups.map(([ruTitle,enTitle,items])=>{
+      const links=items.map(item=>{
+        const i=chapters.indexOf(item)
+        const current=i===n?' aria-current="page"':''
+        return '<a href="'+href(item[0])+'"'+current+'><span>'+num(i)+'</span>'+t(item[1],item[2])+'</a>'
+      })
+      const open=items.includes(chapters[n])?' open':''
+      return '<details'+open+'><summary>'+t(ruTitle,enTitle)+'</summary>'+links.join('\n')+'</details>'
+    }).join('\n')
     main=`<main class="wrap reading"><aside><a class="plain" href="${href('home','chapters')}">${t('Все главы','All chapters')}</a>
-    ${chapters.map(([id,a,b],i)=>`<a href="${href(id)}" ${i===n?'aria-current="page"':''}><span>${num(i)}</span>${t(a,b)}</a>`).join('\n')}</aside>
+    ${sidebar}</aside>
     <article><div class="count"><a href="${href('home','chapters')}">${t('Глава','Chapter')} ${n+1}</a>${labs[key]?`<a hidden class="jump" href="${href(key,'exercise')}">${t('К заданию','Try the exercise')}</a>`:''}</div><h1>${esc(title)}</h1>
     ${md.slice(1).map(block).join('\n')}
-    <div class="end"><a href="${href('practice','builder')}">${t('Собрать свой запрос','Build a prompt')}</a>${share}</div>
+    <div class="end"><a href="${href('practice','builder')}">${t('Собрать свой запрос','Build a prompt')}</a></div>
     <a class="next" href="${href(next?next[0]:'practice')}"><small>${t('Дальше','Next')}</small>${next?chapterTitle(next[0]):t('Тренажёр','Practice room')}${arrow}</a></article></main>`
   }
   const body=`<div data-lang="${lang}" data-key="${key}" data-url="${url}" data-title="${esc(title)}">${header}${main}${footer}</div>`
@@ -149,7 +166,7 @@ ${practice}
   const coverAlt = t('ИИ с нуля. Как задать вопрос нейросети и проверить ответ','AI for Beginners. How to ask AI a question and check the answer')
   write(readme,`<h1><a href="${link('home')}"><img src="docs/media/cover-${lang}.svg" width="100%" alt="${coverAlt}"></a></h1>
 
-[${t('Читать на сайте','Read online')}](${link('home')}) / [${t('Тренажёр','Practice')}](${link('practice')}) / [${t('Бесплатные чаты','Free chatbots')}](guide/${lang}/free-ai.md) / [${t('English','Русский')}](${other})
+[${t('Читать на сайте','Read online')}](${link('home')}) / [${t('Бесплатные чаты','Free chatbots')}](guide/${lang}/free-ai.md) / [${t('English','Русский')}](${other})
 
 ${t('Кино в семь. Договорились собраться за двадцать минут до начала, а чат зовёт всех к семи. В [первой главе](guide/ru/first-chat.md) разберём, что написать, чтобы друзья пришли вовремя.','The film starts at seven. You want to meet twenty minutes early, but the draft tells everyone to arrive at seven. In [the first chapter](guide/en/first-chat.md), write a reminder that gets your friends there on time.')}
 

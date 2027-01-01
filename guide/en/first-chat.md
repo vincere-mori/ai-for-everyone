@@ -1,30 +1,28 @@
 # How to use an AI chatbot for the first time
 
-Friday’s film starts at 7 pm. You want to meet your friends twenty minutes early. What time should go in the group chat?
+Friday’s film starts at 7 pm. You want to meet twenty minutes early. Ask a chatbot to draft a message for your friends.
 
 ## Open a chat
 
-Try [DeepSeek](https://chat.deepseek.com/) or [choose a service available where you live](free-ai.md). In Russia, two options are [Alice AI](https://alice.yandex.ru/) and [GigaChat](https://giga.chat/). You can use a web browser for this lesson.
+Open [DeepSeek](https://chat.deepseek.com/) or use [ChatGPT](chatgpt.md) if it’s available where you live.
 
-You can also follow along in [ChatGPT](chatgpt.md) where available. Look for a box that says something like "Ask a question," usually near the bottom of the page. If the site asks you to sign in and you'd prefer to try the example first, open the [practice exercise](practice.md).
+Prefer to try it without an account? Use the [practice room](practice.md#quiz).
 
 ## Send your first message
 
-Write the way you’d explain it to a friend. You can copy this message.
+Copy this into the message box at the bottom of the chat.
 
-> Write a short message for our group chat about when and where to meet. We're going to the movies on Friday. The film starts at 7 pm and we agreed to meet at the ticket counter 20 minutes early. Give the exact meeting time.
+> We're going to the movies on Friday at 7 pm. We're meeting at the ticket counter 20 minutes early. Write a text to my friends with the meeting place and exact time.
 
-On a phone, press and hold inside the box and choose Paste. On a computer, use Ctrl+V or Command+V on a Mac. Press the send button beside the box.
+On a phone, press and hold the box and choose Paste. On a computer, press Ctrl+V or Command+V on a Mac. Then press Send.
 
-Your reply might look like this.
+Check the meeting time in the reply. It might look like this.
 
 **Meet at the ticket counter Friday at 6:40 pm. The movie starts at 7.**
 
-Read just the first sentence. Would a friend know where to go and when? At 6:40 you’ll have twenty minutes to spare.
-
 ## Can it fit on one line?
 
-Stay in the same conversation. The chat still has the details from your first message.
+Ask for a shorter version in the same chat.
 
 > Keep just the day, meeting time and place. One line, please.
 

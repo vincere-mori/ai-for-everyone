@@ -1,6 +1,6 @@
 <h1><a href="https://vincere-mori.github.io/ai-for-everyone/en/"><img src="docs/media/cover-en.svg" width="100%" alt="AI for Beginners. How to ask AI a question and check the answer"></a></h1>
 
-[Read online](https://vincere-mori.github.io/ai-for-everyone/en/) / [Practice](https://vincere-mori.github.io/ai-for-everyone/en/practice/) / [Free chatbots](guide/en/free-ai.md) / [Русский](README.md)
+[Read online](https://vincere-mori.github.io/ai-for-everyone/en/) / [Free chatbots](guide/en/free-ai.md) / [Русский](README.md)
 
 The film starts at seven. You want to meet twenty minutes early, but the draft tells everyone to arrive at seven. In [the first chapter](guide/en/first-chat.md), write a reminder that gets your friends there on time.
 
